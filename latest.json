@@ -1,11 +1,11 @@
 {
-  "version": "0.2.211",
-  "notes": "TS 小工具可用性收口：覆盖确认、源文件预检、记住目录、进度与取消、批量、PID 重设同步 PMT、包视图切片、报告留痕",
-  "pub_date": "2026-11-29T06:33:42Z",
+  "version": "0.2.212",
+  "notes": "台标区域实图预览：拖框即改百分比；一致性比对输入校验与 TS 补丁 7 处修复",
+  "pub_date": "2026-11-29T09:35:19Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWtqLzBPMENaeXc2Um9Na2MvM3M1Z0ozMHJ1RUNUK1FFK1VkYVlhVjFWZWdJMFd1YXo3ay96d3p0eU9CUEE3eHQ0aVlZU3U0bjhvOEYreHFHeUpsVEE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1OTM0MDA5CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yMTFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yMTEKamJwM2x0bXlnSCs1L2pBcEQyZ1RacnJOY2JudFdmbTN0c1R2eW82ODEvR3N1RGwrdTdUYVZTYXpIUHRaTmFBMGZQQkJXSHJnWVhJdDNmNDJtWVd0Q0E9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.211/vqa-workbench-0.2.211-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXE0REZZb0YwS2k5ZHVnVFY3Qk1FaFR0Z0JtUmsrZTFhQkdTTktNN1N4TEFYRzhSL2VBSlg5YzR0aDNmTG5hR2Y2azcxNXJyWXpYdnRNa2Mrb3JBVWcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1OTQ0OTA2CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yMTJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yMTIKOXZnK2FEZWhkSmRxV21rSG1Lc0J2RXlIUXZENml4Tyt1UVpadWpZTkx4dEQ4R1o5NS82aGlYZllZQnFFLzk2TXFQazBnYTNFbFIxTVFiL3U5c3A0Qnc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.212/vqa-workbench-0.2.212-setup.exe"
     }
   }
 }
