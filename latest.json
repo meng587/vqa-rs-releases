@@ -1,11 +1,11 @@
 {
-  "version": "0.2.216",
-  "notes": "0.2.216\n· 实时分析「错误与抖动」不再留白：未 finalize 时用近 30 秒窗口现场计算 PCR 统计、明细与抖动曲线\n· 「码率」页骨架只建一次，曲线与卡片增量更新，不再每秒闪白；修复纵轴全 0、码率偏低两个绘图 bug\n· 「TS 包视图」支持实时流：从 5 万包环形缓冲分页回看，支持 PID 过滤与只看 CC 异常\n· 码率计算周期改为毫秒制，新增 1/10/20/50 ms 档位，默认 20 ms\n· 修实时/文件切换后包视图串用上一条来源数据的问题",
-  "pub_date": "2026-11-30T10:08:11Z",
+  "version": "0.2.217",
+  "notes": "全功能模块接入智能体：新增一致性比对、离线转码、播放器、多路同看、EasyTier 组网、本机模型、阈值与告警，共 27 个可调用工具，一句话即可驱动执行",
+  "pub_date": "2026-11-30T13:04:24Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW51TDJER1FyS2hnU1h5TnJCWXRJdnlTOEdDUjA1ZGJOMDdheGJyL3RKU2ErV3cxSXkzTExoYjB6U0tFL1NoamdnMENaSmdTc09FM0FzRWkxNk9qVWdnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDMzMjg5CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yMTZfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yMTYKNFVTcEF0N3d5MWVJUyt4Z0JKOHdLKzFaQVJwWHdUeExwKzA3Tnd6ay9ON1A2MXMwQTlqUkhSTmprbGNJcHZCQndxL2t0S3lyaHM4OWhDQnVBWUM0Q3c9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.216/vqa-workbench-0.2.216-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWo1cXNuZERLZG5qT2tsNVhPOXVzYWZqalBabDFVS05JSzZnOW5weGFHMTh3QjZXdDZSZWVwVHB0d0NCVURyNWVGVm12YlJvdDNGVXZaZ1ovTkF0SXc0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDQzODYxCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yMTdfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yMTcKS21OTzFhSk1XMmZKMjVZSnJ6Q2xUSjNYZ3NLTDM0ZHBLV200ZWx4OS9NVDNKb1BkcHlkSUtVU0YvMXFrdlFDak9ySERueEw2STAzUHhHYS9aYmF2QVE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.217/vqa-workbench-0.2.217-setup.exe"
     }
   }
 }
