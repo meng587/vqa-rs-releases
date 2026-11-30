@@ -1,11 +1,11 @@
 {
-  "version": "0.2.217",
-  "notes": "全功能模块接入智能体：新增一致性比对、离线转码、播放器、多路同看、EasyTier 组网、本机模型、阈值与告警，共 27 个可调用工具，一句话即可驱动执行",
-  "pub_date": "2026-11-30T13:04:24Z",
+  "version": "0.2.218",
+  "notes": "内置",
+  "pub_date": "2026-11-30T23:12:22Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWo1cXNuZERLZG5qT2tsNVhPOXVzYWZqalBabDFVS05JSzZnOW5weGFHMTh3QjZXdDZSZWVwVHB0d0NCVURyNWVGVm12YlJvdDNGVXZaZ1ovTkF0SXc0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDQzODYxCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yMTdfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yMTcKS21OTzFhSk1XMmZKMjVZSnJ6Q2xUSjNYZ3NLTDM0ZHBLV200ZWx4OS9NVDNKb1BkcHlkSUtVU0YvMXFrdlFDak9ySERueEw2STAzUHhHYS9aYmF2QVE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.217/vqa-workbench-0.2.217-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW9RcjNUcW5xLzMvK3RxQU4zTVZFaCtQZGljdGxZN2VFOWk5d1JNSHRzOFdqVHErNVJ0TjBCK1IzcDUxemxZYy9BVjFsNEk0WC9adDNteXA3Y3ZTclF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDgwMzQwCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yMThfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yMTgKUTRKNHUrMmthL2lZazk3ZlI1OFdsS2pCT3hOdzBuV1VTL2V4N0hOY0hvOHZoRE9rU240M1JHZ21ZY2M1d0ErUEM5TzFEVzRjcm1PTFBNUkYwM1pYRGc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.218/vqa-workbench-0.2.218-setup.exe"
     }
   }
 }
