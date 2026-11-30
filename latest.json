@@ -1,6 +1,6 @@
 {
   "version": "0.2.218",
-  "notes": "内置",
+  "notes": "内置 llama.cpp 支持显卡加速：检测到 NVIDIA 显卡时，AI 设置页会提示下载 GPU 加速包（llama.cpp b12556 CUDA 12.4，883 MB），装好即自动把层数放上显卡；主安装包恢复为 CPU 运行时，不再背 1.6 GB 加速库。",
   "pub_date": "2026-11-30T23:12:22Z",
   "platforms": {
     "windows-x86_64": {
