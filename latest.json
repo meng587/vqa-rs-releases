@@ -1,11 +1,11 @@
 {
-  "version": "0.2.213",
-  "notes": "飞书长连接收指令：群里 @ 机器人才响应、单实例互斥、GUI 自动常驻；推送可用应用身份直发",
-  "pub_date": "2026-11-30T04:27:48Z",
+  "version": "0.2.214",
+  "notes": "0.2.214\n·",
+  "pub_date": "2026-11-30T06:56:21Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXV0aHVOWWlGdGJCR2ZKWC9EdUdkN2Q2RWRQZ1kvMk5mMm5XOVZhWGU5YzFzWldyOVlRSnl5dkI4UjdYNERWalUzYi9oRFdsZVNBemFGTHdKNUdIS1FJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDEyODU5CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yMTNfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yMTMKVXlWOEpsM2g4UzRTWkcwRkNmTjd2TTFHV1JaKzZHRzlZOFAvbDVSTGZjYTdxZnJVaGE0S3dpeDZwZnZVeko1YUxnMkZoblZrZFVBK095QnhtVEltQWc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.213/vqa-workbench-0.2.213-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWlZMmE1S0txMU93bTlpRVNiT3haRWprNnhDWUJhZGZMYkVybGMrUDBqMU1tbVhSMTk3cXJZQjNnVWthRGhuY1hpVHB5TGN3T21PSE1zWkhWMUI4RUFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDIxNzc3CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yMTRfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yMTQKV3NyazFOaTJPcExRd3VDQVJoeTRLVEkyQmthSkovYkhwY2xaaFN0M1VnS0VwZFk5TkJVaHIveWt5SVc2UWlWciszaXJnN3FVMnhOWUpBNVVNVVVIQnc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.214/vqa-workbench-0.2.214-setup.exe"
     }
   }
 }
