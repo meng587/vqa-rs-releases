@@ -1,11 +1,11 @@
 {
-  "version": "0.2.234",
-  "notes": "1. 「不同步」不再只按相似度判轻重：内容完全一致、只是整体错位，同样是播出事故。以前相似度 99.98% 配 +2000 ms 偏移只能落「一般」，不会自动出处置预案；现在偏移超过不同步判定线就按「紧急」处理，自动生成预案，告警板直接标红\n2. 判定线与界面同一条规则：取 200 ms 与一个采样帧时长中较大者，跟着采样率走。10 fps 下 100 ms 的半帧抖动不会误报紧急；0.5 fps 这种粗采样要 2 秒才算超线，不会一帧就报\n3. 「偏移不可辨」不会误升级：静态画面里 best_offset 只是并列候选之一，前端显式按「一般」提交，不参与偏移超线判定；相似度偏低（<0.6 或最低<0.5）照旧判紧急\n4. 合并窗口内先一般后紧急也能升级：同一频道同一对 10 分钟内再次命中时级别会跟着最新一轮更新，升级到紧急同样会补生成处置预案",
-  "pub_date": "2026-12-01T13:00:50Z",
+  "version": "0.2.235",
+  "notes": "1. 频道单独设的参数，重启不再丢：以前给某个频道单独设了帧率/时长/阈值，关掉窗口再打开，「定制」标记和参数一起消失，之后随手保存一次分组就把磁盘上的覆盖项永久抹掉。现在会按原样读回来。\n2. 批量跑失败不再永久卡在「检测中」：以前点停止后立刻再点开始，后端回一句「该任务已在运行」，失败信息没落到频道上，左栏就一直转圈，只能重启软件。现在频道会标成「检测失败」并写明原因，一轮跑完没结果的也会退回「待检」。\n3. 单对检测不再和预览抢同一条流：RTSP 和单播 udp/rtp 只允许一条会话，以前先起的预览会把取帧挤掉，表现是「参考源收不到数据」或预览黑屏。现在单对检测前先让预览退场，跑完自动恢复。\n4. 左下角状态不再和卡片唱反调：局部花屏、色度异常以前只进详情和告警，左侧照样显示「通过」。现在状态栏也会显示「局部差异」「色度异常」。\n5. 台标框画到画面外，不再静默变成整帧：crop 对越界框不报错，只会把起点夹回画面内，实际比对区域悄悄变了。现在前后端都把框收缩到画面内。\n6. 几处容易误读的地方补了说明：差异段时刻以参考为准；偏移读数标出分辨率（10 fps 就是 ±100 ms）；单播源直播时提示音轨是串行抓的、比画面段晚一段，音画偏移差值只看方向；双实时流的证据录像里差异格整片亮属正常。改了地址或参数后，旧结果也不会再冒充当前结论。",
+  "pub_date": "2026-12-01T23:29:13Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW5aVmU3YXcwaWFZbkpoanlKRDVHYjRMNlRJdjNyYXRnQlQxZGFRNVZ6c0lqOVl2NnNndzFHR0twNllzckluTVo3T3dtVytaOUdkbVRzYkNkVGorRndrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTMwMDQ4CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yMzRfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yMzQKUm9jSUhPdnNoK3RKRWlCbmlKZXFFNHdBN1BZc0Vpd0JzVWJnS3hOZVhHa203R3JJQTJSWC8ybCtpdVFUWlZlZnlEejVod1Nka2VlcHdkWXVCb0xKQXc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.234/vqa-workbench-0.2.234-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWs3d3ZCRG91OWdHaW94NENjRHc0Y2hQcFpVZDQwRHhIc2RmTmZ0Mlg2UldsVU9hZy9qU0VpZnIxbVZGeFR5eUNuekdLNFUrL1BBazhMSUhxRnladWc0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTY3NzM5CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yMzVfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yMzUKV2xPT0NEOUNkQ3pkd1NWaEJWamNybTgxMVlHbFVjNEdrcURaK0lMZlBkdU9MS3cvNGRvNE01NEJRelNTL2pPejZUVDE4TFVkeEh2YWsvT1dMaXF1Q3c9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.235/vqa-workbench-0.2.235-setup.exe"
     }
   }
 }
