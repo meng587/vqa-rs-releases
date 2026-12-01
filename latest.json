@@ -1,11 +1,11 @@
 {
-  "version": "0.2.218",
-  "notes": "内置 llama.cpp 支持显卡加速：检测到 NVIDIA 显卡时，AI 设置页会提示下载 GPU 加速包（llama.cpp b12556 CUDA 12.4，883 MB），装好即自动把层数放上显卡；主安装包恢复为 CPU 运行时，不再背 1.6 GB 加速库。",
-  "pub_date": "2026-11-30T23:12:22Z",
+  "version": "0.2.219",
+  "notes": "1. 对话指令：「收流／收组播／接收／收听／接入」后面直接跟组播地址（带空格或紧贴动词）都会识别成检测任务，自动排「抓包 + 码流分析」，不再掉进知识库问答。\n2. 升级后自动清理上一版残留的 CUDA 运行库（cublasLt64_12、ggml-cuda、cublas64_12、cudart64_12，约 1.4 GB），避免 CPU 版被误判成有 GPU 后端；带本版标记的 GPU 加速包会保留，不用重下 883 MB。\n3. 安装 GPU 加速包前先停内置引擎、装完自动拉回，修复模型运行中安装报「os error 32 另一个进程正在使用此文件」。",
+  "pub_date": "2026-12-01T01:04:12Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW9RcjNUcW5xLzMvK3RxQU4zTVZFaCtQZGljdGxZN2VFOWk5d1JNSHRzOFdqVHErNVJ0TjBCK1IzcDUxemxZYy9BVjFsNEk0WC9adDNteXA3Y3ZTclF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDgwMzQwCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yMThfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yMTgKUTRKNHUrMmthL2lZazk3ZlI1OFdsS2pCT3hOdzBuV1VTL2V4N0hOY0hvOHZoRE9rU240M1JHZ21ZY2M1d0ErUEM5TzFEVzRjcm1PTFBNUkYwM1pYRGc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.218/vqa-workbench-0.2.218-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXJMZ0pLNzQ0NUQwN3FUbDR6KzU0MUZ1SWE0S0RhUVN5dUZqSk1tT3M2cHpBenlJM0Z6OWVSNWlBWmM4MlRKUXRwdE1jeFVpcFJWaXFKYktvNzZOb3dRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDg3MDM4CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yMTlfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yMTkKWWdwQmFaWUJneHpPMGhpU2Y0NzJ3OGZWdEo3a0dOVVZxM0VxY3RITGM3a3p1ajdNcUw0ZndNV0l3OGVXcXRaTWQ1Z1VqQlFJUENtRVJhUEg0T0pkRGc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.219/vqa-workbench-0.2.219-setup.exe"
     }
   }
 }
