@@ -1,11 +1,11 @@
 {
-  "version": "0.2.232",
-  "notes": "1. 音轨与画面真的同时抓了：以前注释写着并行，实际是等画面帧读完才起音轨，一次比对耗时翻倍，直播源还拿两个不同时刻的流比音画偏移。现在组播、http/hls、本地文件都并行；RTSP、单播 udp/rtp、tcp 这类只能一路收的源仍走串行兜底。并发那两路万一没收到音轨（个别 http 源限并发连接），会自动退回串行再抓一次，不会把「有音轨」静默说成「无音轨」\n2. 比对说明不再只留在后台：「偏移已顶到搜索上限 ±30 s，真实偏移可能更大」「样本按内存上限截断」「偏移不可辨」「采样 N fps 的偏移分辨率」现在直接显示在卡片下方，并写进告警详情。以前这些字只有程序自己知道，±30 s 的边界值会被当成精确测量\n3. 相似度曲线横轴按真实时长画：以前用点数除帧率，样本超过 600 帧（10 fps 下 60 秒）就抽稀到 600 点，横轴被压短，曲线位置和下面的差异段列表对不上。现在后端直接给出曲线覆盖的秒数\n4. 「不同步」判定统一并跟着采样率走：全工程只剩一个判据，偏移不可辨时不再判不同步（以前静态画面会在分组和列表里显示「不同步 +xxxx ms」，告警却不报）。判定线取 200 ms 与一个采样帧时长中较大者，fps=0.5 时不会再一帧就报不同步\n5. 参数与周边修正：比对时长可以填 0（整段，读到流结束），不再被界面夹到 2 秒；最大偏移在 fps>20 时不再被静默截到 600 帧；并发路数按界面写的 1–8 放开；轮询超时跟着比对时长算，长样本不再误报「等待结果超时」；循环比对在勾选为空或手动比对占位时不再假装「循环中」",
-  "pub_date": "2026-12-01T11:44:55Z",
+  "version": "0.2.233",
+  "notes": "1. 一致性比对可以按频道单独设参数了：参数弹窗新增「作用范围」，选「仅本频道」只覆盖当前频道的帧率、比对时长、最大偏移、差异阈值、音轨开关，选「全部分组」就是以前的全局默认。不同频道门限不一样（有的 ±3 秒对齐、有的要 ±30 秒找片头位移），终于不用为迁就一个频道把全局改来改去\n2. 只存改过的项，其余继续继承：频道参数里只记录与全局不同的字段，以后把全局的帧率从 10 调到 25，没自定义帧率的频道跟着变，自定义过的保持原值。老数据没有这个字段，行为与以前完全一致\n3. 一处合并，全链路统一：单对、勾选批量、循环轮询、预览抓帧、KPI 与曲线判定线都取「全局 + 本频道覆盖」这一份实际参数，不会再出现单对比 30 秒、批量比 20 秒这种口径打架；告警与检测日志里记的也是实际生效值\n4. 自定义过的频道在左侧行尾带「定制」标记，悬停能看到具体改了哪几项：门限不同的频道结论不能横向比较，标出来免得以后忘了自己调过什么；弹窗里还有「恢复继承全局」一键清掉覆盖\n5. 并发路数、循环间隔、循环开关、台标区域仍按全局（属于调度和画面定位，不是单对口径）；频道参数跟着分组数据一起保存与导入导出",
+  "pub_date": "2026-12-01T12:33:28Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXNjNm9OM0UxTStsbC9HRVE2Mys1M1YrdVNhdEZuZy96M0dJaURRQzF3U0JFbDQydVVWK2Z0bkFhMWJxYzhrMmZhL1cxZWpvNGJqVGVlUDVLd3hmRVFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTI1NDgxCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yMzJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yMzIKRFlSNDF4ci9wa2dEb2VzcWxiZjltTnNzSFNvc3Fmci96YlQvaUxpa1JkbzEyWnFmTTVDTUs2eWVOVHVKOVpIbEc1WGwyVW1pWXhiYnBGWHVjWUJqQ2c9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.232/vqa-workbench-0.2.232-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW9IOGliSDg1K1gxTlZvN3JsS2h2ak1ud3YxUm80N3JlRHVBakNNNnBXbHlnclRHb0VYRWV2ODdCY2JTM0dOVnRWY285QS9CTG1BdkFZQngxUld4MmdzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTI4NDA1CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yMzNfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yMzMKMUtTWjdWUDdoM3ZYdU5uQmR2elpDbFJIV0I3MS9YNEphclgzVzNFbzdxVjI4UTZ5NURjcm11bTFSUDh6Wi9oR1JLZTIyVUFHdjIzTGtNVXlFU3BBQmc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.233/vqa-workbench-0.2.233-setup.exe"
     }
   }
 }
