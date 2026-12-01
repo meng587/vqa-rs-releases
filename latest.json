@@ -1,11 +1,11 @@
 {
-  "version": "0.2.220",
-  "notes": "1. 对话指令：识别为检测任务后直接排计划并执行，不再先回知识库「没有找到」\n2. 先把 0.2.219 的 GPU 运行库残留清理、GPU 包热装修复一并带给老用户\n3. 装完本版再试「收组播238.123.43.8:8008」",
-  "pub_date": "2026-12-01T03:20:44Z",
+  "version": "0.2.221",
+  "notes": "视听质量检测工作站 0.2.221",
+  "pub_date": "2026-12-01T04:08:30Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXBHSVhEUkI3RFJjaTNGcklYQk5EWm1RN0JBZmwwejNjOERjQzVXQXZFTnJXb2psK2hKbnhCN3hBdUd6NmwwMFVWY0ZCNElZT0l3dk5CQ0JDdDduVkFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDk1MjQyCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yMjBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yMjAKSHgwdnVPY2w1NUhrRjYvd2NqZTZtVU9wRVhlZjhPRFNZdGIyY2d3YkdINi83NStlUEsvZkxvQ3FudThqbmNqR3grM0Z3QnVZNTZTSlM4RGhPOHdaRGc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.220/vqa-workbench-0.2.220-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW5wdnpDY1hvcUp2MFM5YWFjaCtETElOWmRpbWltU0JaVUJSanZHeWlsRWhxMHFnWDFhQlFDMW9mYVdQbExZY2Z4MlpFN1FON3pzZXZtQWpqRjBuZkFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDk4MTA4CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yMjFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yMjEKdkhDZ1JsWFBId3V4N1FLcGdUbW4wbjNydXYwZjNMOFl1V3lhYnNObTZYQVJvQ3V2bTFEaW5lNldHMHRHYzYyTWlvdFNuZkxsSTFLSGY5T2k5YXNpQUE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.221/vqa-workbench-0.2.221-setup.exe"
     }
   }
 }
