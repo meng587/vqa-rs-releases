@@ -1,11 +1,11 @@
 {
-  "version": "0.2.233",
-  "notes": "1. 一致性比对可以按频道单独设参数了：参数弹窗新增「作用范围」，选「仅本频道」只覆盖当前频道的帧率、比对时长、最大偏移、差异阈值、音轨开关，选「全部分组」就是以前的全局默认。不同频道门限不一样（有的 ±3 秒对齐、有的要 ±30 秒找片头位移），终于不用为迁就一个频道把全局改来改去\n2. 只存改过的项，其余继续继承：频道参数里只记录与全局不同的字段，以后把全局的帧率从 10 调到 25，没自定义帧率的频道跟着变，自定义过的保持原值。老数据没有这个字段，行为与以前完全一致\n3. 一处合并，全链路统一：单对、勾选批量、循环轮询、预览抓帧、KPI 与曲线判定线都取「全局 + 本频道覆盖」这一份实际参数，不会再出现单对比 30 秒、批量比 20 秒这种口径打架；告警与检测日志里记的也是实际生效值\n4. 自定义过的频道在左侧行尾带「定制」标记，悬停能看到具体改了哪几项：门限不同的频道结论不能横向比较，标出来免得以后忘了自己调过什么；弹窗里还有「恢复继承全局」一键清掉覆盖\n5. 并发路数、循环间隔、循环开关、台标区域仍按全局（属于调度和画面定位，不是单对口径）；频道参数跟着分组数据一起保存与导入导出",
-  "pub_date": "2026-12-01T12:33:28Z",
+  "version": "0.2.234",
+  "notes": "1. 「不同步」不再只按相似度判轻重：内容完全一致、只是整体错位，同样是播出事故。以前相似度 99.98% 配 +2000 ms 偏移只能落「一般」，不会自动出处置预案；现在偏移超过不同步判定线就按「紧急」处理，自动生成预案，告警板直接标红\n2. 判定线与界面同一条规则：取 200 ms 与一个采样帧时长中较大者，跟着采样率走。10 fps 下 100 ms 的半帧抖动不会误报紧急；0.5 fps 这种粗采样要 2 秒才算超线，不会一帧就报\n3. 「偏移不可辨」不会误升级：静态画面里 best_offset 只是并列候选之一，前端显式按「一般」提交，不参与偏移超线判定；相似度偏低（<0.6 或最低<0.5）照旧判紧急\n4. 合并窗口内先一般后紧急也能升级：同一频道同一对 10 分钟内再次命中时级别会跟着最新一轮更新，升级到紧急同样会补生成处置预案",
+  "pub_date": "2026-12-01T13:00:50Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW9IOGliSDg1K1gxTlZvN3JsS2h2ak1ud3YxUm80N3JlRHVBakNNNnBXbHlnclRHb0VYRWV2ODdCY2JTM0dOVnRWY285QS9CTG1BdkFZQngxUld4MmdzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTI4NDA1CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yMzNfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yMzMKMUtTWjdWUDdoM3ZYdU5uQmR2elpDbFJIV0I3MS9YNEphclgzVzNFbzdxVjI4UTZ5NURjcm11bTFSUDh6Wi9oR1JLZTIyVUFHdjIzTGtNVXlFU3BBQmc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.233/vqa-workbench-0.2.233-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW5aVmU3YXcwaWFZbkpoanlKRDVHYjRMNlRJdjNyYXRnQlQxZGFRNVZ6c0lqOVl2NnNndzFHR0twNllzckluTVo3T3dtVytaOUdkbVRzYkNkVGorRndrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTMwMDQ4CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yMzRfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yMzQKUm9jSUhPdnNoK3RKRWlCbmlKZXFFNHdBN1BZc0Vpd0JzVWJnS3hOZVhHa203R3JJQTJSWC8ybCtpdVFUWlZlZnlEejVod1Nka2VlcHdkWXVCb0xKQXc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.234/vqa-workbench-0.2.234-setup.exe"
     }
   }
 }
