@@ -1,11 +1,11 @@
 {
-  "version": "0.2.221",
-  "notes": "视听质量检测工作站 0.2.221",
-  "pub_date": "2026-12-01T04:08:30Z",
+  "version": "0.2.222",
+  "notes": "视听质量检测工作站 0.2.222",
+  "pub_date": "2026-12-01T04:41:15Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW5wdnpDY1hvcUp2MFM5YWFjaCtETElOWmRpbWltU0JaVUJSanZHeWlsRWhxMHFnWDFhQlFDMW9mYVdQbExZY2Z4MlpFN1FON3pzZXZtQWpqRjBuZkFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDk4MTA4CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yMjFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yMjEKdkhDZ1JsWFBId3V4N1FLcGdUbW4wbjNydXYwZjNMOFl1V3lhYnNObTZYQVJvQ3V2bTFEaW5lNldHMHRHYzYyTWlvdFNuZkxsSTFLSGY5T2k5YXNpQUE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.221/vqa-workbench-0.2.221-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW9QckRZMWoxMVVkdXNMa3g3Y3RISmdwUHhwUCt1WlphT2JsV0hHVlpqV2dRUDJ3RHZXUzNsREZWeC9kTXRuV2xmZFlSQjBzQWcwVUNJSkVkVkZmb2djPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTAwMDczCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yMjJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yMjIKU2NyQUU4dzliQVpWUVdIeENHbDEwZ0p0Q25TcllGZGJEaURrVDVab1ZCQlo5TWRBdzYyY3A5WHc1NnBUOHFNT0YyTmgxZ2IxQ3AyMFh5aXNYODVwQmc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.222/vqa-workbench-0.2.222-setup.exe"
     }
   }
 }
