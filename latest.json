@@ -1,11 +1,11 @@
 {
-  "version": "0.2.226",
-  "notes": "视听质量检测工作站 0.2.226",
-  "pub_date": "2026-12-01T08:06:36Z",
+  "version": "0.2.227",
+  "notes": "1. 告警证据录像：比对产生告警时把参考和待测录进同一个视频，左参考 / 中待测 / 右差异高亮，一眼看出哪块对不上（本地文件按测出的偏移对齐后再录）\n2. 修正假告警：画面太静止、偏移本来就「不可辨」时，不再拿并列候选里的一个偏移值去报「不同步」，与界面上的「偏移不可辨」说法一致了\n3. 一边是本地文件、一边是在线流时，告警历史里会注明两路不是同一时刻，差异格整片亮属正常，不用当成画面故障去查\n4. 旧内置 ffmpeg 不支持三格合成时只探测一次，之后直接走两格（左参考 / 右待测），不再每条告警都白跑一遍失败\n5. 更新说明不再被发版脚本覆盖，更新弹窗里能看到这次改了什么",
+  "pub_date": "2026-12-01T08:32:29Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXR0S2VVWitjUGtvd0VnMlJwN1hMaGp5WE0vdEZpbis2U2VZSW82RXhCclRaZTRZYkxldEU4WHR3OHRzU2I2QjRrYWdqZlRYYm53SkxvdDVkU05TS0F3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTEyMzk0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yMjZfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yMjYKaGdaK1R5VGFERDkxSDl3THhhRzVGL3ZuMjN1b05wZEtTcnRIQWI2a0NOaDg0YzlwSlgxRHl4Wmg4SGl3V2dwWFN3dHZBOFpOQnB2N0xCb3ZIOFVEQ1E9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.226/vqa-workbench-0.2.226-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWt0ckhGbXFWeU9WZCs1aVo2UWxZL3A3OXN3Q29lMDFNcm9MU0gveVRLbHVzTHRpWjRJMjRvc0ZKL0liVXNiaFpET0UwY0MxMXY2eTlueWpsemMyR1FFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTEzOTQ3CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yMjdfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yMjcKaUFhTzQrQmZ3bnJkcmZGMDNONXpOaU1RNmhoQTl2WHVSODN6dGJwMko0bXdrSnBnR1owT1A4VjIyZUlDZVNaU2JhMFJRYitNNkppb1NML2ovRVgvQ2c9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.227/vqa-workbench-0.2.227-setup.exe"
     }
   }
 }
