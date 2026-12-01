@@ -1,11 +1,11 @@
 {
-  "version": "0.2.228",
-  "notes": "1. 统一参数口径：界面、AI 指令、后台计划三处原来各用一套默认（采样 10/5/1 fps、判定线 0.75/0.75/0.9、偏移搜索 3/3/2 秒），同一对画面换个入口就换个结论；现在统一按 10 fps、判定线 0.75、±3 秒起搜\n2. 偏移顶到搜索窗边界会自动放宽重搜（3→6→12 秒，最多 600 帧）：真延时超过 3 秒时，以前报的「3000 ms」其实只是「至少 3 秒」，现在能把真实值测出来\n3. 音轨改成和画面同时抓：一次比对耗时从约 2 倍时长降到 1 倍时长，直播源的音轨偏移也不再比画面晚一整段\n4. 顶到上限且放宽后仍顶住时，结果里明写「偏移已顶到搜索上限」，不让人把上限当准确读数；采样率低于 2 fps 时注明偏移分辨率\n5. 批量并发上限 8 对改 4 对（一对要开 2 路画面 + 2 路音频解码，8 对就是 32 个 ffmpeg 一起抢 CPU 和网卡）",
-  "pub_date": "2026-12-01T08:59:21Z",
+  "version": "0.2.229",
+  "notes": "1. 证据录像不会再永远卡在「录制中」：以前先把状态写成录制中再开线程录，进程中途退出就永久停在那里，而前端见到「录制中」就不再补录、告警页也没有重录入口，这条告警等于永远没有证据。现在启动时把这类僵死状态一律标成失败并留一条清扫记录，可以重新录\n2. 处置预案也不会永远停在「生成中」：手动生成先写生成中再开线程，进程中断后按钮一直禁用、点不动。启动同样清扫成失败，可重新生成\n3. 自动生成预案现在也先落「生成中」：以前建案时只在后台偷偷跑，界面这段时间还显示「未生成」、按钮可点，点一下就有两个生成任务并跑、后写的覆盖先写的。现在加了认领机制，同一时刻只有一个生成任务能拿到这条告警\n4. 修一处比对留痕空洞：静止画面上偏移不可辨的那一轮，告警侧已经不报警（0.2.227 改过），但检测日志侧仍在用未排除「不可辨」的偏移判异常，于是这一轮既不告警也不写通过日志，两头都没留痕。现在两边同一口径",
+  "pub_date": "2026-12-01T10:31:35Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWxQY0IzZG0wc2h1Y1g5MTBvMjR0QkFBNm1WWXFkcytvNXBnQzFiRlVFZlk1Tm00bnc4djllMGdZS1ZwWVVHL2xDMTVSYzVDeXZiK1RtelBYaTM3bFFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTE1NTU4CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yMjhfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yMjgKZGhnY2NVZFQ1blZGR1BYUSs2S0p4c2E3YndmWHVjTHVpcU1IUm8wb1JHdUVud0FiR3ZhT2Q2SlFzWkMzcU5YaUNUeEtvM1ZRaFZUQVR3NkY1M2s2Q2c9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.228/vqa-workbench-0.2.228-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW5MUXNVeG9rRnN6YUV3YUoxZFZzQzFpWStMdC9ycHdvdFpzOE5jcWpmQ2xsblB1OTJlbHJWQ0FqTDBndEF6dUQ0S1FPdEtCN01XZitoa25xaTZFVlFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTIxMDkyCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yMjlfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yMjkKelI2NXlpdnN3bGJOMU11UFFhYUdvS08vK3JyNnkyNkppQlg0K3RXRExRektYREg1bFA3eEpOcFFqNTRtWFJDRFdYMFd5NVdRTzZsdnJ4M05vYWVpRGc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.229/vqa-workbench-0.2.229-setup.exe"
     }
   }
 }
