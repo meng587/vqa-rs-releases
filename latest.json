@@ -1,11 +1,11 @@
 {
-  "version": "0.2.231",
-  "notes": "1. 音轨与画面真的同时抓了：以前注释写着并行，实际是等画面帧读完才起音轨，一次比对耗时翻倍，直播源还拿两个不同时刻的流比音画偏移。现在组播、http/hls、本地文件都并行；RTSP、单播 udp/rtp、tcp 这类只能一路收的源仍走串行兜底，不会再把音轨静默变成「无音轨」\n2. 比对说明不再只留在后台：「偏移已顶到搜索上限 ±30 s，真实偏移可能更大」「样本按内存上限截断」「偏移不可辨」「采样 N fps 的偏移分辨率」现在直接显示在卡片下方，并写进告警详情。以前这些字只有程序自己知道，±30 s 的边界值会被当成精确测量\n3. 相似度曲线横轴按真实时长画：以前用点数除帧率，样本超过 600 帧（10 fps 下 60 秒）就抽稀到 600 点，横轴被压短，曲线位置和下面的差异段列表对不上。现在后端直接给出曲线覆盖的秒数\n4. 「不同步」判定统一并跟着采样率走：全工程只剩一个判据，偏移不可辨时不再判不同步（以前静态画面会在分组和列表里显示「不同步 +xxxx ms」，告警却不报）。判定线取 200 ms 与一个采样帧时长中较大者，fps=0.5 时不会再一帧就报不同步\n5. 参数与周边修正：比对时长可以填 0（整段，读到流结束），不再被界面夹到 2 秒；最大偏移在 fps>20 时不再被静默截到 600 帧；并发路数按界面写的 1–8 放开；轮询超时跟着比对时长算，长样本不再误报「等待结果超时」；循环比对在勾选为空或手动比对占位时不再假装「循环中」",
-  "pub_date": "2026-12-01T11:31:28Z",
+  "version": "0.2.232",
+  "notes": "1. 音轨与画面真的同时抓了：以前注释写着并行，实际是等画面帧读完才起音轨，一次比对耗时翻倍，直播源还拿两个不同时刻的流比音画偏移。现在组播、http/hls、本地文件都并行；RTSP、单播 udp/rtp、tcp 这类只能一路收的源仍走串行兜底。并发那两路万一没收到音轨（个别 http 源限并发连接），会自动退回串行再抓一次，不会把「有音轨」静默说成「无音轨」\n2. 比对说明不再只留在后台：「偏移已顶到搜索上限 ±30 s，真实偏移可能更大」「样本按内存上限截断」「偏移不可辨」「采样 N fps 的偏移分辨率」现在直接显示在卡片下方，并写进告警详情。以前这些字只有程序自己知道，±30 s 的边界值会被当成精确测量\n3. 相似度曲线横轴按真实时长画：以前用点数除帧率，样本超过 600 帧（10 fps 下 60 秒）就抽稀到 600 点，横轴被压短，曲线位置和下面的差异段列表对不上。现在后端直接给出曲线覆盖的秒数\n4. 「不同步」判定统一并跟着采样率走：全工程只剩一个判据，偏移不可辨时不再判不同步（以前静态画面会在分组和列表里显示「不同步 +xxxx ms」，告警却不报）。判定线取 200 ms 与一个采样帧时长中较大者，fps=0.5 时不会再一帧就报不同步\n5. 参数与周边修正：比对时长可以填 0（整段，读到流结束），不再被界面夹到 2 秒；最大偏移在 fps>20 时不再被静默截到 600 帧；并发路数按界面写的 1–8 放开；轮询超时跟着比对时长算，长样本不再误报「等待结果超时」；循环比对在勾选为空或手动比对占位时不再假装「循环中」",
+  "pub_date": "2026-12-01T11:44:55Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW5uTlZ4NXdrV0FVQk5LbGNJckIvNVFnbVY1NktBcVU2L2xFbzNqN2VJRVRCMmlkSlhMMFZrK2l4MDJ0QWFPamFtenJEa2dlMnlVL2Nadk1qSnlzU1FrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTI0Njc0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yMzFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yMzEKbXZ0N3dkZ0lkVjk2NEt2L0lEcWlvMXYxRkxHcy96UWR5elpmUTR2aHR5UkM0YjdaYXlWcUNBZ3VvWVZQcldEZFg0TTB1aDBJYW95NFhGZ1gwbHdjQ0E9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.231/vqa-workbench-0.2.231-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXNjNm9OM0UxTStsbC9HRVE2Mys1M1YrdVNhdEZuZy96M0dJaURRQzF3U0JFbDQydVVWK2Z0bkFhMWJxYzhrMmZhL1cxZWpvNGJqVGVlUDVLd3hmRVFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTI1NDgxCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yMzJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yMzIKRFlSNDF4ci9wa2dEb2VzcWxiZjltTnNzSFNvc3Fmci96YlQvaUxpa1JkbzEyWnFmTTVDTUs2eWVOVHVKOVpIbEc1WGwyVW1pWXhiYnBGWHVjWUJqQ2c9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.232/vqa-workbench-0.2.232-setup.exe"
     }
   }
 }
