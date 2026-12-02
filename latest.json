@@ -1,11 +1,11 @@
 {
-  "version": "0.2.236",
-  "notes": "1. 左栏「通过」不再和卡片「局部差异」打架：重叠帧少的时候（错位大或样本短），以前前端门槛比后端高——10 帧里 1 帧花屏，后端已经判「整体一致但有局部差异」，左栏还亮着绿灯。现在两边用同一条式子算，短样本也不会再出现「卡片红、左栏绿」。\n2. 单对检测是真的等预览撒手再开始：以前停预览后固定等 150 ms 就起比对，网络源退出慢一点，单播流还被旧会话占着，表现是「参考源收不到数据」或预览黑屏。现在等两路预览进程都退干净再起。\n3. 反复调参数不再慢慢占内存：同一对只保留当前地址和口径的那一条结果，改来改去的旧结果不再堆在内存里。\n4. 顺手清掉一处不生效的内部标注，对外没有可见变化。",
-  "pub_date": "2026-12-02T00:18:37Z",
+  "version": "0.2.237",
+  "notes": "1. 告警处理改成一步：以前点「处理选中」只是把人工处理卡滚进视野、焦点丢到「处理人」框里，页面不长时根本不滚，看着像按钮坏了。现在选中哪条点「处理」就直接闭环，不用填任何东西。\n2. 「处理人」输入框去掉了：谁处理的由本机记录，历史里统一落「本机用户」。\n3. 已处理或误报的告警再点「处理」只提示一句，不会重复记账；没选中时会提醒先在左侧选一条，不再默认拿第一条去处理。\n4. 「保存」的结果直接显示在按钮上：成功变绿「✓ 已保存」，失败变红「保存失败」，不再只写左栏那条提示。",
+  "pub_date": "2026-12-02T02:14:47Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWhrQVNLbVAyZ1ovQUVtR2lHNi80WmlLTHhFRlFXb1dUSU9xL2FPdVoxL0o3MFhMUURqcGV1TG9nMERKVHhVSUpOa2xPditwL1hLOTZBcVhIeVFlR3dJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTcwNzA0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yMzZfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yMzYKNzZ4WVNRcTZNWThFNmFZa1NnUVNOYlFTUnV2L3V1WFgweWhSeWNUOVdVSkhRR3JDaVFhUWYvKzU1U3FIRUxibWNoRmdOVWx5ZE1GSllFdGF0NzNZQWc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.236/vqa-workbench-0.2.236-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW0wUmVEOHpHSHY3emtmL1cySmxSRUkxYmIreTQzbGEwYStJOHFCcGUvc3J3UWd4NjB6N3VpYXEvb2NPK0UvY0piN1lkOGt1amNWcFl4UjliaGR3NFFZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTc3NjczCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yMzdfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yMzcKcXhlc0NMd0hYQ3pwaUNwVUo4OWEzenlNSmNRbWhGc2xwTkprc1luRXNFakx0YmFwamNMclJVNmtDRFMvL1pKWHRELzYya2hxNUkyYWhSRmpId1FRQnc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.237/vqa-workbench-0.2.237-setup.exe"
     }
   }
 }
