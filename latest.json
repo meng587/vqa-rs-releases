@@ -1,11 +1,11 @@
 {
-  "version": "0.2.243",
-  "notes": "源码录制现在不只能录文件，也能直接录流：\n1. udp:// 和 rtp:// 逐包落盘，RTP 只剥 12 字节头，收到什么写什么，缺包就是缺包，不做补齐。\n2. http(s) 直连 TS 按字节写；m3u8 按播放列表顺序把切片拼成一条，仍是原始 TS。\n3. rtsp:// 和 rtmp:// 交给内置 ffmpeg 只换封装（-c copy），不解码不转码，产物在 TS/flv 容器里——这一路不是逐字节一份，界面会照实写。\n以前把流地址粘进输入框会被当成文件路径，直接报「源文件不存在」；现在按前缀自动分路，产物扩展名也跟着换。\n流没有总长，界面那一格「源大小」改成「源类型」，进度条换成来回跑的不定态，不会再挂着 0% 让人以为卡死。\n录制上限对流照样生效：按时间/大小到点自动收，TS 族仍按 188 整包收尾，末尾不留残包。\n源地址栏换成和播放器、音画同步同一套：输入框右侧有历史下拉，最近用过的地址（文件或流）点一下就能回填，不用每次重敲。\r\n",
-  "pub_date": "2026-12-04T06:15:47Z",
+  "version": "0.2.244",
+  "notes": "源码录制页去掉右上角重复的「选择视频文件」按钮：它和地址栏右侧的「浏览」点下去是同一个文件选择器，两个入口叠在一起显得多余。\n现在选文件只从「浏览」进，文件路径、udp/rtp/http(s)/rtsp 地址、历史下拉都收在同一个来源栏里，一眼就知道该往哪儿填。\n功能没有减少：选中文件照样回填路径、进来源历史，回车或点开始录制即可。",
+  "pub_date": "2026-12-04T06:39:30Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXBPV0lMZVBnK3laVm5ZM2F3bXBsU2N5YzRpQnNOTDlpbmx0REtoQWdPa1R4UVFtK3RWTGUxQVV2ZWhmMEdPWEQxN3NNYU81V3gxQW52QWRabjEreWdjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzY0OTQ1CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNDNfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNDMKZ24yUnIrYkNIRkl4QkZ2NXV4N0tJcnh4eXZHNDlmTWtFRXZjY0tacHdmYWRKVkxLOERaUFptUW1yZHRqUGlSNGFqaG1sV3R2NWhXSVczSUNETmpKQXc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.243/vqa-workbench-0.2.243-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXZvMXBNRXdzNlowTmMvckRWZEFISEJ4bFNQVXZCaFJZSGtxOExvUHJiZS9OMEZIb0hhOVk4c3JWSE1RU3FkRDlzZG5uUkxsUDJYSzE5WUs4ekdZd1FFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzY2MzU3CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNDRfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNDQKZ3RObnVteVI1MmNpbGFqcXcwNDlySmtxOHQvN2dXL2RTM2NWdGplbVgwVnFZZDU4QkxURVIvdUlXTzduRnRUZkF1T0RwY2dLT0tQSkdFYyt3LzVwQWc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.244/vqa-workbench-0.2.244-setup.exe"
     }
   }
 }
