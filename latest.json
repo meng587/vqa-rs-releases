@@ -1,11 +1,11 @@
 {
-  "version": "0.2.253",
-  "notes": "源码录制：可以从视频中间某一段开始录了\n-",
-  "pub_date": "2026-12-04T13:52:11Z",
+  "version": "0.2.254",
+  "notes": "源码录制页布局整理\n-",
+  "pub_date": "2026-12-04T14:23:03Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWxNY0Rua2ZFRW9SaE03bHRmcGV1ZWczQkZqcXhMTGd6YzZ6MW02eGtZdnZqMHZ6ajZEYzRHNzdTQXF6cHVUdllwNHlTT3lETEY1QW94cXZGaXdHQVFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzkyMzI0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNTNfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNTMKTUZHdmJiZzhkWnZMWnArcmN2Qm5IQ1pMUGc2UnFGdUZ5bDVhSjZTeWFHNkdHZTlIaUNERDBqbEZrS05MUUZZQVN6R3p4aWI3Q0pGUUtwM2ZINndyQVE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.253/vqa-workbench-0.2.253-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXR2YjRpRktjMEc2b0VVS0IwNmVkRENWRm9qcHRjZ0FzMDFKMDZ5MVRlcGFseE03UnVTb0FLTm9RK2VKTDZlOFNqc2dXQzAvaGVwUzVVQnkrbXdEN0FjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2Mzk0MTgwCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNTRfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNTQKVjRXcEJxVCtjdzMzTEpnOWN0aVowSm5rbmtaRHNpY29pVGRaTG11eXF6SDJmaUptcm55ZmxscmlBY0pYZDdZczF5OXVHNTcxcjNwQ04wZFY4UjFHQmc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.254/vqa-workbench-0.2.254-setup.exe"
     }
   }
 }
