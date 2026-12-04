@@ -1,11 +1,11 @@
 {
-  "version": "0.2.254",
-  "notes": "源码录制页布局整理\n-",
-  "pub_date": "2026-12-04T14:23:03Z",
+  "version": "0.2.255",
+  "notes": "源码录制接入流转（0.2.255）\n\n·",
+  "pub_date": "2026-12-04T14:51:09Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXR2YjRpRktjMEc2b0VVS0IwNmVkRENWRm9qcHRjZ0FzMDFKMDZ5MVRlcGFseE03UnVTb0FLTm9RK2VKTDZlOFNqc2dXQzAvaGVwUzVVQnkrbXdEN0FjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2Mzk0MTgwCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNTRfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNTQKVjRXcEJxVCtjdzMzTEpnOWN0aVowSm5rbmtaRHNpY29pVGRaTG11eXF6SDJmaUptcm55ZmxscmlBY0pYZDdZczF5OXVHNTcxcjNwQ04wZFY4UjFHQmc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.254/vqa-workbench-0.2.254-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXVicEViTHpMNE5VTHgzb3lKNkE2c3p4MGxvQ3pBT1RsUGh0dmNzUHRwZFJGSjNDU3huRUNlWlhXU08xcHV5dEcrK09naXhaeTl0cTlUUUhEMk5GbVFnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2Mzk1ODU1CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNTVfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNTUKN3JrU2p4anQ2Y25aNERnT054UUIzQ3czRzRYUXNTMDFBZk9iVWJHWWpLSXRwZ21sSzlJbnFEUnY0cGFoVVA4N25hUldFYkxFMkJ5YUJNYkxTWGplRGc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.255/vqa-workbench-0.2.255-setup.exe"
     }
   }
 }
