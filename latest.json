@@ -1,11 +1,11 @@
 {
-  "version": "0.2.241",
-  "notes": "1. 左侧新增「源码录制」：选一个视频文件，直接按字节搬一份落盘。不经过 ffmpeg、不解码、不重封装，编码 / 分辨率 / 帧率 / 封装 / 时间戳全部原样，产物和源文件逐字节一致（实测 MD5 完全相同）。\n2. 边写边录：源文件还在增长（比如别的工具正在写 TS）时会一直跟着读，点「停止录制」才收尾——录下来的是截至停止那一刻的前缀，页面会明确写成「前缀」而不是「完成」。\n3. 过程看得见：一开录就显示源大小和产物路径，已写多少、用时、速度一路刷新；正常复制完写「与原文件逐字节一致」，中途停的写「前缀」。\n4. 网页端这个页是灰的：网页读不到工作站磁盘，也不该替工作站落文件，所以直接标「仅工作站本机可用」，不再让人点了没反应。\r\n",
-  "pub_date": "2026-12-04T03:36:05Z",
+  "version": "0.2.242",
+  "notes": "1. 源码录制新增「录制上限」：可以填秒 / 分钟，也可以填 MB / GB，到数自动收尾。单位选「不限」就是以前的样子——录到源结束，或者你点停止。\n2. 之前只能靠手点停止：跟着一个正在写的 TS 录一整晚，人得守着。现在填个「30 分钟」或「2 GB」就能走开。\n3. 被上限截断时，TS 族文件会削到最后一个整包（.ts/.mts/.trp 188 字节，.m2ts 192 字节）。以前手动停也可能停在半个包上，末尾偶尔花一下，现在不会。\n4. 上限只在工作站本机生效，网页端仍是灰的；录制跑起来后上限框会锁住，免得改了不生效还以为是没录到。\n",
+  "pub_date": "2026-12-04T04:28:25Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWdTNDN3WDArZGhCWjhVVE9URS94eEY3NkNWZkJUZ1hyeVV0bTNFbHNvbDJkbHMyTUVxM2w0UG9EakZmQ0lnYVREY1d0aFFpNnR5OFNwMG8yTjdYZ2dVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzU1MzYyCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNDFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNDEKYTlCR2RZd3Z4ekM4U0s4WHN2QVF2TWVDdkZJZmtUNFV5LzlXWlcvdHhaL1pIV01iVHgyM1J2SmVYYnNtNzlRMnNTajhXdXFzMlhnT09ZU2h6N0hhQUE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.241/vqa-workbench-0.2.241-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXIxcmFUNFBmWDlvR1lwbmRPQlB4TFVjRHEzeXdxWGxXMkVveG1ub3dnNkViZW0vS0REdFBDcmdOeDF2ajJLaWE0OUpRSFRvYjVWTmRnOWtnNU50Y3d3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzU4NDkxCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNDJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNDIKakdadEpLVktEck5xajNpWnFFckZOa2JWK0hQV0NMbUNOOThuN20vbWRBWWk3ZGZ6UVIweWdKRCtsdGRSTGlLQk8vb1BKa1duS2JBa0tNOVExWTU1QWc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.242/vqa-workbench-0.2.242-setup.exe"
     }
   }
 }
