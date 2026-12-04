@@ -1,11 +1,11 @@
 {
-  "version": "0.2.238",
-  "notes": "1. 录制红点改成呼吸灯：以前按下录制只变一点颜色，盯着画面看不出到底在不在录；现在红点缓慢明暗、按钮外扩一圈光环，起录时还弹一下。\n2. 画面里补了状态提示：起录显示「● 录制中（原流直拷 TS）」，停止显示「■ 录制已停止」，视线停在画面上也知道状态，不用低头找控制栏。\n3. 异常退出不再「装作没录」：以前进程被强杀或崩溃，界面重启后显示没在录，其实 mpv 可能还在往 rec_*.ts 里写，文件躺在录制目录没人知道。现在起录落标记、正常停止和正常退出清标记；下次启动若发现标记，播放器页直接告诉你「上次录制没有正常结束」并给出文件路径。\n4. 停播和换源会把录制收干净：以前 mpv 回到空闲后录制属性还挂着，界面一直显示「录制中」，下次起播会接着往上一段文件里写。现在停止播放即封口，换源时还会在画面提示一条「录制已停止（切换源）」。\r\n",
-  "pub_date": "2026-12-04T02:40:38Z",
+  "version": "0.2.241",
+  "notes": "1. 左侧新增「源码录制」：选一个视频文件，直接按字节搬一份落盘。不经过 ffmpeg、不解码、不重封装，编码 / 分辨率 / 帧率 / 封装 / 时间戳全部原样，产物和源文件逐字节一致（实测 MD5 完全相同）。\n2. 边写边录：源文件还在增长（比如别的工具正在写 TS）时会一直跟着读，点「停止录制」才收尾——录下来的是截至停止那一刻的前缀，页面会明确写成「前缀」而不是「完成」。\n3. 过程看得见：一开录就显示源大小和产物路径，已写多少、用时、速度一路刷新；正常复制完写「与原文件逐字节一致」，中途停的写「前缀」。\n4. 网页端这个页是灰的：网页读不到工作站磁盘，也不该替工作站落文件，所以直接标「仅工作站本机可用」，不再让人点了没反应。\r\n",
+  "pub_date": "2026-12-04T03:36:05Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW1Cd01acUhpZkxJcVN4MG9iMGREZFZFb2paejBSMytwU3FoLzVTL3hXaGtCN3p5cUpHaEhEMWJRY2hOWWxaTXBGWmVtOWhwMmc2NGFjL0VmQno2OEFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzUyMDM2CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yMzhfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yMzgKMEZHRWdXSEZKUU4vb2NnR001NkU2Q0dKNVpoQUVndHRHSi9zSHBvTEllUFlTY1d3TmcyUXhGdEM5NVlIRkdtTExvUnFjZURUazM1Z3psQlBkaXlzRGc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.238/vqa-workbench-0.2.238-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWdTNDN3WDArZGhCWjhVVE9URS94eEY3NkNWZkJUZ1hyeVV0bTNFbHNvbDJkbHMyTUVxM2w0UG9EakZmQ0lnYVREY1d0aFFpNnR5OFNwMG8yTjdYZ2dVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzU1MzYyCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNDFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNDEKYTlCR2RZd3Z4ekM4U0s4WHN2QVF2TWVDdkZJZmtUNFV5LzlXWlcvdHhaL1pIV01iVHgyM1J2SmVYYnNtNzlRMnNTajhXdXFzMlhnT09ZU2h6N0hhQUE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.241/vqa-workbench-0.2.241-setup.exe"
     }
   }
 }
