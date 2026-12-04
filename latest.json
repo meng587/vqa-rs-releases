@@ -1,11 +1,11 @@
 {
-  "version": "0.2.245",
-  "notes": "修正两处源码录制的上限与超时\n\n· HTTP 直连录长流：以前录到第 20 秒就自动收尾，还说「流已结束」，其实连接还在、数据还在来。现在只限「连不上」和「15 秒没有任何新数据」，直播可以一直录到你点停止。\n· UDP 设了大小上限（比如 5 MB）：以前收到「差几十字节才凑够一个整包」的位置就不再写、也不收尾，界面一直挂在「收流中」。现在余量不足一个整包就直接按上限收尾，产物仍然整包对齐。\n\n没动的部分：RTSP/RTMP 还是 ffmpeg -c copy（不转码，但不是逐字节一致）；m3u8 还是按播放列表顺序把切片拼起来；界面与地址栏保持 0.2.244 的样子。\r\n",
-  "pub_date": "2026-12-04T08:20:41Z",
+  "version": "0.2.246",
+  "notes": "HTTP 流停下时把尾巴对齐到整包\n\n· 上一版（0.2.245）修好了「HTTP 长流第 20 秒自己断」和「UDP 到上限不收尾」。这次补一个收尾细节：HTTP 流停止时产物末尾可能停在半个 TS 包上，而界面已经写着「末尾已对齐到整包」，说的和做的不一致。\n· 现在三条流支路在中途停下时统一按 188 整包截尾（udp / rtsp 本来就会，HTTP 这次补上）。产物末尾不会再有半包，播放器和检测都不会在结尾报错。\n\nRTSP/RTMP 仍是 ffmpeg -c copy，不转码，但不是逐字节一致。\r\n",
+  "pub_date": "2026-12-04T08:56:24Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW1zRzJLQmpXaEtvbmR6NXJUSk10RE5DUWVtWVdhc1h3Nk5PQmc3REtnUitmeEUvVjJ3Sms0aG1pL3RlMUt5RzVOMGRkdkRXVWtGMmd1aDVoTDF3aFFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzcyNDM4CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNDVfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNDUKenZXRWMrN09tZWttL3dwVlBYOW9WbGZJTi9WRnFjTllaMWtTSlNnVHg5eTNmSXpxSkFIQnVWR3ptNVQySUR1TVdIalVBdVlhNWxWeENQY2x2SDcyQnc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.245/vqa-workbench-0.2.245-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXVYMXIvUlZMTFQxZmxTUXdSSjNPWG52elc5cThIMFJnaHMvdmtlQU1Ram1nUlNJOGlGcG9DODB4VDAzZmFWQ0hUV0VNQUNxMXA1TmhQdnE1blRYc2dBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2Mzc0NTcxCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNDZfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNDYKVnI2V1RhMHA2TlR4eFp4MERHU00zbHR3akgxNERvaTR6SlMxay93Z3hEL2pwdUVSZkJWTWJEMnhJemdlRExQUzRsc0NuY0pVdmI2c0p3ZjhNRnB3QkE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.246/vqa-workbench-0.2.246-setup.exe"
     }
   }
 }
