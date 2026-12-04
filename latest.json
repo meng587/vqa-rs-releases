@@ -1,11 +1,11 @@
 {
-  "version": "0.2.256",
-  "notes": "流转面板顺序与左侧导航对齐（0.2.256）\n\n·",
-  "pub_date": "2026-12-04T15:21:18Z",
+  "version": "0.2.257",
+  "notes": "直播转码的输出地址可流转（0.2.257）\n\n·",
+  "pub_date": "2026-12-04T15:45:44Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWlzaCtUU0NDNVBYWHd1LzZXVHZrdFRTUll6djg4aVBRNThQdWpGOUJrb3JRRVZCYWtBRTBia0RRQUhGZEV0OWc4dEx6NW5NSW51ZElVTkZiSHF3Mmd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2Mzk3NjY1CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNTZfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNTYKSGJpR3djalJKd0dXZURCNXo4Z1I2TGl3YnU3RlFuS25jeFcxNk5YUTRvSk1wc0dIaThlWmdrczJjMWdDME1JSnFmeTVFcnNuek5QcXpTSjk5MTdNQUE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.256/vqa-workbench-0.2.256-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWdwcm5qN2pCZ3hMM3p6SXlPcFFIbXNXKzdsdS83WE5YdS9nMUswYVYxSlhvVUFOeDRkT09TbEF2OHdUSEJ2eWttZS9uVzF1QlhMVWQ0T2tZSExORGdNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2Mzk5MTQxCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNTdfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNTcKUDB2d3lQWkRrc01xYXQ3VUtaUnp2U2tkdi9tcWdDM3JjVU9RRkFuSnRGeExSMGl2YjRGNWYvSFkwWHQ0SzZaOEVOaGlDZ0xJd3lGYlI2WVh6czNvQ2c9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.257/vqa-workbench-0.2.257-setup.exe"
     }
   }
 }
