@@ -1,11 +1,11 @@
 {
-  "version": "0.2.246",
-  "notes": "HTTP 流停下时把尾巴对齐到整包\n\n· 上一版（0.2.245）修好了「HTTP 长流第 20 秒自己断」和「UDP 到上限不收尾」。这次补一个收尾细节：HTTP 流停止时产物末尾可能停在半个 TS 包上，而界面已经写着「末尾已对齐到整包」，说的和做的不一致。\n· 现在三条流支路在中途停下时统一按 188 整包截尾（udp / rtsp 本来就会，HTTP 这次补上）。产物末尾不会再有半包，播放器和检测都不会在结尾报错。\n\nRTSP/RTMP 仍是 ffmpeg -c copy，不转码，但不是逐字节一致。\r\n",
-  "pub_date": "2026-12-04T08:56:24Z",
+  "version": "0.2.249",
+  "notes": "0.2.249 源码录制：结束后「用时」不再乱涨、停止更跟手\n\n三件事，都是录完回看时最容易觉得「不对劲」的地方。\n\n1）用时冻在结束那一刻。旧实现每取一次状态就拿墙钟重算 (现在 - 起录时刻)，录完过一分钟切到别的页再回来，结果卡片上的「用时」会变成 01:1x，「按时长录满 xx」也跟着一起变。现在结束后记一次收尾时刻，之后不再变化。\n\n2）点「停止」立刻有反应。点下去到后端收完尾这几百毫秒里，界面写「收尾中 · 把最后一块写完、对齐到整包」，不再继续假装「收流中」；会话已经结束时也不会重复弹「正在收尾」。录制中不再显示「打开产物」，避免去双击一个正在增长的文件。\n\n3）用时和平均速度不含刷盘。几 GB 产物 sync 那几秒不再计入「用时」，平均速度不再被稀释。文件支路读块 4 MB → 1 MB，慢盘/网盘上点停止少等几百毫秒；udp 收包超时 1 秒 → 250 毫秒，和 http 支路一个精度。\n\n单测 170 passed / 2 ignored，tsc --noEmit 0。\n",
+  "pub_date": "2026-12-04T10:46:58Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXVYMXIvUlZMTFQxZmxTUXdSSjNPWG52elc5cThIMFJnaHMvdmtlQU1Ram1nUlNJOGlGcG9DODB4VDAzZmFWQ0hUV0VNQUNxMXA1TmhQdnE1blRYc2dBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2Mzc0NTcxCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNDZfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNDYKVnI2V1RhMHA2TlR4eFp4MERHU00zbHR3akgxNERvaTR6SlMxay93Z3hEL2pwdUVSZkJWTWJEMnhJemdlRExQUzRsc0NuY0pVdmI2c0p3ZjhNRnB3QkE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.246/vqa-workbench-0.2.246-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW9wSjlCZ2k3OGhwS3VxWEVITitjM2Y2QTRpWlNyZTU1QWpWVURyKzRITGdWbDNmUWQ2ZFZ1cDlVVmw5U0lRekpwd09Zb1dWYWF2WFdjcTF5OE45SWdBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzgxMjE2CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNDlfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNDkKSmdzNEJYdTRZbEo2U0I5aVRndkV6eS9EMFBFQlJmRWxmUnNpangvT2tIQ0J4ZUt6SEg1NXByelBPc2xSa2R4WEl0QngxUlN3T0ZONlNxaXZoTVJXQ1E9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.249/vqa-workbench-0.2.249-setup.exe"
     }
   }
 }
