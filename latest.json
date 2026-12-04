@@ -1,11 +1,11 @@
 {
-  "version": "0.2.244",
-  "notes": "源码录制页去掉右上角重复的「选择视频文件」按钮：它和地址栏右侧的「浏览」点下去是同一个文件选择器，两个入口叠在一起显得多余。\n现在选文件只从「浏览」进，文件路径、udp/rtp/http(s)/rtsp 地址、历史下拉都收在同一个来源栏里，一眼就知道该往哪儿填。\n功能没有减少：选中文件照样回填路径、进来源历史，回车或点开始录制即可。",
-  "pub_date": "2026-12-04T06:39:30Z",
+  "version": "0.2.245",
+  "notes": "修正两处源码录制的上限与超时\n\n· HTTP 直连录长流：以前录到第 20 秒就自动收尾，还说「流已结束」，其实连接还在、数据还在来。现在只限「连不上」和「15 秒没有任何新数据」，直播可以一直录到你点停止。\n· UDP 设了大小上限（比如 5 MB）：以前收到「差几十字节才凑够一个整包」的位置就不再写、也不收尾，界面一直挂在「收流中」。现在余量不足一个整包就直接按上限收尾，产物仍然整包对齐。\n\n没动的部分：RTSP/RTMP 还是 ffmpeg -c copy（不转码，但不是逐字节一致）；m3u8 还是按播放列表顺序把切片拼起来；界面与地址栏保持 0.2.244 的样子。\r\n",
+  "pub_date": "2026-12-04T08:20:41Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXZvMXBNRXdzNlowTmMvckRWZEFISEJ4bFNQVXZCaFJZSGtxOExvUHJiZS9OMEZIb0hhOVk4c3JWSE1RU3FkRDlzZG5uUkxsUDJYSzE5WUs4ekdZd1FFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzY2MzU3CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNDRfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNDQKZ3RObnVteVI1MmNpbGFqcXcwNDlySmtxOHQvN2dXL2RTM2NWdGplbVgwVnFZZDU4QkxURVIvdUlXTzduRnRUZkF1T0RwY2dLT0tQSkdFYyt3LzVwQWc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.244/vqa-workbench-0.2.244-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW1zRzJLQmpXaEtvbmR6NXJUSk10RE5DUWVtWVdhc1h3Nk5PQmc3REtnUitmeEUvVjJ3Sms0aG1pL3RlMUt5RzVOMGRkdkRXVWtGMmd1aDVoTDF3aFFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzcyNDM4CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNDVfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNDUKenZXRWMrN09tZWttL3dwVlBYOW9WbGZJTi9WRnFjTllaMWtTSlNnVHg5eTNmSXpxSkFIQnVWR3ptNVQySUR1TVdIalVBdVlhNWxWeENQY2x2SDcyQnc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.245/vqa-workbench-0.2.245-setup.exe"
     }
   }
 }
