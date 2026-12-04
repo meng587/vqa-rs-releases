@@ -1,11 +1,11 @@
 {
-  "version": "0.2.252",
-  "notes": "0.2.252 源码录制：录制上限改成「节目时长」，不再按录了多久\n\n现象：设 11 秒上限，本地 4K 文件录出 2.4 GB —— 按码率够放十一分钟。上限确实生效了，只是它算的是「录了 11 秒」，不是「录了 11 秒节目」。\n\n改法：时间上限直接看 TS 包里的时间戳（PTS），用最后一个减第一个当已录节目时长，够数就截断，且截在整包边界上，不留半包。本地文件是全速复制，30 秒节目通常一两秒就录完，之后不会再往里塞。拉流（udp / http / rtsp）里节目时长和墙钟本来就接近，行为不变。\n\n界面：「用时」这一格改成「已录时长」，录制中实时显示已经录了多少秒节目，进度条也按这个走。mp4 这类拿不到 TS 时间戳的源，退回按实际用时算。\n\n单测 176 passed / 2 ignored。",
-  "pub_date": "2026-12-04T12:53:42Z",
+  "version": "0.2.253",
+  "notes": "源码录制：可以从视频中间某一段开始录了\n-",
+  "pub_date": "2026-12-04T13:52:11Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWtIUVBicXg3Q3JEbXhIbU5TTUVjQy80ZjI5dkVzaTdHZTdCTGVqRytKeWFzNkplQjRaeUxOaXRheExxaHJPQUg4Zng3UDVFK3Z4WUM4cHFhYzJxcUF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2Mzg4ODA4CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNTJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNTIKMzIrQUlvWlJlQjV4bVRnZ3lBVk5jdEFaVEtKNnlqTEFyaCtVdzB6NE13Y3lMN1Z2cVp4QXplemJHVjFEdXhobHB0RThWMWF6RWhjcDZCeHhRQmM3RFE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.252/vqa-workbench-0.2.252-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWxNY0Rua2ZFRW9SaE03bHRmcGV1ZWczQkZqcXhMTGd6YzZ6MW02eGtZdnZqMHZ6ajZEYzRHNzdTQXF6cHVUdllwNHlTT3lETEY1QW94cXZGaXdHQVFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzkyMzI0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNTNfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNTMKTUZHdmJiZzhkWnZMWnArcmN2Qm5IQ1pMUGc2UnFGdUZ5bDVhSjZTeWFHNkdHZTlIaUNERDBqbEZrS05MUUZZQVN6R3p4aWI3Q0pGUUtwM2ZINndyQVE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.253/vqa-workbench-0.2.253-setup.exe"
     }
   }
 }
