@@ -1,11 +1,11 @@
 {
-  "version": "0.2.249",
-  "notes": "0.2.249 源码录制：结束后「用时」不再乱涨、停止更跟手\n\n三件事，都是录完回看时最容易觉得「不对劲」的地方。\n\n1）用时冻在结束那一刻。旧实现每取一次状态就拿墙钟重算 (现在 - 起录时刻)，录完过一分钟切到别的页再回来，结果卡片上的「用时」会变成 01:1x，「按时长录满 xx」也跟着一起变。现在结束后记一次收尾时刻，之后不再变化。\n\n2）点「停止」立刻有反应。点下去到后端收完尾这几百毫秒里，界面写「收尾中 · 把最后一块写完、对齐到整包」，不再继续假装「收流中」；会话已经结束时也不会重复弹「正在收尾」。录制中不再显示「打开产物」，避免去双击一个正在增长的文件。\n\n3）用时和平均速度不含刷盘。几 GB 产物 sync 那几秒不再计入「用时」，平均速度不再被稀释。文件支路读块 4 MB → 1 MB，慢盘/网盘上点停止少等几百毫秒；udp 收包超时 1 秒 → 250 毫秒，和 http 支路一个精度。\n\n单测 170 passed / 2 ignored，tsc --noEmit 0。\n",
-  "pub_date": "2026-12-04T10:46:58Z",
+  "version": "0.2.250",
+  "notes": "0.2.250 源码录制：时间上限现在真的能设、也真的按点停\n\n1) 上限输入框不再灰着。以前打开这一页，单位默认「不限」，输入框是禁用状态——点上去没反应，填不进数字，看着就像「时间设置没用」。现在输入框随时能填：填了数、单位还是「不限」的，按秒算，并把单位自动切到「秒」。\n\n2) 到点停得更准。旧实现一块读 1 MB，碰上慢盘/网盘一次读写卡两秒，10 秒的上限就会录成 12 秒，结果卡写着「上限 00:10 · 按时长录满 00:12」。现在改成 256 KB 一块，并且每写完一块就再对一次表，过冲从秒级压到毫秒级。\n\n3) 顺手：切单位不再清掉你已经填的数字（以前切到「不限」会把值抹掉）。\n\n单测 170 passed / 2 ignored，tsc --noEmit 0。\n",
+  "pub_date": "2026-12-04T11:40:10Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW9wSjlCZ2k3OGhwS3VxWEVITitjM2Y2QTRpWlNyZTU1QWpWVURyKzRITGdWbDNmUWQ2ZFZ1cDlVVmw5U0lRekpwd09Zb1dWYWF2WFdjcTF5OE45SWdBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzgxMjE2CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNDlfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNDkKSmdzNEJYdTRZbEo2U0I5aVRndkV6eS9EMFBFQlJmRWxmUnNpangvT2tIQ0J4ZUt6SEg1NXByelBPc2xSa2R4WEl0QngxUlN3T0ZONlNxaXZoTVJXQ1E9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.249/vqa-workbench-0.2.249-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXVza0ZObGNNWCtOZEVqRlZmMlJ2RE9tRjRySVlWQW1LV0lhaFdFOHRZMDlTRXBTT3BHdkRzMkRuZ29TdlpHZ1FsbU81aGV1UWZMa3VrNmJYNnpHWndVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2Mzg0Mzk2CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNTBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNTAKSUljdFlsYzdOc1ZQT1lGb2FWUTBZU3JHNk0vdU5hc3ZFU2FleGR5cG5kWktzRnhZK05WNjR4WDBOZ3Izb1g1S05SdXpnUElnWW1NWVRXaTY2eUhIREE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.250/vqa-workbench-0.2.250-setup.exe"
     }
   }
 }
