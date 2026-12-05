@@ -1,11 +1,11 @@
 {
-  "version": "0.2.264",
-  "notes": "0.2.264 媒体信息补齐：色彩范围、矩阵、音频位深、HDR 静态元数据\n\n- 浮层「画质」行补色彩矩阵（BT.2020nc 等）与量化范围（tv / pc）；limited 当 full 解是暗部发灰的隐形错色来源\n- 浮层「音频」行补采样格式：整数给 16/24/32 bit，AAC / AC-3 的 fltp 标成「32 位浮点」\n- 新增「HDR」行：MaxCLL / MaxFALL / 母版峰值亮度，取第 1 帧 SEI，5 s 超时，取不到就不显示\n- 后端摘要加 color_range / chroma_location / sample_fmt / bits_per_raw_sample；HDR 静态元数据只对 PQ / HLG 片源补探一次\n- ffprobe 主探测改为 12 s 限时：直播源探不到时直接回错，界面退回 mpv 实时值，不再无限等\n",
-  "pub_date": "2026-12-05T07:15:05Z",
+  "version": "0.2.265",
+  "notes": "0.2.265 浮层补实时帧率、音画差、多轨提示；level 只认 H.264/HEVC\n\n- 视频行：标称帧率与实际输出不一致时并列显示「25 fps（实际 11.88）」，机器跟不上时一眼看出是解码问题不是源问题\n- 解码行：补实时 A-V 差（mpv avsync，秒换算成毫秒带符号）；顺带修正诊断采样日志把秒当毫秒标的旧错\n- 音频行下方：多音轨 / 多字幕时提示「另有 N 条音轨 · M 条字幕」，不再让人以为只有一路\n- fmtLevel 只对 H.264（×10）与 HEVC（×30）换算，AV1 / VP9 / MPEG-2 不再显示 L0.8 之类的假 level\n",
+  "pub_date": "2026-12-05T10:00:09Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXJXQTBQcnF1clNlUi91SlJlaFVMWnhCNklDQjluVDd4UlRqdEtOWVp5cDJvb04zUW5HRzdmOTRHRnRseWk0eXR5aDdHRkVqSEVUTWhzK0VoaUpWd1FvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDU0ODkyCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNjRfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNjQKZVd5WDNyQUplVzNYTTY2b2VsVisrUmUxcEYrUFRJYjNRQ0NmZm1UYS9QcHZPTTJUT3l6YUljZlY3ODU0bHVlaVo3RHI1dVkxdmo3aHRScmVEZXRwREE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.264/vqa-workbench-0.2.264-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWlRRW9wanU0QitWczJ3WG5Ca3B6cUZYWXBTdXlEeUtxbHJUbi9XWkxyWnczZm5jRXpmYTVmZGdtbEQ5QWtLMnRJNTVsUkZZNkhQS1FZTHk4cTg1TlFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDY0Nzk1CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNjVfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNjUKN1N2NTZKNGlVMXhUMmt6Y1JqQlJNQSs5QlgwZWJKeDlOTU55RXNWTkxLcFZBK3oyOGxlMm5EWE1wV3RCeUk1RmdGZUljOEEwSDQrSEl1cEpNR2dyRHc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.265/vqa-workbench-0.2.265-setup.exe"
     }
   }
 }
