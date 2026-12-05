@@ -1,11 +1,11 @@
 {
-  "version": "0.2.265",
-  "notes": "0.2.265 浮层补实时帧率、音画差、多轨提示；level 只认 H.264/HEVC\n\n- 视频行：标称帧率与实际输出不一致时并列显示「25 fps（实际 11.88）」，机器跟不上时一眼看出是解码问题不是源问题\n- 解码行：补实时 A-V 差（mpv avsync，秒换算成毫秒带符号）；顺带修正诊断采样日志把秒当毫秒标的旧错\n- 音频行下方：多音轨 / 多字幕时提示「另有 N 条音轨 · M 条字幕」，不再让人以为只有一路\n- fmtLevel 只对 H.264（×10）与 HEVC（×30）换算，AV1 / VP9 / MPEG-2 不再显示 L0.8 之类的假 level\n",
-  "pub_date": "2026-12-05T10:00:09Z",
+  "version": "0.2.266",
+  "notes": "一致性比对：偏移读数细化到亚帧\n\n-",
+  "pub_date": "2026-12-05T13:25:40Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWlRRW9wanU0QitWczJ3WG5Ca3B6cUZYWXBTdXlEeUtxbHJUbi9XWkxyWnczZm5jRXpmYTVmZGdtbEQ5QWtLMnRJNTVsUkZZNkhQS1FZTHk4cTg1TlFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDY0Nzk1CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNjVfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNjUKN1N2NTZKNGlVMXhUMmt6Y1JqQlJNQSs5QlgwZWJKeDlOTU55RXNWTkxLcFZBK3oyOGxlMm5EWE1wV3RCeUk1RmdGZUljOEEwSDQrSEl1cEpNR2dyRHc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.265/vqa-workbench-0.2.265-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW9KWlBlcExkRUdaMmlMWjhTNzJ0MTY2MzlDbzdhWHcrWHVpazhXYVY0SU02MEk1MnVENzRkRVJBaGNBSGpUamY2Q2ZvRUpJS1BXdVBpQ1BDVDFUekFnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDc3MTM3CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNjZfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNjYKeWRDVm51OE12amxMQ0o4TXRsSUV6am93TDlZWEMva0lCQUFQamsyNUQ0bG9QakZmWVRGVEVpdGRCYVdocXVoVzFCKzRSTjZvTU5vYjJPWWtvdHV4QUE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.266/vqa-workbench-0.2.266-setup.exe"
     }
   }
 }
