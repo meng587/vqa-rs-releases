@@ -1,11 +1,11 @@
 {
-  "version": "0.2.258",
-  "notes": "直播转码输出支持自定义",
-  "pub_date": "2026-12-04T23:58:22Z",
+  "version": "0.2.259",
+  "notes": "直播转码复查后的修复版。\n\n1.",
+  "pub_date": "2026-12-05T02:06:35Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXYzdlJhSkpkSElWT1VEZlJIOUJUZjliWWtva0w1N0dkMi82ZUk1RzRkeDNJdDA0OHJZRHVZVWgvWk9ZdFRvNlU1TU9RVHRKODdWS2FpeUQ2ZUxZK1E4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDI4Njg4CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNThfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNTgKOHYwRnErVVBURjNnS3NwK0tyYUhSOGI2Sm85ZmJOS2IwWlBSa0FEc1BFVkxXOWR3eTNZNGFpYXVTUG43ZE9pRlFuQXBZNG1oazJkTnJaSVdhcWFNQWc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.258/vqa-workbench-0.2.258-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWsvd1dieDA0cDVjTjVzUVZzSkhRS3drb0hKUUtIMWlzRm5DdTdvM054dGQwZnluZnQ2MzJ5ZW14UXRpNUpiRldWMStzN3F3aURyZVhZTDdaNXdMK2c4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDM2MzgxCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNTlfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNTkKVS9PYjBUdTZDcjJ0ZHF6ZDBCa25GL3ltamg5ZEdWcHh6WTkxQ05CcWZqN0loczZnenFMVng4KzV6NUpGSmpyZWhOTjBQQm90Mk5oTm1iMzdYWUQ0RHc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.259/vqa-workbench-0.2.259-setup.exe"
     }
   }
 }
