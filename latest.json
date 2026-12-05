@@ -1,11 +1,11 @@
 {
-  "version": "0.2.262",
-  "notes": "直播转码：输出区补两条限制说明\n- PID 区提示改为只对 udp / srt / 本地 .ts 生效；RTP 输出不支持固定 PID（rtp_mpegts 不认这几个参数，填了不生效，自检会判不合格）\n- 多目标分发提示里写明：tee 下低延迟调优（muxdelay）不生效，要严格压延迟请用单目标\n",
-  "pub_date": "2026-12-05T03:25:24Z",
+  "version": "0.2.263",
+  "notes": "播放器媒体信息浮层补齐几项\n- 视频行加 level（H.264 的 L3.1 / HEVC 的 L4.1）\n- 画质行加位深与色域：8/10 bit、BT.709 / BT.2020、SDR / PQ（HDR10）/ HLG\n- 音频行加码率与声道布局（立体声 / 5.1）\n- 网络源 ffprobe 探不到时改用 mpv 实时值显示分辨率、帧率、码率，不再只有一句「探测失败」\n",
+  "pub_date": "2026-12-05T06:14:55Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWwzYk5RK1c3RGZPS1pqNTF4cjlEQ0NTUS9vOWZwTnJIa0pYMzRLWHZqK09reDdRdCtXY1c4T1o4eE9SdDFNcG55eEdvT1ZiMUpEcFlOaVdqTTNpRmdVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDQxMTEwCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNjJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNjIKUTg1RTlEYUR6NVB4NCttam16d0RJZ2k2TFoxTzczUFcreVRxb3hTbW9yMDZKcmpVOTJOc3ZQL1BqcDFnekpDWlRFeDhsTjdqSzVSVVNsdlZzVENwRHc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.262/vqa-workbench-0.2.262-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW9ZT05CcmlsYzF0MzVRbE5IS0p5c1hFZ2RpUURCOEV3S0M2K3BZT3l3YmJZdzliNURGQ3R2aHVPY2huVWFDTEJHUXUxU2RhdXR0YVc4V05QWnBFeUFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDUxMjgxCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNjNfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNjMKTU1OcG1Uc1ZoQlBVN0dvcWd0ZldseGNvSEhwUnZoaU8ycU9hOEtuRFM4Z1FpcWxybWJyN0k1V2lUVFlkZUkxR0pjOFNRcG5KL3FEOGdUSkFCbERYREE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.263/vqa-workbench-0.2.263-setup.exe"
     }
   }
 }
