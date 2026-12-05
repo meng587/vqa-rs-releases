@@ -1,11 +1,11 @@
 {
-  "version": "0.2.261",
-  "notes": "片段录制：时长框可以直接写时间码\n- 上限框除纯数字外，支持 00:00:30 / 1:30 / 30s / 1.5m / 2h（全角冒号也认），不用再配合单位下拉换算\n- 选 MB / GB 时仍按数字走，不会把「30 MB」误当 30 毫秒\n- 运行条统一显示「上限 00:00:30」，起点与时长用同一套写法\n",
-  "pub_date": "2026-12-05T03:06:37Z",
+  "version": "0.2.262",
+  "notes": "直播转码：输出区补两条限制说明\n- PID 区提示改为只对 udp / srt / 本地 .ts 生效；RTP 输出不支持固定 PID（rtp_mpegts 不认这几个参数，填了不生效，自检会判不合格）\n- 多目标分发提示里写明：tee 下低延迟调优（muxdelay）不生效，要严格压延迟请用单目标\n",
+  "pub_date": "2026-12-05T03:25:24Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWttRlRDUXNLbkhQdzM5RmJ0b3pJSy83MWxmOXg4VnlpYW5qUUFLZ01JMHZNVzdPUmI0dDJZd1ozODFuemM4R1Rla0Z0L0tKNlcvMkh0UVkwdGdqd0FRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDM5OTg0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNjFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNjEKZXE0VWM4a2VCTGVXNm1ZbWhOZmJsbU5FZG40U1ZsdWNkZlpGT3ROOU9iR1NJQkxZK09lRXRMMmtFbkJHdmF1L1lOVVRwR0hHRGhFc1REZFhtT3JDQ3c9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.261/vqa-workbench-0.2.261-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWwzYk5RK1c3RGZPS1pqNTF4cjlEQ0NTUS9vOWZwTnJIa0pYMzRLWHZqK09reDdRdCtXY1c4T1o4eE9SdDFNcG55eEdvT1ZiMUpEcFlOaVdqTTNpRmdVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDQxMTEwCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNjJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNjIKUTg1RTlEYUR6NVB4NCttam16d0RJZ2k2TFoxTzczUFcreVRxb3hTbW9yMDZKcmpVOTJOc3ZQL1BqcDFnekpDWlRFeDhsTjdqSzVSVVNsdlZzVENwRHc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.262/vqa-workbench-0.2.262-setup.exe"
     }
   }
 }
