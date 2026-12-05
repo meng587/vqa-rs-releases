@@ -1,11 +1,11 @@
 {
-  "version": "0.2.266",
-  "notes": "一致性比对：偏移读数细化到亚帧\n\n-",
-  "pub_date": "2026-12-05T13:25:40Z",
+  "version": "0.2.267",
+  "notes": "抓包导出改成如实记录，不再伪造链路层\n\n-",
+  "pub_date": "2026-12-05T14:24:37Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW9KWlBlcExkRUdaMmlMWjhTNzJ0MTY2MzlDbzdhWHcrWHVpazhXYVY0SU02MEk1MnVENzRkRVJBaGNBSGpUamY2Q2ZvRUpJS1BXdVBpQ1BDVDFUekFnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDc3MTM3CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNjZfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNjYKeWRDVm51OE12amxMQ0o4TXRsSUV6am93TDlZWEMva0lCQUFQamsyNUQ0bG9QakZmWVRGVEVpdGRCYVdocXVoVzFCKzRSTjZvTU5vYjJPWWtvdHV4QUE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.266/vqa-workbench-0.2.266-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXM2SWcyQSs5cXpwWHg1RWtwSDJmVE5QOUtmdVZnaUFqdXJheEJMcHhEYVU3aEdzcnZLUXNqNlJkc2d4cTFBZU91MUdGbDRRWGlKUzJpUVdSVEcwRFFnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDgwNjYzCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNjdfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNjcKT0oxc1hPUTIweGRtaURrakZmaFdkaTBVWGZqNVVKVE1EWWVuamd6eE1ETE1vM0oyN0dEQkVDUXVlZWZOd0tSakxVS0ZLOU1HYTJ3QTVaaDlVYmNXREE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.267/vqa-workbench-0.2.267-setup.exe"
     }
   }
 }
