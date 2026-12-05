@@ -1,11 +1,11 @@
 {
-  "version": "0.2.259",
-  "notes": "直播转码复查后的修复版。\n\n1.",
-  "pub_date": "2026-12-05T02:06:35Z",
+  "version": "0.2.260",
+  "notes": "直播转码收尾修复：\n- CBR 补 HRD 填充：libx264 静态画面不再掉码率（实测静态源 71k → 2015k，目标 2000k）\n- 定时任务：跑完自动从列表移除，不再挂着「还有 0 分钟」；不限时长的排定点取消能真正停流\n- 自检：核对设定的固定 PID 是否真在流里；期望码率改按线路码率比，不再恒定报「偏离 +50%」\n- 断流重连：输出时间接上累计值不再跳回 0；退避加 0–0.8s 抖动，多路不会同时重连\n- 停一路不再把整个页面置成「待机」，还有别的路在跑就切过去\n",
+  "pub_date": "2026-12-05T02:29:34Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWsvd1dieDA0cDVjTjVzUVZzSkhRS3drb0hKUUtIMWlzRm5DdTdvM054dGQwZnluZnQ2MzJ5ZW14UXRpNUpiRldWMStzN3F3aURyZVhZTDdaNXdMK2c4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDM2MzgxCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNTlfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNTkKVS9PYjBUdTZDcjJ0ZHF6ZDBCa25GL3ltamg5ZEdWcHh6WTkxQ05CcWZqN0loczZnenFMVng4KzV6NUpGSmpyZWhOTjBQQm90Mk5oTm1iMzdYWUQ0RHc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.259/vqa-workbench-0.2.259-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXUvNzI3ZmtteFpkT2FCQ2sxZ0tGeXd4Y1hDTjk5TjY1bTRpVVpkZGlqemdKMFpKeGJIcWJNOEMxaDVCOHNRN2R5ZUwvZGpZaThHbm9hZ1hJNFNYa3dZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDM3NzYxCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNjBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNjAKczdCNDFHdzN1eVA2UDF5Y0hLTXFlNlhiYWdOS2VBZlkwTnJHdlNET0NuZ0xHZVZLQWc5MVVkdTFTSnVzU0thMUVBTDIrbUdXTFg3TGNLcE11d2pMQmc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.260/vqa-workbench-0.2.260-setup.exe"
     }
   }
 }
