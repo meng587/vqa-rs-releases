@@ -1,11 +1,11 @@
 {
-  "version": "0.2.270",
-  "notes": "0.2.270\n\n界面底层整理：启动计时、统一提示（不改布局、不改业务逻辑）\n\n- 新增启动计时：每个页面初始化耗时与总时长，写进事件日志（来源 boot），「关于 → 诊断」可查；以前谈启动慢全靠猜\n- 新增统一轻提示 toast（右下角、按序堆叠、3 秒自散、点一下即关）；流转页原来的自建提示条改用它\n- 两处浏览器原生弹窗改为 toast：文件上传失败、指标阈值不是正数\n- 样式清理：删掉已废弃的 .flowtoast 与 3 条完全重复的规则；其余同名选择器声明不同（渐变覆盖、窄屏覆盖），属正常级联，未动\n- 未做代码分割：主包 1.44 MB 的原因为所有页面模块启动即加载，但各页 init 里挂着全局监听与定时器（AI 抽屉、右键菜单、告警轮询依赖它们），拆分风险大于收益，等启动计时数据出来再定",
-  "pub_date": "2026-12-06T04:03:56Z",
+  "version": "0.2.271",
+  "notes": "- 清理 96 个已废弃的样式类：删掉 151 条死规则、修剪 4 处混合选择器，样式体积 -5.5%（gzip -2.1 KB）\n- 三件套核查工具入库：静态引用扫描、运行时 DOM 反查、新旧样式逐元素比对，改样式前可先跑一遍\n- 复查：花括号与注释配对完整、改动只删不加、新旧样式逐元素比对差异与同版本对照组一致",
+  "pub_date": "2026-12-06T10:19:16Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWlyeUFpQy9jOGVIanNVelMxY3doQVNDWXJ4TjBTdnRLM0wvOGE4Qm10aU9MZWZEd2JKMHlkWENzK0xVbkxKS05BU2F2WDB4YVM5WHBLMDkzNFRSQXd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTI5ODIyCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNzBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNzAKN1V0Y3RQSGQ2blNMYmZVcGgySkE2bjJUWWp4TUxWM3JWZ0xWRHVKZDdtbHF1U0l4K21sVFhqcW12US9aL1UyakpJQjZBemNhYld0cXpQTnpkRVdPREE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.270/vqa-workbench-0.2.270-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXJjMW9RSEpQTG5URHNkcFBiaXY2dEd6VUFiSDFvaDlQUFVOVm41aHI4NW1GV2pCUzlKS2R2Q2JGQVpjRm5tQUJFQXpOdFl6YmdIbDhNb3RXVmdIUlFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTUyMzQyCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNzFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNzEKbExjMzlJdVo0dDFhS3F5SzgrTVJIV2tmUVFBNk1sU2dLaFlrVjdRd1lUUlhMZHRGSTc5b083MlZYMlY2TDM2a3ZyOWY4MGhha2hON3VvOThEcUwvQlE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.271/vqa-workbench-0.2.271-setup.exe"
     }
   }
 }
