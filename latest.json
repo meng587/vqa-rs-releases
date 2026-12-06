@@ -1,11 +1,11 @@
 {
-  "version": "0.2.268",
-  "notes": "0.2.268\n\n抓包取证口径补齐\n-",
-  "pub_date": "2026-12-06T01:46:29Z",
+  "version": "0.2.269",
+  "notes": "0.2.269\n\n全面核查与发版链路修复（无界面、无算法变化）\n\n- 发版说明改为文件传入（-NotesFile），修掉 0.2.266 起 Release 正文只剩第一行的根因；0.2.266/0.2.267/0.2.268 的正文已在 GitHub 与 AtomGit 双端回填完整\n- 修复 AtomGit 更新 Release 的写法：PATCH /releases/{tag} + private-token 头 + name 字段（此前按 id 更新全部 405）\n- 抓包 meta.json 新增 ttl_error 字段：TTL 取不到时写明原因，不再只在 notes 里说「原因记在 ttl_error」而 JSON 里没有\n- 5 个 xcode_*_smoke 示例补齐 XcodeCfg 新增字段，cargo test / clippy --all-targets 不再因示例编译失败\n- 验证：vqa-core 223 单测全绿；全目标 0 error；vqa-tauri 0 error / 112 warning",
+  "pub_date": "2026-12-06T02:17:20Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXZieE9OTlRjWTEwa2JtNG9xYWJ0Z1gzRm9mKytzd2xvK0lGRzdyQ1VhQTMrVHkvYnJpbFNsRUZ0ZEpDaXhvaXBMUVNrYmJxSnhucTF2RXRmOW1tcGdVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTIxNTc1CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNjhfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNjgKeUszSmVIa1Zmb21nTUhqQWtWSVFzQjhqR2ZzODVvb0lINnNmVkNaRGdoZWdQSGVpejNKSWN5SmhiR09QRU5KNGNzNzVrOHUyUG01eCt2cGxmd2xjQVE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.268/vqa-workbench-0.2.268-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWdnYk9tY1RIaFRpYXg1emU4YW43MGlXREp0WHk3bnlqV0tkWHh5Qkw5NVlkSFQ0QytDUUdnc3ZybEFNL3V3M2E2dGIxVkViSkpxcXpoM2d4Y1VqWmcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTIzNDM3CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNjlfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNjkKSTJPQ0JmLzljS3RmbmU1V1duQUtUZUpYVEwrMFZJTExpSjNzOS9heXZ6S0xnaGpwNzdVNWk0R1RiWW5YWEhRc2w5RERkKzBuRHRKY3FLeXAvTTNNRGc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.269/vqa-workbench-0.2.269-setup.exe"
     }
   }
 }
