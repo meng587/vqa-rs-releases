@@ -1,11 +1,11 @@
 {
-  "version": "0.2.269",
-  "notes": "0.2.269\n\n全面核查与发版链路修复（无界面、无算法变化）\n\n- 发版说明改为文件传入（-NotesFile），修掉 0.2.266 起 Release 正文只剩第一行的根因；0.2.266/0.2.267/0.2.268 的正文已在 GitHub 与 AtomGit 双端回填完整\n- 修复 AtomGit 更新 Release 的写法：PATCH /releases/{tag} + private-token 头 + name 字段（此前按 id 更新全部 405）\n- 抓包 meta.json 新增 ttl_error 字段：TTL 取不到时写明原因，不再只在 notes 里说「原因记在 ttl_error」而 JSON 里没有\n- 5 个 xcode_*_smoke 示例补齐 XcodeCfg 新增字段，cargo test / clippy --all-targets 不再因示例编译失败\n- 验证：vqa-core 223 单测全绿；全目标 0 error；vqa-tauri 0 error / 112 warning",
-  "pub_date": "2026-12-06T02:17:20Z",
+  "version": "0.2.270",
+  "notes": "0.2.270\n\n界面底层整理：启动计时、统一提示（不改布局、不改业务逻辑）\n\n- 新增启动计时：每个页面初始化耗时与总时长，写进事件日志（来源 boot），「关于 → 诊断」可查；以前谈启动慢全靠猜\n- 新增统一轻提示 toast（右下角、按序堆叠、3 秒自散、点一下即关）；流转页原来的自建提示条改用它\n- 两处浏览器原生弹窗改为 toast：文件上传失败、指标阈值不是正数\n- 样式清理：删掉已废弃的 .flowtoast 与 3 条完全重复的规则；其余同名选择器声明不同（渐变覆盖、窄屏覆盖），属正常级联，未动\n- 未做代码分割：主包 1.44 MB 的原因为所有页面模块启动即加载，但各页 init 里挂着全局监听与定时器（AI 抽屉、右键菜单、告警轮询依赖它们），拆分风险大于收益，等启动计时数据出来再定",
+  "pub_date": "2026-12-06T04:03:56Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWdnYk9tY1RIaFRpYXg1emU4YW43MGlXREp0WHk3bnlqV0tkWHh5Qkw5NVlkSFQ0QytDUUdnc3ZybEFNL3V3M2E2dGIxVkViSkpxcXpoM2d4Y1VqWmcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTIzNDM3CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNjlfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNjkKSTJPQ0JmLzljS3RmbmU1V1duQUtUZUpYVEwrMFZJTExpSjNzOS9heXZ6S0xnaGpwNzdVNWk0R1RiWW5YWEhRc2w5RERkKzBuRHRKY3FLeXAvTTNNRGc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.269/vqa-workbench-0.2.269-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWlyeUFpQy9jOGVIanNVelMxY3doQVNDWXJ4TjBTdnRLM0wvOGE4Qm10aU9MZWZEd2JKMHlkWENzK0xVbkxKS05BU2F2WDB4YVM5WHBLMDkzNFRSQXd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTI5ODIyCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNzBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNzAKN1V0Y3RQSGQ2blNMYmZVcGgySkE2bjJUWWp4TUxWM3JWZ0xWRHVKZDdtbHF1U0l4K21sVFhqcW12US9aL1UyakpJQjZBemNhYld0cXpQTnpkRVdPREE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.270/vqa-workbench-0.2.270-setup.exe"
     }
   }
 }
