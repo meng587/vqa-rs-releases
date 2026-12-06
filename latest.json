@@ -1,11 +1,11 @@
 {
-  "version": "0.2.271",
-  "notes": "- 清理 96 个已废弃的样式类：删掉 151 条死规则、修剪 4 处混合选择器，样式体积 -5.5%（gzip -2.1 KB）\n- 三件套核查工具入库：静态引用扫描、运行时 DOM 反查、新旧样式逐元素比对，改样式前可先跑一遍\n- 复查：花括号与注释配对完整、改动只删不加、新旧样式逐元素比对差异与同版本对照组一致",
-  "pub_date": "2026-12-06T10:19:16Z",
+  "version": "0.2.272",
+  "notes": "1. 编译告警清零：删掉源码录制里没人 join 的空线程句柄、预览槽位没人读的空运行标志；2. 音画同步进度变量去掉空初值，TS 描述去掉多余括号；3. 片段起点 PTS 保留并注明用途。功能与界面无变化。",
+  "pub_date": "2026-12-06T12:52:14Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXJjMW9RSEpQTG5URHNkcFBiaXY2dEd6VUFiSDFvaDlQUFVOVm41aHI4NW1GV2pCUzlKS2R2Q2JGQVpjRm5tQUJFQXpOdFl6YmdIbDhNb3RXVmdIUlFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTUyMzQyCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNzFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNzEKbExjMzlJdVo0dDFhS3F5SzgrTVJIV2tmUVFBNk1sU2dLaFlrVjdRd1lUUlhMZHRGSTc5b083MlZYMlY2TDM2a3ZyOWY4MGhha2hON3VvOThEcUwvQlE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.271/vqa-workbench-0.2.271-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXJlUHFjK0lOdGdvY1BhY2JkZDlpakJ4RVFxZXFvNlcrVWFnb1hBWHJmK2RHcW5hT1F0MWJGWTBYL3NjYmtVOG00Zkc1M3lobFFPNjhJejl6RHo0NndZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTYxNTIwCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNzJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNzIKaFBzN24vTVZ5MmFwZENDczd4MXc0aWJyNlV6blBvbU41THpLZTBPK0VqMTlFbGxqMDFQWlNMdVo5V1cyUjVPWVd5UzFSS2w5aVRzQ0M4S09KY1FXQ1E9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.272/vqa-workbench-0.2.272-setup.exe"
     }
   }
 }
