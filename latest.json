@@ -1,11 +1,11 @@
 {
-  "version": "0.2.278",
-  "notes": "0.2.278 拖入文件直接开播\n\n- 把视频文件拖到播放器窗口（或正在播放的画面上）就直接开始播放，不用再点「开始播放」\n- 拖入后走完整起播管线（探测、必要时的桥转码），状态提示「正在播放 xxx」；播放中拖入新文件即切换\n- 不再只做后台预热——原来的提示「已加入，正在后台预热」相应去掉",
-  "pub_date": "2026-12-07T09:20:46Z",
+  "version": "0.2.279",
+  "notes": "0.2.279 合规检测：码率标准列对齐 + 收流丢包提示\n\n- 高清视频码率的「标准」列只显示本机检测点实际生效的门限（AVS+/H.264 8Mbps，AVS2/H.265 6Mbps），不再同时列「电视台输出点 11Mbps」——该门限不属于本机取的传输侧信号，写在一起会让 9Mbps 的高清流看着像不该合格\n- 收流实测码率新增可信度提示：视频 PID 有连续性计数错时，备注追加「连续性计数错 N 个（约占 M%），读数可能因丢包偏低」，只提示不改判定\n- 依据表里补上实测口径说明：收流时按视频 PID 净荷字节实测，11Mbps 仅作背景，不参与判定",
+  "pub_date": "2026-12-07T10:33:21Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW5JRXc0aUJqVWk5UkoxWFNUMldWbG5va2lFL2c5ZXc2em1HcTJPWlVQaTNEeE81K1RGZ2FJTWFqYU03VlZXWUxJTGx6MGVzd3BIWTVmYXhhU0VmQUFvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjM1MjQzCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNzhfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNzgKa1Q3VUdPaDQraktlY1BXVzgzWER2R3pVdCs0bC84MU9oMy9vRFVwOS9lNUZ6Mm9obDVpbHVBdkk1M1A5T2g2V2lpZkhmTWJqT2tHZHFEWUVscFJyQ1E9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.278/vqa-workbench-0.2.278-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWpXZU1LNUJValc2dUo3ZXJHcjBwSEJWQzFiV3dmMVQxODdOdTJqVUo0SFo2Y3ZYZkpFbnJNY0RHVXo5UHRldWVXNkZIUFlaOHk1NG4zUW1hY2tmMmdFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjM5NTg3CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNzlfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNzkKRHJoMnBWcTBvK2hHKzMrdUJLaWRXb2JKZWpoWWJVcWkrclhUcnRkN01oSXhaRFVCUDl4MHFyTUFITGNhbFgrZll1VGJ0NTgva0Z6VHRHUkNKbDBOREE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.279/vqa-workbench-0.2.279-setup.exe"
     }
   }
 }
