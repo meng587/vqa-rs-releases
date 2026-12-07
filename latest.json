@@ -1,11 +1,11 @@
 {
-  "version": "0.2.272",
-  "notes": "1. 编译告警清零：删掉源码录制里没人 join 的空线程句柄、预览槽位没人读的空运行标志；2. 音画同步进度变量去掉空初值，TS 描述去掉多余括号；3. 片段起点 PTS 保留并注明用途。功能与界面无变化。",
-  "pub_date": "2026-12-06T12:52:14Z",
+  "version": "0.2.273",
+  "notes": "1. 修掉 4K 起播闪两下的问题：起播时 D3D11 交换链改成一步进 10bit（rgb10_a2），不再先建 8bit 再重建一次；2. 起播阶段加一层遮罩，洞刚开露出的黑底子窗被盖住，首帧真正上屏后再淡出，切页/停止自动撤掉。功能与界面元素无变化。",
+  "pub_date": "2026-12-07T03:11:26Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXJlUHFjK0lOdGdvY1BhY2JkZDlpakJ4RVFxZXFvNlcrVWFnb1hBWHJmK2RHcW5hT1F0MWJGWTBYL3NjYmtVOG00Zkc1M3lobFFPNjhJejl6RHo0NndZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTYxNTIwCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNzJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNzIKaFBzN24vTVZ5MmFwZENDczd4MXc0aWJyNlV6blBvbU41THpLZTBPK0VqMTlFbGxqMDFQWlNMdVo5V1cyUjVPWVd5UzFSS2w5aVRzQ0M4S09KY1FXQ1E9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.272/vqa-workbench-0.2.272-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW55b0RLTWlZQ05Ycnkrc1lXWFJ0VWNsVVpOejcvLzBxc1F0SlNlU2ZQVVdaZnRJMXpKamhieEVpQWh5ays5ekdPa3lCVk0yRElwMS9TM2tQRkxCeUFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjEzMDg0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNzNfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNzMKSU85MUt2TUlQWWJuQ01IamcvdGJ1d0R2UUFZeThqOCtDN3pTZGFtc0I4blc1b3ZmamhEek40OGowSzh6OC9CMVQrRUhhRVl3a0ZxbmVCVlkwUWlLQ1E9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.273/vqa-workbench-0.2.273-setup.exe"
     }
   }
 }
