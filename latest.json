@@ -1,11 +1,11 @@
 {
-  "version": "0.2.280",
-  "notes": "0.2.280 合规检测：修 MPEG-2 码率判不了 + 丢包占比按实际丢包数算 + 收流节目项不再空白\n\n- 修 MPEG-2 流的视频码率判不了：ffprobe 给的 codec_name 是 mpeg2video，判定白名单里写的是 mpeg2，直接比对永远不命中，导致有线电视最常见的 MPEG-2 流显示「编码方式未取到、门限待定」、码率整项不做判定。现在先把 codec_name 归一成判定键（mpeg2video→mpeg2、cavs→avs），显示和判定同一套口径；实测 7.9Mbps 的 MPEG-2 流现在按高清 8Mbps 判不合格\n- 修丢包占比低估：原来按「连续性计数错次数」算占比，但一次计数跳变可能丢多个包（一个 1316 字节的 UDP 包丢了就是 7 个 TS 包同时丢），实测 0.5% 的丢包被显示成 0.07%。现在按跳变差值累加实际丢失包数，占比与真实丢包率一致（实测 0.45%）；往回跳（乱序）只按 1 个计，不夸大成大批丢包\n- 修收流模式下节目技术质量整块探测不到：原来起流就拿 URL 去探 ffprobe，可收流 socket 已经占住端口，ffprobe 再 bind 同一地址拿不到数据、卡到超时，状态又被置成「探测中」，导致后面攒够样本再探的分支永远不执行 —— 分辨率、编码方式、码率门限一直是空的。现在起流只标「待探测」，由快照在攒够裸 TS 样本后真正发起探测；收流超过 15s 时落盘阈值从 8MB 降到 2MB，标清流不用再等半分钟\n- 丢包提示仍是只写备注、不改判定",
-  "pub_date": "2026-12-07T12:48:20Z",
+  "version": "0.2.281",
+  "notes": "0.2.281 合规检测：编码方式不在规范表里时标\"待确认\"，不再判不合格\n\n- 视频编码方式这一项原来只要 codec_name 不在表 1/2 的清单里就判不合格（fail），可\"表里没有\"意味着这份检测规范没覆盖它 —— 有线电视前端很常见的 MPEG-2、以及 AVS3 都属于这种，跟\"编码不合规\"是两件事\n- 现在改为：codec_name 取不到 → 待确认（原逻辑不变）；取到了但表里没列 → 也标待确认，备注写明\"表 1/2 未列该编码方式，属规范未覆盖，需人工确认适用范围\"。现场不会再因为一个规范范围问题去查编码故障\n- 码率那一项不受影响：MPEG-2 照旧按高清 8Mbps 判，7.9Mbps 的流仍判不合格；表里列明的 AVS+/H.264/AVS2/H.265 仍正常判合格\n- 若要把 MPEG-2 正式纳入检测范围，需要在规范档案里加一行（含对应门限），那是另一件事",
+  "pub_date": "2026-12-07T13:18:53Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXY2ME42eTdUZytSeE9XWU5jbWxSOTcvci9reUhmMGlQYkIrem11KytqcFpjMW1sSFJZQmxvQTVNVnI0TzRMT0JjQmlZOHFwb1hidnNVWUxzNkNHS2dZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjQ3Njg3CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yODBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yODAKd3ZodDZLM082MGthNmFKR1BWWVdLdVluM01YK2cveElIRHpDSjVZaXJlT1VWSjQwWkNRWFRveStvRll3bE9NL2piZWprTDIrUGd6amZEWXA1TDhOQkE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.280/vqa-workbench-0.2.280-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXB4dTRlZ1MyMTN1cDZ1MjhiZDBrWFdKWDRLek1mRXU4bHJXOExrYjd4K3doL0NyK1lNam81RFRhTEtMZUlENDFjNUtmYW5UNitHZkpEVktzenRMUGdVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjQ5NTE5CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yODFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yODEKU2RlNzF3MlBMUm9wR21jaHQzWEVCK1lhL05hQjFxYjYzTUpwQktLOHd3NU0yNXVEK1VKc3RlQms0MFBsc1U5NWNjOVpyMnQvZnNIMFlNVDdnU1Z0QXc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.281/vqa-workbench-0.2.281-setup.exe"
     }
   }
 }
