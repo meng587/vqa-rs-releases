@@ -1,11 +1,11 @@
 {
-  "version": "0.2.281",
-  "notes": "0.2.281 合规检测：编码方式不在规范表里时标\"待确认\"，不再判不合格\n\n- 视频编码方式这一项原来只要 codec_name 不在表 1/2 的清单里就判不合格（fail），可\"表里没有\"意味着这份检测规范没覆盖它 —— 有线电视前端很常见的 MPEG-2、以及 AVS3 都属于这种，跟\"编码不合规\"是两件事\n- 现在改为：codec_name 取不到 → 待确认（原逻辑不变）；取到了但表里没列 → 也标待确认，备注写明\"表 1/2 未列该编码方式，属规范未覆盖，需人工确认适用范围\"。现场不会再因为一个规范范围问题去查编码故障\n- 码率那一项不受影响：MPEG-2 照旧按高清 8Mbps 判，7.9Mbps 的流仍判不合格；表里列明的 AVS+/H.264/AVS2/H.265 仍正常判合格\n- 若要把 MPEG-2 正式纳入检测范围，需要在规范档案里加一行（含对应门限），那是另一件事",
-  "pub_date": "2026-12-07T13:18:53Z",
+  "version": "0.2.282",
+  "notes": "0.2.282 合规检测：规范里没有的编码方式，码率也不判了\n\n- 接着 0.2.281 的口径走完：既然表 1/2 没列 MPEG-2、AVS3 这些编码方式，它们的码率也没有对应门限，之前却都套了高清 8Mbps 那条线 —— 那条线是给 AVS+/H.264 的，套错了会把规范范围问题判成\"码率不合格\"\n- 现在只对表里列明的编码方式落门限：高清 AVS2/H.265 ≥6Mbps、AVS+/H.264 ≥8Mbps，超高清 AVS2/H.265 ≥36Mbps；表里没列的编码方式照样实测、照样显示码率，但不判合格与否，标准列直接写\"表 1/2 未列 XXX 编码方式，无对应码率门限\"，备注说明不在规范范围内\n- 编码方式没取到（ffprobe 没读到）仍按原来的处理：高清档 6/8 分不清不判，超高清仍按 36Mbps（表里两种编码方式都是这条线），\"没读到\"和\"不在表里\"分开对待\n- 说明页序号 11 的检测手段同步补了一句：表 1/2 未列的编码方式只实测显示码率，不判合格与否",
+  "pub_date": "2026-12-07T13:49:26Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXB4dTRlZ1MyMTN1cDZ1MjhiZDBrWFdKWDRLek1mRXU4bHJXOExrYjd4K3doL0NyK1lNam81RFRhTEtMZUlENDFjNUtmYW5UNitHZkpEVktzenRMUGdVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjQ5NTE5CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yODFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yODEKU2RlNzF3MlBMUm9wR21jaHQzWEVCK1lhL05hQjFxYjYzTUpwQktLOHd3NU0yNXVEK1VKc3RlQms0MFBsc1U5NWNjOVpyMnQvZnNIMFlNVDdnU1Z0QXc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.281/vqa-workbench-0.2.281-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXF1eWhlMjN0dVpaTHNoaC9CNkViNFdKR2thK0R5MWxGUmZZd2Jva21tQXdqbjQ5ckFkL2pHM1ZvcGhBVE1PZklBcHRpN01xcUt5cDVKRTBLMzQ5K2dVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjUxMzUzCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yODJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yODIKSTZzLy81RTExTWZHcFdVK24venZNSlovTDloYmluVDFqekFCQkZ6VTlyY3ZhTGpQaVNFYkptZFNSSUNOaG4rdTBoRW1pbEpXR1k4dGxXL2dFWS9lRFE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.282/vqa-workbench-0.2.282-setup.exe"
     }
   }
 }
