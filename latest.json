@@ -1,11 +1,11 @@
 {
-  "version": "0.2.282",
-  "notes": "0.2.282 合规检测：规范里没有的编码方式，码率也不判了\n\n- 接着 0.2.281 的口径走完：既然表 1/2 没列 MPEG-2、AVS3 这些编码方式，它们的码率也没有对应门限，之前却都套了高清 8Mbps 那条线 —— 那条线是给 AVS+/H.264 的，套错了会把规范范围问题判成\"码率不合格\"\n- 现在只对表里列明的编码方式落门限：高清 AVS2/H.265 ≥6Mbps、AVS+/H.264 ≥8Mbps，超高清 AVS2/H.265 ≥36Mbps；表里没列的编码方式照样实测、照样显示码率，但不判合格与否，标准列直接写\"表 1/2 未列 XXX 编码方式，无对应码率门限\"，备注说明不在规范范围内\n- 编码方式没取到（ffprobe 没读到）仍按原来的处理：高清档 6/8 分不清不判，超高清仍按 36Mbps（表里两种编码方式都是这条线），\"没读到\"和\"不在表里\"分开对待\n- 说明页序号 11 的检测手段同步补了一句：表 1/2 未列的编码方式只实测显示码率，不判合格与否",
-  "pub_date": "2026-12-07T13:49:26Z",
+  "version": "0.2.283",
+  "notes": "0.2.283 合规检测：音频格式、声道配置也按\"规范里有就有\"处理，界面不再一片绿\n\n- 音频格式跟上编码方式的口径：表 1/2 只列 MPEG-1 Layer2、AAC、AC-3，E-AC-3、AC-4 这些表外格式原来判\"不合格\"，现在改标待确认并注明\"属规范未覆盖，需人工确认适用范围\"\n- 音频码率只对表里列明的声道配置落门限（立体声 ≥256kbps、5.1 环绕声及三维声 ≥384kbps）；单声道、3/4/7 声道这些表外配置不再套 256kbps 硬判，备注会说明是\"配置不在表内\"还是\"声道数没取到\"\n- 视频编码类和级：编码方式不在表 1/2 内的（MPEG-2、AVS3 等），原来读到 Profile/Level 也写\"ffprobe 未给出可判的 Profile/Level\"——这话不对，实际读到了 Main、L0.4，只是规范没给这类编码方式定类级要求；现改为如实说明表 1/2 未列该类级要求\n- 分辨率：1280×720 这类非表列分辨率原来备注写\"高清档\"，看着像合格；现改为注明表 1/2 只列 1920×1080 / 3840×2160，该分辨率不在其中\n- 界面：批量行、单跑行、轮询汇总原来只看\"不合格数=0\"就标绿并显示\"已完成 / 全部合格\"，有未标注项时也是绿的——现场扫一眼会当成全都过了。现在只要有未标注项就标黄\"有待确认项\"，汇总结论与配色同步调整；收流节目项探测失败时把 probe_state 的错误文本带出来（前 80 字），不再只说\"直播流无法取编码参数\"\n- 单测同步：单声道无门限判\"未标注\"，立体声仍按 256kbps 判",
+  "pub_date": "2026-12-07T18:34:32Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXF1eWhlMjN0dVpaTHNoaC9CNkViNFdKR2thK0R5MWxGUmZZd2Jva21tQXdqbjQ5ckFkL2pHM1ZvcGhBVE1PZklBcHRpN01xcUt5cDVKRTBLMzQ5K2dVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjUxMzUzCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yODJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yODIKSTZzLy81RTExTWZHcFdVK24venZNSlovTDloYmluVDFqekFCQkZ6VTlyY3ZhTGpQaVNFYkptZFNSSUNOaG4rdTBoRW1pbEpXR1k4dGxXL2dFWS9lRFE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.282/vqa-workbench-0.2.282-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXViSjRLWlZsd3Y3bnV1amJibVJMOWlaN1dFdDlXcVdYVmVQdy9ZUWJOT3Y2TUh2cDZTSWEwOGJ2OXhZczV3MlFhVCttbXdEcUlCTTVPV3I1NllocVFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjY4NDU4CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yODNfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yODMKbXBXcHRDZlNXU3dsVTl4aUp6VTVoMmU5ZzlxRUViZmRZeFVhSythSjRCL255cmFXcHF3NGVyYkIrekhCTzJYWE1YaFZzN0JvK3ZWb080U3IyeVpyQVE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.283/vqa-workbench-0.2.283-setup.exe"
     }
   }
 }
