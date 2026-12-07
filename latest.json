@@ -1,11 +1,11 @@
 {
-  "version": "0.2.277",
-  "notes": "0.2.277 播放器录制计时与落盘修复\n\n- 录制中显示已录时长与已写大小：控制条按钮变「录制 00:00:12」，底栏加红色「● 录制中 00:00:12 · 128.4 MB」胶囊，悬停看正在写入的文件路径\n- 修掉「点了录制却没有文件」的老问题：mpv 的 stream-record 只在打开流时读取，播放中途设置会静默失效；改为先置属性、再按当前位置重开当前源，录到的就是从这一刻起的内容\n- 录制中播放结束或断流，自动收尾并在提示条报「录了多久、多大」，不再一直挂着「录制中」\n- 起录 1.5 秒后自检片源参数集：片源只在文件头带 SPS/PPS 时，中途起录的文件解不出画面，界面明确提示，不再默默产出坏文件\n- 合规检测页「来源」历史下拉重排：一行一条、与输入框等宽、超长省略、当前值高亮、末尾「清空输入」，不再挤成两列被裁\n- 抓包页与分析页的来源历史统一到同一套组件，排版与清空文案一致",
-  "pub_date": "2026-12-07T08:54:53Z",
+  "version": "0.2.278",
+  "notes": "0.2.278 拖入文件直接开播\n\n- 把视频文件拖到播放器窗口（或正在播放的画面上）就直接开始播放，不用再点「开始播放」\n- 拖入后走完整起播管线（探测、必要时的桥转码），状态提示「正在播放 xxx」；播放中拖入新文件即切换\n- 不再只做后台预热——原来的提示「已加入，正在后台预热」相应去掉",
+  "pub_date": "2026-12-07T09:20:46Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW5NOFdPbmJHWHJZUVNKaVB6bEw1Z29SdVc0Z0x6emJVcjBSamJvRnZSR09EWUdIaGl2YTVsZkE1QXBlUlgxSU1nWlQ5dGkzMjFRTzM3ZVZpMEJIQlFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjMzNjkwCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNzdfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNzcKRFBCYURBVGhGdVpDK0VBKzNPOXl0dnc0ZlB3OWRJak9HSHZKMDI4Wk9mU29UM2hnbFNQY2w1d2JzcFZkMXZERnZEK2lRLzBpNjRCMndnZHFGUTJ6Qnc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.277/vqa-workbench-0.2.277-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW5JRXc0aUJqVWk5UkoxWFNUMldWbG5va2lFL2c5ZXc2em1HcTJPWlVQaTNEeE81K1RGZ2FJTWFqYU03VlZXWUxJTGx6MGVzd3BIWTVmYXhhU0VmQUFvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjM1MjQzCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNzhfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNzgKa1Q3VUdPaDQraktlY1BXVzgzWER2R3pVdCs0bC84MU9oMy9vRFVwOS9lNUZ6Mm9obDVpbHVBdkk1M1A5T2g2V2lpZkhmTWJqT2tHZHFEWUVscFJyQ1E9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.278/vqa-workbench-0.2.278-setup.exe"
     }
   }
 }
