@@ -1,11 +1,11 @@
 {
-  "version": "0.2.274",
-  "notes": "1. 起播黑闪修复补齐：纯音频/无视频轨的来源不再让遮罩久盖视频区（拿不到画面尺寸即放行）；2. 起播遮罩继续负责盖住洞开初期的黑底子窗，首帧上屏后淡出。功能与界面元素无变化。",
-  "pub_date": "2026-12-07T03:27:43Z",
+  "version": "0.2.275",
+  "notes": "合规检测页「读数不全」修复（收流模式也能测全）\n\n- 视频/音频编码码率：TS 容器本来就不写流级 bit_rate，ffprobe 怎么探都拿不到；改为在收流线程里按 PID 统计 TS 字节，再用「字节/时长」折算实测码率回填。判定门限与离线路径同一套（超高清 ≥36Mbps，高清 H.265/AVS2 ≥6Mbps、其余 ≥8Mbps）。\n- 事件类（表 2 序号 19/21 视频连续无丢帧、声音连续无中断）：以前收流模式恒为「— 未标注」，现在逐包就地统计连续性计数错误、无有效净荷、最长连续无净荷段，收流时即可判；PCR-only 合法插入包不计入无净荷。\n- 转换曲线/色域：VUI 里写 reserved / unknown / unspecified 只表示「没声明」，以前被当成不合格，现在按「未标注」处理并在说明里写明原因。\n- 序号 20/22（解码正确、画面主观异常）仍需逐帧解码，收流模式保持未标注，说明里写明改用离线文件检测或走一致性比对/音画同步页。\n\n验证：ts_events 6 项单测（含 RTP 头错位、分片喂包、PCR-only 不计无净荷）；本机用 ffmpeg 造的 30s H.264+MP2 TS 递归回放，实测视频 PID 5.12Mbps、音频 203kbps、PMT 解析一致、CC 错误 0。",
+  "pub_date": "2026-12-07T06:24:17Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW80R056cWhGbWtuempoVnFGVHI5eVl1QVRlTFRld0xUbHRBZGU5UmVPSGVpV3V3bDFsZ0FnYWRmRndhbmdNWmt0UUQ0N1REYXBVQUV2RHhhWUVKMWdrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjE0MDYwCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNzRfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNzQKV1pnS2JxTUMvOC9tME9WQWJId1FERDRTWWsvcmEwOGxoZ1RwVHZzRnYyYzdHNU0wVkk4ZlMxVWJSRy83SDhrQ1pvSDY5ZFpvdTFGcFZ2cUttRncyRGc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.274/vqa-workbench-0.2.274-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW0yakJIcFNYcjVXek1aZEdveXBHNDRkeWdOeFpnMklYSURNMnpNVjRkbkVlK3N5c05MVmxFS25PeXo5c0NLeWR3eVBvaFdTWitqYXhodmVjRU9EaGdnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjI0NjU0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNzVfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNzUKOGpvQU9vZlNtNWYxYll6VTg5WHJEWkZhc24zNncyVnRTM0pDNTNMK2tqT1BacW4vM2kvaTZ2dmpDVGpkZU1wVHRmbGlrNTdYZU9UMHprYXl0NjZGRGc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.275/vqa-workbench-0.2.275-setup.exe"
     }
   }
 }
