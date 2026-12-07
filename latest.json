@@ -1,11 +1,11 @@
 {
-  "version": "0.2.276",
-  "notes": "0.2.276 合规检测收流实测复核\n\n- 视频/音频码率改按 PID 净荷字节折算（去掉 188 包头与适配字段），不再虚高约 2%\n- 分辨率或编码方式没取到时不再硬套门限，判「未标注」并写明原因；整表缺码率行时实测到会补一行\n- ffprobe 没认出音频流时，收流实测可回填；PMT 里有该 PID 的「未检测到音频流」降为未标注\n- PCR 跳变（重推流/信源切换/循环播放）按段结算，不再把跳变量算进时长导致码率被摊薄\n- PCR 脏包（短适配字段却置 PCR 位）不再读出假 PCR；越界净荷偏移钳位；feed_slice 残字节加截留上限\n- 单播改独占绑定（组播仍各自 join），修掉同端口两条 socket 分流导致的码率偏小；撞端口占用退避重试\n- 探测样本从 800KB 提到 8MB，4K 流才够盖到 SPS/IDR；样本改为拷贝保留，探测重试不再拿不到数据",
-  "pub_date": "2026-12-07T07:56:38Z",
+  "version": "0.2.277",
+  "notes": "0.2.277 播放器录制计时与落盘修复\n\n- 录制中显示已录时长与已写大小：控制条按钮变「录制 00:00:12」，底栏加红色「● 录制中 00:00:12 · 128.4 MB」胶囊，悬停看正在写入的文件路径\n- 修掉「点了录制却没有文件」的老问题：mpv 的 stream-record 只在打开流时读取，播放中途设置会静默失效；改为先置属性、再按当前位置重开当前源，录到的就是从这一刻起的内容\n- 录制中播放结束或断流，自动收尾并在提示条报「录了多久、多大」，不再一直挂着「录制中」\n- 起录 1.5 秒后自检片源参数集：片源只在文件头带 SPS/PPS 时，中途起录的文件解不出画面，界面明确提示，不再默默产出坏文件\n- 合规检测页「来源」历史下拉重排：一行一条、与输入框等宽、超长省略、当前值高亮、末尾「清空输入」，不再挤成两列被裁\n- 抓包页与分析页的来源历史统一到同一套组件，排版与清空文案一致",
+  "pub_date": "2026-12-07T08:54:53Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWxZZGQ3L0s4ZS9WTEFISzd6OTB0MEMreU1oaU9xeUJ3LzQ2eVZtTytVOTFoM1FrMk5LTDNCZWdGNU9ZdnRjelJIY25Tei8xSFE2TXNSelFXN3ZkYmcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjMwMTk1CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNzZfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNzYKdjgvUFpKS0s4UXlXK1ZybklkUExJNDlHeER6QW4wVG5pcS9BeUtjTzNHL3pOVlFUekVUZFpWMTVZVFBrUXptMzRZL2NGcHlwenRCdHB4YUFEY1IwQXc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.276/vqa-workbench-0.2.276-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW5NOFdPbmJHWHJZUVNKaVB6bEw1Z29SdVc0Z0x6emJVcjBSamJvRnZSR09EWUdIaGl2YTVsZkE1QXBlUlgxSU1nWlQ5dGkzMjFRTzM3ZVZpMEJIQlFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjMzNjkwCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNzdfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNzcKRFBCYURBVGhGdVpDK0VBKzNPOXl0dnc0ZlB3OWRJak9HSHZKMDI4Wk9mU29UM2hnbFNQY2w1d2JzcFZkMXZERnZEK2lRLzBpNjRCMndnZHFGUTJ6Qnc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.277/vqa-workbench-0.2.277-setup.exe"
     }
   }
 }
