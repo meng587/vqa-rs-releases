@@ -1,11 +1,11 @@
 {
-  "version": "0.2.273",
-  "notes": "1. 修掉 4K 起播闪两下的问题：起播时 D3D11 交换链改成一步进 10bit（rgb10_a2），不再先建 8bit 再重建一次；2. 起播阶段加一层遮罩，洞刚开露出的黑底子窗被盖住，首帧真正上屏后再淡出，切页/停止自动撤掉。功能与界面元素无变化。",
-  "pub_date": "2026-12-07T03:11:26Z",
+  "version": "0.2.274",
+  "notes": "1. 起播黑闪修复补齐：纯音频/无视频轨的来源不再让遮罩久盖视频区（拿不到画面尺寸即放行）；2. 起播遮罩继续负责盖住洞开初期的黑底子窗，首帧上屏后淡出。功能与界面元素无变化。",
+  "pub_date": "2026-12-07T03:27:43Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW55b0RLTWlZQ05Ycnkrc1lXWFJ0VWNsVVpOejcvLzBxc1F0SlNlU2ZQVVdaZnRJMXpKamhieEVpQWh5ays5ekdPa3lCVk0yRElwMS9TM2tQRkxCeUFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjEzMDg0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNzNfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNzMKSU85MUt2TUlQWWJuQ01IamcvdGJ1d0R2UUFZeThqOCtDN3pTZGFtc0I4blc1b3ZmamhEek40OGowSzh6OC9CMVQrRUhhRVl3a0ZxbmVCVlkwUWlLQ1E9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.273/vqa-workbench-0.2.273-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW80R056cWhGbWtuempoVnFGVHI5eVl1QVRlTFRld0xUbHRBZGU5UmVPSGVpV3V3bDFsZ0FnYWRmRndhbmdNWmt0UUQ0N1REYXBVQUV2RHhhWUVKMWdrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjE0MDYwCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yNzRfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yNzQKV1pnS2JxTUMvOC9tME9WQWJId1FERDRTWWsvcmEwOGxoZ1RwVHZzRnYyYzdHNU0wVkk4ZlMxVWJSRy83SDhrQ1pvSDY5ZFpvdTFGcFZ2cUttRncyRGc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.274/vqa-workbench-0.2.274-setup.exe"
     }
   }
 }
