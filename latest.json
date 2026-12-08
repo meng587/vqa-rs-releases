@@ -1,11 +1,11 @@
 {
-  "version": "0.2.291",
-  "notes": "抓包分析的文字说明从页面移进「设置 · 抓包分析设置 · 说明」，抓包页不再被大段说明占高度。\n\n- 抓包页底部那段固定说明整块移除（原约 10 行，最占纵向空间），页面只留参数与产物。\n- 设置抽屉新增「说明」：抓什么、pcap 口径、TS 样本、统计口径、多源混流、产物管理、占用冲突，分条列出，随抽屉滚动。\n- 说明首行是动态的「当前生效：单卷 X MB × 最多 N 卷 · 样本 Y MB × 最多 M 份」，保存后立即刷新，不再写死默认值。\n- Web 端抓包页同款冗长文案一并去掉，口径统一在设置里看。",
-  "pub_date": "2026-12-08T04:35:55Z",
+  "version": "0.2.292",
+  "notes": "报告入口改叫「报告」，与播放器的 MP4「导出」区分开。\n\n- 视频分析页右上「导出」改为「报告」（菜单仍是 Markdown 报告 / Word 文档 / HTML 网页报告）。\n- 合规检测页右上「导出」改为「报告」（同样三种格式）。\n- 播放器的「导出」保持原样（那是把桥接转码结果封装成 MP4）；微突发页的「导出」也保留，因为菜单里除了 HTML 报告还有 CSV 与事件日志，不能只叫报告。",
+  "pub_date": "2026-12-08T08:17:50Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWp3cy9BN05PRVZWWks2V1VYRkRxS1pCc2lnVlIyeFFVR0l6YU9leDhvUmlEWEE3WHFLVUpDMDh2TzRVVUNlQW9VTHM1aUR1WlhYeFUvM3ZBckVPZlFZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA0NTQxCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yOTFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yOTEKbC9EQzFsaTlubEhCbzlucFpIajNxYk1PYWYyTTBUclJKZStZMjk1d3hpNmNNd3pHbjZoUGxXZDdqUG5JWVFQSG53cElVUk1ERmJ4d0w3VmEwQWRWQUE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.291/vqa-workbench-0.2.291-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWh6ZG85TGRxUGwrMzhSbVFRcjdxbXUrU1RZbzE5V1U5bTRFVnVXb1lVcFdhOUNZZ1draURFWVkwa2JrMnk2cEtaVm9GVmIvZ1BuNWxWT2dOVVFERlEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzE3ODU2CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yOTJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yOTIKU1dWWVlqYmlOYUY2TCtFb2VSNVdyNGpWcmtnbmc1YUZTMlJZbUk3ZFF2Nkc1Zm9veDB5ZkM2UTlTZExrVVY2dzAzWmFVN0NvUnNKVm9XOWZjSWV3QWc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.292/vqa-workbench-0.2.292-setup.exe"
     }
   }
 }
