@@ -1,11 +1,11 @@
 {
-  "version": "0.2.294",
-  "notes": "微突发检测页：导出与报告分家\n\n- 新增「报告」按钮：Markdown / Word / HTML 三格式。正文含本次判定（字节突发 / 峰值均值 / 断流 / TS 层错误）、检测参数、关键读数、分钟分布、前 30 条突发事件明细与口径说明。\n- 「导出」下拉收敛为原始数据：汇总 CSV、事件明细 CSV、微突发日志 TXT。\n- 原「HTML 报告」从导出菜单移入「报告」的 HTML 格式，仍是带到达量曲线的整页文件。\n- 报告目录在设置里为空时弹另存为，与抓包分析、音画同步、一致性比对一致。",
-  "pub_date": "2026-12-08T10:12:45Z",
+  "version": "0.2.295",
+  "notes": "微突发检测：报告按钮挪到设置左边\n\n- 顶栏顺序调整为：开始检测 / 流转 / 浏览 / 导出 / 报告 / 设置，「报告」紧贴「设置」，「导出」左移一位。\n- 按钮功能不变：报告仍为 Markdown / Word / HTML 三格式；导出仍是汇总 CSV、事件明细 CSV、微突发日志 TXT。",
+  "pub_date": "2026-12-08T11:06:06Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXZqbjM4anVQaGlZSW9tRW0xcjJZcjNwWFpLR0R6MVpxc2dUei9uaDdhbWltdXFDOXNzakFPcXdJVm15YkhsVVZKUW9UMkFJYmVaeTd3c0o0S28zbmcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzI0NzUyCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yOTRfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yOTQKVUg1TkNnTTNhV0JnTXd6NlljVEhteWpvN0pGMWRjQWdVU2VQMDU5VjY4RTZrckV6UWxrOGtmQVdqZDJERTZHK2h4SzZtMVRWbFFURVJJdTR1Zlp2QXc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.294/vqa-workbench-0.2.294-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWt4cVlOOTFHTHZiM2l0THE1NDg0ZzN3clNtWitnc1oyay8vZ1haZDdyZnhVam1ja0R5b0E4ZEtrWFNPMFB4NUp2NXNzQ3BnMHRRVjNZRDN6d2RZTFE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzI3OTUyCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yOTVfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yOTUKK0locU5IMnA4WlMxbjJLbTRHTE95QlIxTUtNVkhhaDdNVXJ6d0UrK01SQjlBc0diUk5TL2hyU2xDRFYyVkd5eUd4ZUZFQU5VbFBMN0Rva05pckZkQXc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.295/vqa-workbench-0.2.295-setup.exe"
     }
   }
 }
