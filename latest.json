@@ -1,11 +1,11 @@
 {
-  "version": "0.2.290",
-  "notes": "抓包分析：产物按“单文件大小 + 文件份数”滚动写入，上限在设置里配置。\n\n- 新增“抓包分析设置 · 数量”：pcap 最多卷数（0 = 不限，默认 0）、TS 最多份数（默认 1）。到单份/单卷上限自动切下一份（part2、part3…），到份数上限即停写，pcap 与丢包、CC、抖动统计照旧继续。\n- 例：单份 64 MB、最多 2 份 → 第 1 份到 64 MB 自动开第 2 份，第 2 份写满后停止，不再产生第 3 份。\n- 抓包页生效容量行改为“单卷 X MB × 最多 N 卷 · 样本 Y MB × 最多 M 份”，TS 大小显示已生成份数与“已达上限”；历史产物把 .partN.ts 归到同一抓包，显示份数、删除时一并清理。\n- 抓包快照新增 pcap_full / ts_files，meta.json 记录卷数、份数上限与是否停写，便于事后核对当时的限制。",
-  "pub_date": "2026-12-08T04:17:26Z",
+  "version": "0.2.291",
+  "notes": "抓包分析的文字说明从页面移进「设置 · 抓包分析设置 · 说明」，抓包页不再被大段说明占高度。\n\n- 抓包页底部那段固定说明整块移除（原约 10 行，最占纵向空间），页面只留参数与产物。\n- 设置抽屉新增「说明」：抓什么、pcap 口径、TS 样本、统计口径、多源混流、产物管理、占用冲突，分条列出，随抽屉滚动。\n- 说明首行是动态的「当前生效：单卷 X MB × 最多 N 卷 · 样本 Y MB × 最多 M 份」，保存后立即刷新，不再写死默认值。\n- Web 端抓包页同款冗长文案一并去掉，口径统一在设置里看。",
+  "pub_date": "2026-12-08T04:35:55Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWpXS2krQmhBZHhvRUh2RnFOTm1xbDVxaXMvQ25zaUxnMEJhZm8zd21iTk5odkdFU3p1dDltb24xUUhxVWJrbDFEWER0V2oyNjZhdnJBU3RWc2VqWHdrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzAzNDMyCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yOTBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yOTAKcE1ZSGZNdEcvQWJmb1V2OXFrYm1TRkM2ME9QNkttSWM5T25nQk1oSHNyeGVuNDczQ1VQU0dGTkhuck1LOVp4Ui9UcTlicS9OMUw2MHVyblBFdHlqQnc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.290/vqa-workbench-0.2.290-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWp3cy9BN05PRVZWWks2V1VYRkRxS1pCc2lnVlIyeFFVR0l6YU9leDhvUmlEWEE3WHFLVUpDMDh2TzRVVUNlQW9VTHM1aUR1WlhYeFUvM3ZBckVPZlFZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzA0NTQxCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yOTFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yOTEKbC9EQzFsaTlubEhCbzlucFpIajNxYk1PYWYyTTBUclJKZStZMjk1d3hpNmNNd3pHbjZoUGxXZDdqUG5JWVFQSG53cElVUk1ERmJ4d0w3VmEwQWRWQUE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.291/vqa-workbench-0.2.291-setup.exe"
     }
   }
 }
