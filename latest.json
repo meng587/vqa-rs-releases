@@ -1,11 +1,11 @@
 {
-  "version": "0.2.287",
-  "notes": "0.2.287\n\n- 口径修正：总码率改为全流速率（含空包与 SI），不再只算节目内有效 PID\n- 视频分析「总码率」卡片下拆出「节目 / 净荷 / 包头/适配 / 空包」，四段相加即全流，可直接对 VLC 输入码率与内容码率\n- 新增 bitrate_total 字段（bps）；bitrate_avg 保留为节目码率（不含空包），合规/转码判断口径不变\n- 批量检测表、Markdown / Word / HTML 报告、AI 报告摘要统一改用「总码率（含空包）」，并保留「节目码率」一行\n- 扫描日志改为「总 x Mbps · 节目 y Mbps」",
-  "pub_date": "2026-12-08T02:10:44Z",
+  "version": "0.2.288",
+  "notes": "0.2.288\n\n- 空包可量化：新增 null_packets / null_ratio，视频分析「总码率」卡片多显示一行「空包 x Mbps · N 包（占 y%）」\n- 报告（Markdown / Word / HTML）增加「空包（0x1FFF）」行，含速率、包数、占全部包比例\n- 流结构 PID 表里 0x1FFF 的类型由 unknown 改为「空包」，便于直接看包数\n- 口径不变：总码率=全流（含空包），节目码率=不含空包",
+  "pub_date": "2026-12-08T02:33:39Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW5ObFJPR1lVQzB5MmdpSWZpOFBMYkZpYTdZMDRLcWMvUHNaNVNCMWtTWkViZDRHckpiYUIzZ2h3ZEVFbTdFQVkyRm1BdVVFbE43OUxVZnFXam5QU1FRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2Njk1ODMwCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yODdfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yODcKQSs4blcreEttcU01TDJmR2IyT1VUMzZNVUdlaFVZWlpXRFVtQWtXL2JER3EyMi9XMFdGK2YxZDhqeHZEcmhRMVVFTVV6THczVHk4MGxNUmlXcDlTQUE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.287/vqa-workbench-0.2.287-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW15aVdIbnNLM1J0MXVndEFuOUdaOXNnZGNwbkdZN0xBcmhnY1JhMVZuOWIxWnUyNzNlV2RsK1c4QVdUNWRzRkhETjhWbmhuUmRHNnFpSEUyMTdZSUFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2Njk3MjA1CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yODhfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yODgKd0MzbzJDakl5ODRvQTJ0ZHVtUjVoVGRSZ2FadDRnZjJjOEhLeWJYMnBTZFJPa1ZJSm9JSm9LYjIya2ZoSEp5ZUEzYWo3VkFjSEwvQlhlekQ1Q1E3Qmc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.288/vqa-workbench-0.2.288-setup.exe"
     }
   }
 }
