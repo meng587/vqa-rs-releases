@@ -1,11 +1,11 @@
 {
-  "version": "0.2.285",
-  "notes": "0.2.285\n\n- 视频分析「总码率」卡片下增加码率构成拆分：净荷 / 包头+适配 / 空包（空包单独标注、不计入总码率），用来和 VLC 的「内容码率 / 输入码率」直接对账\n- 新增 bitrate_payload / bitrate_af / bitrate_null 三项分析结果字段（TCP、文件、直播同口径）\n- Markdown / Word 报告摘要补「码率构成」一行\n- 说明：净荷含 PES 头（比 VLC 内容码率略高约 0.3%）；总码率 = 净荷 + 包头/适配；总码率 + 空包 ≈ 链路输入码率",
-  "pub_date": "2026-12-08T01:26:56Z",
+  "version": "0.2.286",
+  "notes": "0.2.286\n\n- 视频分析「总码率」卡片下增加码率构成拆分：净荷 / 包头+适配 / 空包（空包单独标注、不计入总码率），用来和 VLC 的「内容码率 / 输入码率」直接对账\n- 新增 bitrate_payload / bitrate_af / bitrate_null 三项分析结果字段（文件、直播同口径）\n- Markdown / Word 报告摘要补「码率构成」一行\n- 说明：净荷含 PES 头（比 VLC 内容码率略高约 0.3%）；总码率 = 净荷 + 包头/适配；总码率 + 空包 ≈ 链路输入码率\n- 构成那一行允许折行显示，长数字不再被省略号截断",
+  "pub_date": "2026-12-08T01:42:48Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW1JTWlWb1Q5cU05QjNCK0l1UUsyaW1rdzlVR1VOVFBxYzd5L2l5eEEySC9NNlkwZ1d2cEZBQ3dSMnliNzIxZTF1ejNUdU9EVnBxejM5bTl4MHpwTnc0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjkzMjAyCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yODVfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yODUKWW1SVkVibFJmWFhabFhmVC84V1VmQXBzUlBHMVBYYlVHbHRDdGVtL3gwZ05DQmNxdkZZajdUdnU4Tm10elhsOVYycXc2U3NFN3d0UnUzMjEyM3MyQlE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.285/vqa-workbench-0.2.285-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW9xOHo4WHNMdTdIS01hTHlZMnEyTWlrejFVaXJMRUFwQy9EMVNPUXp1Y3FlanJGMWsvcjAxRGhOWEo4c1c4SHY5a29JelZ6RVErZWpnY1c4eE1WaHdFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2Njk0MTY2CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yODZfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yODYKRG12RXQyYUd4bFRncy9HLzJRMzRqNXU5cm54TnIyOUNzZVIrZGp2UFBhK0E5eG5ORWhCVms1eURxQWY0eURrZlpwWlpCSWJQQmtyZDE4YXcwRDIvQ3c9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.286/vqa-workbench-0.2.286-setup.exe"
     }
   }
 }
