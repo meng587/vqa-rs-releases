@@ -1,11 +1,11 @@
 {
-  "version": "0.2.289",
-  "notes": "合规检测码率改为“以实际收到为准”，与视频分析总码率、VLC 输入码率对齐。\n\n- 收流检测：按收到的全部 188 字节包折算（含空包、节目 SI 与 TS 包头），不再只数视频净荷；备注里拆出构成：节目 x Mbps（其中视频净荷 y）、空包 z。\n- 离线文件检测：优先取容器码率（含空包），容器码率缺失时才退回视频流码率，并在备注标明“不含空包、读数偏低”。\n- 码率形态与恒定码率的 5s 窗最小值同步改用实收逐秒桶，空包填充的 CBR 流不会再被压到门限下误判。\n- 判定项名称由“视频编码码率”改为“码率（实际收到）”，备注写明取数口径。",
-  "pub_date": "2026-12-08T03:26:54Z",
+  "version": "0.2.290",
+  "notes": "抓包分析：产物按“单文件大小 + 文件份数”滚动写入，上限在设置里配置。\n\n- 新增“抓包分析设置 · 数量”：pcap 最多卷数（0 = 不限，默认 0）、TS 最多份数（默认 1）。到单份/单卷上限自动切下一份（part2、part3…），到份数上限即停写，pcap 与丢包、CC、抖动统计照旧继续。\n- 例：单份 64 MB、最多 2 份 → 第 1 份到 64 MB 自动开第 2 份，第 2 份写满后停止，不再产生第 3 份。\n- 抓包页生效容量行改为“单卷 X MB × 最多 N 卷 · 样本 Y MB × 最多 M 份”，TS 大小显示已生成份数与“已达上限”；历史产物把 .partN.ts 归到同一抓包，显示份数、删除时一并清理。\n- 抓包快照新增 pcap_full / ts_files，meta.json 记录卷数、份数上限与是否停写，便于事后核对当时的限制。",
+  "pub_date": "2026-12-08T04:17:26Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWpGSnZ1UjB1Y2laODg0RFBCWk00a1A4cnN3c1RpY01rUXJDelRZcm9mdHQyYStjSnVyOTZjTGVNWjEvZ3FVdkFPdmxsbSthckxxREhuUG9ZQ1gwRWdVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzAwNDAxCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yODlfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yODkKWjI2K20rejg5NlRZWEVpYUJ1RUZTcmppSkFGbXFxek1adlBVUW9mY2NadFZNd0F4YUhOcGFZV3hUa2N4Q01kaUV2em90ZHhuMDBIQWUyS0RSYnNSQWc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.289/vqa-workbench-0.2.289-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWpXS2krQmhBZHhvRUh2RnFOTm1xbDVxaXMvQ25zaUxnMEJhZm8zd21iTk5odkdFU3p1dDltb24xUUhxVWJrbDFEWER0V2oyNjZhdnJBU3RWc2VqWHdrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzAzNDMyCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yOTBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yOTAKcE1ZSGZNdEcvQWJmb1V2OXFrYm1TRkM2ME9QNkttSWM5T25nQk1oSHNyeGVuNDczQ1VQU0dGTkhuck1LOVp4Ui9UcTlicS9OMUw2MHVyblBFdHlqQnc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.290/vqa-workbench-0.2.290-setup.exe"
     }
   }
 }
