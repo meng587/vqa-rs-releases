@@ -1,11 +1,11 @@
 {
-  "version": "0.2.292",
-  "notes": "报告入口改叫「报告」，与播放器的 MP4「导出」区分开。\n\n- 视频分析页右上「导出」改为「报告」（菜单仍是 Markdown 报告 / Word 文档 / HTML 网页报告）。\n- 合规检测页右上「导出」改为「报告」（同样三种格式）。\n- 播放器的「导出」保持原样（那是把桥接转码结果封装成 MP4）；微突发页的「导出」也保留，因为菜单里除了 HTML 报告还有 CSV 与事件日志，不能只叫报告。",
-  "pub_date": "2026-12-08T08:17:50Z",
+  "version": "0.2.293",
+  "notes": "0.2.293 抓包分析、音画同步、一致性比对补上「报告」\n\n- 三页各加一个「报告」按钮，下拉 Markdown / Word / HTML，和视频分析、合规检测的报告同一套结构与排版\n- 抓包分析报告：会话参数（地址/网卡/传输/TTL/时长）、网络层读数（码率/抖动/丢包/MDI-DF/MDI-MLR/SSRC）、TS 连续性 CC 汇总、pcap 与 TS 样本产物（含卷数/份数/上限）、最近抓包清单；判定沿用页面口径（DF ≤1%、MLR ≥99.9%、丢包 0）\n- 音画同步报告：单次检测的偏移/置信度/主峰显著性/次峰与分段偏移、候选峰、实时监测窗口（时戳差、内容校正点、切片缓存）；判定沿用同帧误差 40 ms 与设置里的容差\n- 一致性比对报告：比对对象与生效口径、画面指标、色度、音轨、差异段清单，并附本次会话所有比对对的结论汇总；判定沿用实际生效的差异阈值与随 fps 变化的偏移判定线\n- 新增通用报告渲染 ui/src/report-module.ts，三页共用；按钮位置与原有工具栏一致，播放器 MP4「导出」与微突发「导出」不动\n- 版本号 0.2.293",
+  "pub_date": "2026-12-08T09:45:46Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWh6ZG85TGRxUGwrMzhSbVFRcjdxbXUrU1RZbzE5V1U5bTRFVnVXb1lVcFdhOUNZZ1draURFWVkwa2JrMnk2cEtaVm9GVmIvZ1BuNWxWT2dOVVFERlEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzE3ODU2CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yOTJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yOTIKU1dWWVlqYmlOYUY2TCtFb2VSNVdyNGpWcmtnbmc1YUZTMlJZbUk3ZFF2Nkc1Zm9veDB5ZkM2UTlTZExrVVY2dzAzWmFVN0NvUnNKVm9XOWZjSWV3QWc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.292/vqa-workbench-0.2.292-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW90VnBFZ1Qvc0xOZ3ZOL1RRcXNFOEc1dWVVay9NcGRXaEloS21WNmZndjRMU3E4bVBqSVJnczI2blVlaWFSWmlMZ3RWamVMdVU0Y3d4ZFR0OVBUN1E4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzIzMTQ0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yOTNfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yOTMKR0V1azZjMElXN1k2S2hpVFZ4QnJRYUN3cTZla0dlVnFTcEY2RDNLbXczd3JyNmREZlNaU0JGZ2FKS0llcGxBb3RCU0tBYnpSTVF2ZkhmOHUydzNXRFE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.293/vqa-workbench-0.2.293-setup.exe"
     }
   }
 }
