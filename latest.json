@@ -1,11 +1,11 @@
 {
-  "version": "0.2.284",
-  "notes": "v0.2.284 合规检测口径\n==================\n\n1. 新增「码率形态」识别。收流时按视频 PID 逐秒统计净荷字节（按 PCR 秒序号归桶，\n   PCR 跳变强制另起一桶，只保留最近 90 秒），据此判出 恒定 / 准恒定 / 可变 / 样本不足。\n   界面多一行观测项「码率形态」，只报形态，不做判定。\n\n2. 门限按形态走：\n   - 恒定码率：按 5s 窗最小值判（1s 桶只有 25 帧，边界误差 ±4%，拿 1s 最小值卡门限\n     会把合规流判成不合格）；备注写明判据、5s 窗最小值与整段均值。\n   - 可变码率：仍按整段均值判。\n\n3. 「待确认」从「未标注」里拆出来。需硬件测量（QAM / MER / BER）、需收流才有数据\n   的项、纯观测行不再计入待确认；修掉 0.2.283 引入的「有线检测每路永远黄」。\n\n4. 前端汇总条的合格判定改用待确认数，未标注数与待确认数分别显示。",
-  "pub_date": "2026-12-08T00:07:40Z",
+  "version": "0.2.285",
+  "notes": "0.2.285\n\n- 视频分析「总码率」卡片下增加码率构成拆分：净荷 / 包头+适配 / 空包（空包单独标注、不计入总码率），用来和 VLC 的「内容码率 / 输入码率」直接对账\n- 新增 bitrate_payload / bitrate_af / bitrate_null 三项分析结果字段（TCP、文件、直播同口径）\n- Markdown / Word 报告摘要补「码率构成」一行\n- 说明：净荷含 PES 头（比 VLC 内容码率略高约 0.3%）；总码率 = 净荷 + 包头/适配；总码率 + 空包 ≈ 链路输入码率",
+  "pub_date": "2026-12-08T01:26:56Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWg3TUNpTFFseXhLRHBJaW1oNkNodjd0UmFoM3ZNTTRuOFZadlEySXQxQjcvWHZEeEh0UC9kaXVveG9CdVZyQVB1Y2UzSDA0SFlKL3o2Y3I1dmNqTUFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2Njg4NDQ2CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yODRfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yODQKL1dKNzBxSzkvQ3N0QnJRRWk2NjJid3RlaXNlNzl1NktaTFBYZXFzM2JFa2JheGhkeXdNZVlGUW5IaDVXQk4rZzlIb2NsazVFN2pWL1g0MURJd21NQXc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.284/vqa-workbench-0.2.284-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW1JTWlWb1Q5cU05QjNCK0l1UUsyaW1rdzlVR1VOVFBxYzd5L2l5eEEySC9NNlkwZ1d2cEZBQ3dSMnliNzIxZTF1ejNUdU9EVnBxejM5bTl4MHpwTnc0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjkzMjAyCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yODVfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yODUKWW1SVkVibFJmWFhabFhmVC84V1VmQXBzUlBHMVBYYlVHbHRDdGVtL3gwZ05DQmNxdkZZajdUdnU4Tm10elhsOVYycXc2U3NFN3d0UnUzMjEyM3MyQlE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.285/vqa-workbench-0.2.285-setup.exe"
     }
   }
 }
