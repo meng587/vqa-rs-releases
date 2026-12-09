@@ -1,11 +1,11 @@
 {
-  "version": "0.2.298",
-  "notes": "直播转码：切回页面自动对齐后端状态\n\n- 修「流在跑、页面却说待机」：从别的页（AI 助手指令、定时开播、看门狗重启后自动恢复）起的转码，切回直播转码页时不再停在「尚未配置 / 待机」，进入即拉一次后端状态并按 1 秒轮询续上。\n- 表单还是空的、当前那一路在跑时，页头标题显示「第 N 路 · 运行中」，不再和下面的「运行中」自相矛盾。\n- 真机验证：在播放器页用接口起一路延时 8 秒转码，切到转码页 2 秒内显示「● #1 · 3.10 Mbps · 运行中」，KPI 直接是实际值（678 帧 / 31 fps / 3.10 Mbps / 1.24× / 丢帧 0）。",
-  "pub_date": "2026-12-09T09:43:57Z",
+  "version": "0.2.299",
+  "notes": "直播转码：自检按首包触发并等码率回落，延时队列用量提前预警\n\n- 自检修掉「睡固定时长」的老办法：原来按播出延时固定等 N+10 秒再开测，延时配 8 秒时白等 18 秒，配 0 秒时又可能踩空。现在先起采集盯着输出流等首包（上限 delay+15 秒只当超时用），首包到了再等码率回落，然后才回采那 10 秒，结果里多出「等首包 X 秒」的实测值。\n- 为什么还要等回落：起流头十几秒，编码器一直在追「输入探测期」积下的那几秒，实测 3.1 Mbps 的流线路跑到 4.5 Mbps（约 1.45 倍），直接读会把「码率偏离设定」误判。现在等读数落回设定 1.25 倍以内再计时，读数回到 3.07–3.16 Mbps。\n- 包数只报回采窗口内的：等首包、等回落那两段不计入，10 秒窗口稳定 3058–3066 包。\n- 真机验证（3 Mbps / 1280x720 / 延时 8 秒）：新起会话 等首包 13.6 秒 + 等回落 14.0 秒 + 回采 10 秒，全程 40.3 秒，合格；延时 1 秒新起会话 6.6 + 8.0 + 10，全程 27.5 秒，合格；流已在跑时自检 0.2 + 0 + 10，全程 12.5 秒，合格；对不存在的地址自检 15.0 秒即判「没等到首包」，不再空转 40 秒。\n- 设置页新增延时队列占用预估：按视频码率 + 音频码率（CBR 乘 1.5、VBR 乘 1.85，填了整形速率就按它算）算出这档延时要占多少内存、512 MB 上限最多能延多少秒；超限那行标红，并直接给出「要保住这档延时，码率要压到多少」。真机验证 100 Mbps × 30 秒：报 537 MB 超限、实际延时约 28 秒、码率需降到 143165 kbps 以内。\n- 顺带修好码率、音频、整形速率这几个输入框不触发摘要刷新的问题（此前改了不刷新预估）。",
+  "pub_date": "2026-12-09T11:28:49Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXBya2Z4UUx5K2Z3RjJNOHU1ckdDaThDYndlbVpnbm5FZTNVcUdKSzcrYzc1Q3Vlb2ZlTE16L2hTcmlQMEJsUWNYbnR1RGYwY0RNaHRzeVlOZVRzY3c4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODA5NDIzCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yOThfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yOTgKRjJwVTkvbmVyOE9zN2lFVHlpSzBBZnZNWjY1UUpDQ2ZpeVdaWnVwbXZaWHVZVG0xWWUvVDMzTzBzaUZSYWhGMmg4MURsdHZoSWFZZE4wVXR5bjYwQ3c9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.298/vqa-workbench-0.2.298-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWxwcEpYWGhTM0pCWitTM1ZqVXhvbU5TSXdWME5IeFYrejcwUk1GSS8vdFZPcU9IOXN3QnhCUitmSkk1Q3dMRUhDK3hCeGlVY2s1Q1lhK2lMMVVOTHdvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODE1NzE2CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yOTlfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yOTkKdEx6Yi94ZUt5TGpMU1YwMElnU1pLSVF4SjY1L3hRck5qcTZmYk9GMGYzRTAvVjhHSVdNR3FPbVVkck5MNmtmMjlYWkVOS3VuZXI2NUNGRnhJWXJLRHc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.299/vqa-workbench-0.2.299-setup.exe"
     }
   }
 }
