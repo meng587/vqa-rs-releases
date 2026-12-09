@@ -1,11 +1,11 @@
 {
-  "version": "0.2.299",
-  "notes": "直播转码：自检按首包触发并等码率回落，延时队列用量提前预警\n\n- 自检修掉「睡固定时长」的老办法：原来按播出延时固定等 N+10 秒再开测，延时配 8 秒时白等 18 秒，配 0 秒时又可能踩空。现在先起采集盯着输出流等首包（上限 delay+15 秒只当超时用），首包到了再等码率回落，然后才回采那 10 秒，结果里多出「等首包 X 秒」的实测值。\n- 为什么还要等回落：起流头十几秒，编码器一直在追「输入探测期」积下的那几秒，实测 3.1 Mbps 的流线路跑到 4.5 Mbps（约 1.45 倍），直接读会把「码率偏离设定」误判。现在等读数落回设定 1.25 倍以内再计时，读数回到 3.07–3.16 Mbps。\n- 包数只报回采窗口内的：等首包、等回落那两段不计入，10 秒窗口稳定 3058–3066 包。\n- 真机验证（3 Mbps / 1280x720 / 延时 8 秒）：新起会话 等首包 13.6 秒 + 等回落 14.0 秒 + 回采 10 秒，全程 40.3 秒，合格；延时 1 秒新起会话 6.6 + 8.0 + 10，全程 27.5 秒，合格；流已在跑时自检 0.2 + 0 + 10，全程 12.5 秒，合格；对不存在的地址自检 15.0 秒即判「没等到首包」，不再空转 40 秒。\n- 设置页新增延时队列占用预估：按视频码率 + 音频码率（CBR 乘 1.5、VBR 乘 1.85，填了整形速率就按它算）算出这档延时要占多少内存、512 MB 上限最多能延多少秒；超限那行标红，并直接给出「要保住这档延时，码率要压到多少」。真机验证 100 Mbps × 30 秒：报 537 MB 超限、实际延时约 28 秒、码率需降到 143165 kbps 以内。\n- 顺带修好码率、音频、整形速率这几个输入框不触发摘要刷新的问题（此前改了不刷新预估）。",
-  "pub_date": "2026-12-09T11:28:49Z",
+  "version": "0.2.300",
+  "notes": "直播转码：起流改用快速探测（1 秒 / 1 MB），长 GOP 源自动退回完整探测\n\n- 以前起一路直播转码，ffmpeg 要按默认 5 秒 / 5 MB 摸清输入流头，实测 mpeg2 720p 要 5.7 秒、h264 1080p（GOP 2 秒）要 6.1 秒才出第一包；这期间的输入还会在起流后一次性倒出来，线路码率瞬间顶到 17–22 Mbps（标称 3–4 Mbps 的四五倍），编码器一路追积压，自检也容易被这段高码率带偏。\n- 现在对 udp/rtp/srt/rtsp/rtmp 这类网源，起流时带 `-analyzeduration 1000000 -probesize 1000000`；本地文件和多文件轮播不加（文件读得快，压小探测窗口反而容易认错）。\n- 真机对比（同一台机、同一路源、输出 udp 组播）：mpeg2 720p 从 5.7 秒降到 1.4 秒，首秒倒出的量从 2.19 MB 降到 0.63 MB；h264_nvenc 1080p（GOP 2 秒）从 6.1 秒降到 2.1 秒，首秒 2.78 MB → 0.76 MB，分辨率识别仍正确（1920x1080）。\n- 长 GOP 源（GOP 6–10 秒，SPS/PPS 只在 IDR 带）有代价：1 MB 探测可能只认出 codec、认不出宽高，ffmpeg 会等到下一个 IDR 才把流头补齐，起流比默认更慢一点（实测 GOP 10 秒、起流落在 GOP 中间时约 7 秒出第一包），但能正常播出、不会失败。\n- 兜底：若快速探测后 ffmpeg 25 秒内一帧都没出（说明这路源确实认不出流头），守线程会把这两个参数摘掉、改用完整探测重试一次，日志写「快速探测没认出流头，改用完整探测重试」。只摘这两个参数，抗断、轮播等其它输入参数原样保留（有单测覆盖）。\n- 自检的等待提示也按实测改了：原来说「延时 N+6 秒出首包」，对长 GOP 源不准；现在只写「起流探测到首包约 1–3 秒，长 GOP 源退回完整探测会更久」，全程预估 20–40 秒。\n- 自检补一行前置提示：这路没在跑时点自检，直接提示「自检靠回采正在输出的流，先点开始转码让这路跑起来」，不再白等十几秒才报没等到首包。",
+  "pub_date": "2026-12-09T12:45:36Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWxwcEpYWGhTM0pCWitTM1ZqVXhvbU5TSXdWME5IeFYrejcwUk1GSS8vdFZPcU9IOXN3QnhCUitmSkk1Q3dMRUhDK3hCeGlVY2s1Q1lhK2lMMVVOTHdvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODE1NzE2CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yOTlfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yOTkKdEx6Yi94ZUt5TGpMU1YwMElnU1pLSVF4SjY1L3hRck5qcTZmYk9GMGYzRTAvVjhHSVdNR3FPbVVkck5MNmtmMjlYWkVOS3VuZXI2NUNGRnhJWXJLRHc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.299/vqa-workbench-0.2.299-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXVPQVhQdFZGaWlTbjVsT3dsZVUwejBFOWU3SE9lMHdUVzFTYVlpSFN6ZDNUcWNmSW16bGMybkwrSUttcGpoQVlBektkK0tQVS85SEpYWmVnS2duWUFJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODIwMzIzCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMDBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMDAKSVYvdzlIN0xHKzJQcFEvWlBRVm93WEY5aEtWWkhPS3A3TjlhQTEvaFpsZTNNUzh0NDRQYTJQWDY4UmhoNFoyblpuUkIvZVFEaVdrMDdVUGZMMWdYQmc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.300/vqa-workbench-0.2.300-setup.exe"
     }
   }
 }
