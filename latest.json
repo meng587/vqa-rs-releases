@@ -1,11 +1,11 @@
 {
-  "version": "0.2.300",
-  "notes": "直播转码：起流改用快速探测（1 秒 / 1 MB），长 GOP 源自动退回完整探测\n\n- 以前起一路直播转码，ffmpeg 要按默认 5 秒 / 5 MB 摸清输入流头，实测 mpeg2 720p 要 5.7 秒、h264 1080p（GOP 2 秒）要 6.1 秒才出第一包；这期间的输入还会在起流后一次性倒出来，线路码率瞬间顶到 17–22 Mbps（标称 3–4 Mbps 的四五倍），编码器一路追积压，自检也容易被这段高码率带偏。\n- 现在对 udp/rtp/srt/rtsp/rtmp 这类网源，起流时带 `-analyzeduration 1000000 -probesize 1000000`；本地文件和多文件轮播不加（文件读得快，压小探测窗口反而容易认错）。\n- 真机对比（同一台机、同一路源、输出 udp 组播）：mpeg2 720p 从 5.7 秒降到 1.4 秒，首秒倒出的量从 2.19 MB 降到 0.63 MB；h264_nvenc 1080p（GOP 2 秒）从 6.1 秒降到 2.1 秒，首秒 2.78 MB → 0.76 MB，分辨率识别仍正确（1920x1080）。\n- 长 GOP 源（GOP 6–10 秒，SPS/PPS 只在 IDR 带）有代价：1 MB 探测可能只认出 codec、认不出宽高，ffmpeg 会等到下一个 IDR 才把流头补齐，起流比默认更慢一点（实测 GOP 10 秒、起流落在 GOP 中间时约 7 秒出第一包），但能正常播出、不会失败。\n- 兜底：若快速探测后 ffmpeg 25 秒内一帧都没出（说明这路源确实认不出流头），守线程会把这两个参数摘掉、改用完整探测重试一次，日志写「快速探测没认出流头，改用完整探测重试」。只摘这两个参数，抗断、轮播等其它输入参数原样保留（有单测覆盖）。\n- 自检的等待提示也按实测改了：原来说「延时 N+6 秒出首包」，对长 GOP 源不准；现在只写「起流探测到首包约 1–3 秒，长 GOP 源退回完整探测会更久」，全程预估 20–40 秒。\n- 自检补一行前置提示：这路没在跑时点自检，直接提示「自检靠回采正在输出的流，先点开始转码让这路跑起来」，不再白等十几秒才报没等到首包。",
-  "pub_date": "2026-12-09T12:45:36Z",
+  "version": "0.2.301",
+  "notes": "视听质量检测工作站 0.2.301\n\n- 修掉「点开始后要干等 5–7 秒才起 ffmpeg」：起流前那次探测（判断要不要转尺寸）原本用默认探测，最多 5 秒/5 MB、长 GOP 源更久。现在网源改用 1 秒/1 MB 快速探测，认不出宽高就按「非原生尺寸」放过一次尺寸转换，画面不受影响。实测同一台机、同一路源：mpeg2 720p 点开始返回 5386 → 1365 毫秒；h264 1080p（GOP 2 秒）7098 → 1501 毫秒；四路并发每路 1.34–1.65 秒（原 5.46–5.78 秒）。\n- 点开始到收到首包：mpeg2 720p 约 3.5 秒（原 6.8 秒），1080p 约 3.3 秒（原 8.9 秒）。\n- 四路并发回归（每路 3 Mbps、播出延时 8 秒、跑 50 秒）：稳态 3.08–3.09 Mbps、26 fps、speed 1.03×、整形丢包 0；40 秒内 CPU 2.14 秒（5.4% 单核）、内存 70.4 → 71 MB；各输出首秒最大 0.57 MB。\n- 本地文件和自检路径仍用完整探测，不受影响。",
+  "pub_date": "2026-12-09T14:10:53Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXVPQVhQdFZGaWlTbjVsT3dsZVUwejBFOWU3SE9lMHdUVzFTYVlpSFN6ZDNUcWNmSW16bGMybkwrSUttcGpoQVlBektkK0tQVS85SEpYWmVnS2duWUFJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODIwMzIzCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMDBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMDAKSVYvdzlIN0xHKzJQcFEvWlBRVm93WEY5aEtWWkhPS3A3TjlhQTEvaFpsZTNNUzh0NDRQYTJQWDY4UmhoNFoyblpuUkIvZVFEaVdrMDdVUGZMMWdYQmc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.300/vqa-workbench-0.2.300-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWczMGh2WjI1OG5YN1hXQU12WmJPWVpRam0yZUU3RTNmZm1haFZ0c3pDaFhyRjBYOUdNMXF1alNsOEs1MStBWlVtVnV1UmlhNW5nK3dJS1ZvK0hjUndFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODI1NDQwCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMDFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMDEKUFJ1SUdwWXlnQzV3d202VC9kSXNEc3poNXJucWtYMS83ZEsyQnFUaElvK3BrZGcxTzY3S3RyaC83QU91UElDL016TXZSaXhuZS95L2dIRFppSkxjQWc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.301/vqa-workbench-0.2.301-setup.exe"
     }
   }
 }
