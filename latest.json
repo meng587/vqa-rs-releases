@@ -1,11 +1,11 @@
 {
-  "version": "0.2.296",
-  "notes": "音画同步 / 抓包分析：报告按钮统一贴到设置左边\n\n- 音画同步顶栏顺序改为：开始检测 / 流转 / 浏览 / 报告 / 设置。\n- 抓包分析工具栏顺序改为：开始抓包 / 流转 / 报告 / 设置。\n- 只调按钮位置，报告三格式（Markdown / Word / HTML）与各页设置抽屉不变。",
-  "pub_date": "2026-12-09T01:04:53Z",
+  "version": "0.2.297",
+  "notes": "直播转码：新增播出延时并修掉三处实质问题\n\n- 新增「播出延时」0–30 秒：输出包进入整形队列后按住，到“到达时刻 + 延时”才放行；真机实测设定 8 秒与 3 秒，端到端延时与设定一致（测量分辨率 ±1 秒）。\n- 修延时窗口空转：原先延时到期前的等待把排队时间重置为 0，循环一遍遍空跑，延时 8 秒时 20 秒吃掉 5.88 秒 CPU（约 29% 单核）；改为按到期时刻休眠后降到 0.84 秒（4.2%）。4 路同时延时 8 秒实测 14%（单核口径），各路丢包 0。\n- 修自检误判为不合格：有播出延时时，自检的探测窗口全落在预热空档，只能看到 0 包；现在先等“延时 + 10 秒”再起流探测，延时 8 秒自检通过（3104 包、丢包 0）。\n- 断流重连不再补发旧内容：重连时清空延时队列（实测清掉 2435 个滞留包），会话自动回到运行中；提示同时写进页面日志与磁盘日志。\n- 队列加 512 MB 硬上限：估算超过上限时只丢最旧包并在日志、界面提示“实际延时会短于设定”；设置页延时项补充上限说明。\n- 直播源（udp / rtp / srt / rtsp / rtmp）断流一律自动重连，不再受“实时模式”开关影响；http(s) 静态源仍由该开关决定是否循环。",
+  "pub_date": "2026-12-09T09:08:43Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWlJSEF2T1F3aThOck80enhWcHB3bEIyWUdWRUd5U2FEUk4vZmt5WVhnUThhZDJLTkluZFRGKy9HSFFSZWxqUzJDTjJ1QVh5WFNhM0NNY3BJS01tNXdNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2Nzc4Mjc5CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yOTZfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yOTYKNlpYQzQrcEsvdlVSM3praWVya1V2R2oxNFNXMk05amxORVZ2S1kybHJ6MEZwL05IVllyU3kwZFhiRlU0Nyt4WEl1Qjh1QWExM1dudHBFS1NFaEV2REE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.296/vqa-workbench-0.2.296-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW5KSkJYdVdFVDlaTk0rTnl1cDZJdUR3NHVyM1FCOC90ZDZWOCt1UTdjcFY5MXcycHRnZlZhNVBtL2J0ODk0alFJeTVZRXBqKy8wUzhSaUxpdXJPNUFJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODA3MzIwCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yOTdfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yOTcKV2F1SEhDd0I4ZExpZzFVUkd0S3Byb0dHOVJGTmZyc3FnNFBGK0tpRGdhZjhWM1g3cExXUkdJWjFERmovVXZCd2Y5dnZYKzhzSzU5QUo1ZEZlRDIxQXc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.297/vqa-workbench-0.2.297-setup.exe"
     }
   }
 }
