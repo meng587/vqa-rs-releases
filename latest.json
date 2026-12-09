@@ -1,11 +1,11 @@
 {
-  "version": "0.2.295",
-  "notes": "微突发检测：报告按钮挪到设置左边\n\n- 顶栏顺序调整为：开始检测 / 流转 / 浏览 / 导出 / 报告 / 设置，「报告」紧贴「设置」，「导出」左移一位。\n- 按钮功能不变：报告仍为 Markdown / Word / HTML 三格式；导出仍是汇总 CSV、事件明细 CSV、微突发日志 TXT。",
-  "pub_date": "2026-12-08T11:06:06Z",
+  "version": "0.2.296",
+  "notes": "音画同步 / 抓包分析：报告按钮统一贴到设置左边\n\n- 音画同步顶栏顺序改为：开始检测 / 流转 / 浏览 / 报告 / 设置。\n- 抓包分析工具栏顺序改为：开始抓包 / 流转 / 报告 / 设置。\n- 只调按钮位置，报告三格式（Markdown / Word / HTML）与各页设置抽屉不变。",
+  "pub_date": "2026-12-09T01:04:53Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWt4cVlOOTFHTHZiM2l0THE1NDg0ZzN3clNtWitnc1oyay8vZ1haZDdyZnhVam1ja0R5b0E4ZEtrWFNPMFB4NUp2NXNzQ3BnMHRRVjNZRDN6d2RZTFE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzI3OTUyCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yOTVfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yOTUKK0locU5IMnA4WlMxbjJLbTRHTE95QlIxTUtNVkhhaDdNVXJ6d0UrK01SQjlBc0diUk5TL2hyU2xDRFYyVkd5eUd4ZUZFQU5VbFBMN0Rva05pckZkQXc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.295/vqa-workbench-0.2.295-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWlJSEF2T1F3aThOck80enhWcHB3bEIyWUdWRUd5U2FEUk4vZmt5WVhnUThhZDJLTkluZFRGKy9HSFFSZWxqUzJDTjJ1QVh5WFNhM0NNY3BJS01tNXdNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2Nzc4Mjc5CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4yOTZfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4yOTYKNlpYQzQrcEsvdlVSM3praWVya1V2R2oxNFNXMk05amxORVZ2S1kybHJ6MEZwL05IVllyU3kwZFhiRlU0Nyt4WEl1Qjh1QWExM1dudHBFS1NFaEV2REE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.296/vqa-workbench-0.2.296-setup.exe"
     }
   }
 }
