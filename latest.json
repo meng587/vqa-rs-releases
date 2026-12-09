@@ -1,11 +1,11 @@
 {
-  "version": "0.2.301",
-  "notes": "视听质量检测工作站 0.2.301\n\n- 修掉「点开始后要干等 5–7 秒才起 ffmpeg」：起流前那次探测（判断要不要转尺寸）原本用默认探测，最多 5 秒/5 MB、长 GOP 源更久。现在网源改用 1 秒/1 MB 快速探测，认不出宽高就按「非原生尺寸」放过一次尺寸转换，画面不受影响。实测同一台机、同一路源：mpeg2 720p 点开始返回 5386 → 1365 毫秒；h264 1080p（GOP 2 秒）7098 → 1501 毫秒；四路并发每路 1.34–1.65 秒（原 5.46–5.78 秒）。\n- 点开始到收到首包：mpeg2 720p 约 3.5 秒（原 6.8 秒），1080p 约 3.3 秒（原 8.9 秒）。\n- 四路并发回归（每路 3 Mbps、播出延时 8 秒、跑 50 秒）：稳态 3.08–3.09 Mbps、26 fps、speed 1.03×、整形丢包 0；40 秒内 CPU 2.14 秒（5.4% 单核）、内存 70.4 → 71 MB；各输出首秒最大 0.57 MB。\n- 本地文件和自检路径仍用完整探测，不受影响。",
-  "pub_date": "2026-12-09T14:10:53Z",
+  "version": "0.2.302",
+  "notes": "视听质量检测工作站 0.2.302\n\n- 自检更快：回采窗口从 10 秒收到 6 秒（码率本来就是 2 秒滚动窗口，6 秒够判 ±15% 偏离与连续性计数错）。已稳定运行的会话上点一次自检，从 12.5 秒降到 7.6 秒；开播出延时 8 秒的会话从 40 秒量级降到约 15 秒（省下的是白等，不是判定项）。\n- 自检末段解析输出流头（核对分辨率 / 帧率 / 音轨）原来固定等 2 秒 / 2 MB，改成先按 1 秒 / 1 MB 探，解析不出宽高再自动退到 2 秒 / 2 MB 重试一次：常见 GOP 上省约 1 秒，长 GOP 输出（GOP 250 实测）仍走慢探，判定结果不受影响。\n- 判定口径不变：收不到包、TS 连续性计数错、RTP 丢包 ≥0.1%、码率偏离设定 −15%~+75%、分辨率/帧率/音轨/固定 PID 与设定不符，照样判不合格。",
+  "pub_date": "2026-12-09T15:07:07Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWczMGh2WjI1OG5YN1hXQU12WmJPWVpRam0yZUU3RTNmZm1haFZ0c3pDaFhyRjBYOUdNMXF1alNsOEs1MStBWlVtVnV1UmlhNW5nK3dJS1ZvK0hjUndFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODI1NDQwCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMDFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMDEKUFJ1SUdwWXlnQzV3d202VC9kSXNEc3poNXJucWtYMS83ZEsyQnFUaElvK3BrZGcxTzY3S3RyaC83QU91UElDL016TXZSaXhuZS95L2dIRFppSkxjQWc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.301/vqa-workbench-0.2.301-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWhOa0gvSlRqSnlXNmxReVVLNk9OeVNpUXBBUUlzaDBLbmhHYTRMWnZKNUM0UmFYZmlyQ2FMRWhNeVpyVlJxSmpwVmZ0TEc4eThvRkJNT2lXMVJKaXdjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODI4ODE0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMDJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMDIKbVMweW1XTld1TWd5MHIvQ1o3YmcxUW96QUx0bzdzSnZsNlhkcmYrNG1GSFNLZ2pVcmxpU1drNGZHRVdla3daeFB6YzN0aXhsK2o2U05TdzBkY0xSQXc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.302/vqa-workbench-0.2.302-setup.exe"
     }
   }
 }
