@@ -1,11 +1,11 @@
 {
-  "version": "0.2.303",
-  "notes": "v0.2.303：输入端口判重、端口类失败分因、起流不再卡死\n\n- 两路不能同收一个 UDP 单播端口：起流前先判输入端口，命中直接拒绝并说明「来源端口 X 已被另一路占着（同一路 UDP 单播不能两路同时收）：先停掉那一路，或换一个来源端口再开」，不再让第二路去撞 bind 失败后无限重连（实测 20 ms 返回）。\n- 端口正被另一路启用中也会拦：文案区分「已被另一路占着」与「正被另一路启用中，等这一路起来再点」。\n- 页面中途关闭/刷新时那次 start 的 await 不回来，占位没人撤会把端口永久占住：占位加 60 秒超时自动清除。\n- 日志按原因分开写：输入端口被占/地址不通时写「打不开输入（来源端口被占用或地址不通）：…，与探测窗口无关，按原参数重连」，不再一律写成「快速探测没认出流头」把排查引向错方向。\n- 打不开输入时会话状态直接显示「打不开输入（端口被占或地址不通）」并带原因，不再只显示「重连中（第 N 次）」；真收到帧后自动恢复「运行中」。\n- 修掉端口被占时点「开始转码」整个卡住的问题：起流前那次 ffprobe 探测对 udp/rtp 没给读超时，端口没人发包时会无限等（点开始一直转圈、界面无任何提示）。现在网源探测固定 3 秒（完整探测 5 秒）超时，超时按「认不出宽高」继续走非原生尺寸，不再阻塞起流（实测 4.0 秒返回）。\n- 单测 254 passed，新增输入端口解析与「打不开输入」判定的用例。",
-  "pub_date": "2026-12-09T16:52:01Z",
+  "version": "0.2.304",
+  "notes": "v0.2.304：起流探测加硬超时、故障状态走告警色、长 GOP 输出自检补分辨率\n\n- 修掉「点开始转码一直转圈、连日志都不落」：起流前用 ffprobe 探宽高的那次调用，原来只给 udp/rtp 设了 -timeout，http/rtsp/srt 的源只要握手成功但一个字节都不发（死链、反向代理挂着），ffprobe 会无限等。现在改成统一硬超时（快探 3 秒、完整探测 5 秒，到点直接杀掉 ffprobe，按「认不出宽高」继续走非原生尺寸），实测死链 http 源起流 3.37 秒返回、不再挂死。\n- 「打不开输入（端口被占或地址不通）」状态块改成告警色，跟正常重连区分开；之前每轮重试都会闪回普通态，看不出根因。\n- 长 GOP 输出自检补分辨率：输出探测加第三档（8 秒窗口 / 6 MB）。GOP 设到 250（10 秒）时前两档落在一帧 IDR 都没有的区间，以前只报合格但分辨率为 0×0；现在实测能拿到 1280×720，代价是这一档多花约 8 秒（只在罕见的长 GOP 上触发）。\n- 单测 254 passed，tsc 干净；四路并发回归无退化（起流 1.4–1.7 秒、稳态 3.08 Mbps / 26 fps / drop 0、CPU 约 7% 单核、内存 72 MB 上下）。\n- 打包链路口令改走用户环境变量 VQA_SIGN_PASS：%APPDATA%\\vqa\\signing.txt 这几次发版前反复被清，口令文件不再作为唯一来源。",
+  "pub_date": "2026-12-09T20:08:14Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWhaY25iSE1YTXdvdm5oVmRrOSt5eUhWVlJPSTN3RjlPNDg3c1hmYnRkcnhBTkZOL3pZc0V2MTFEUU1WZDVNVWd6cTVIeGZZaHVZVUVLSVNEWGxRT2dNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODM1MTA3CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMDNfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMDMKbDFORDBWa1VTZk4zOC9yMnpnRmQydDd2UEc4MFBJZGtNTk5pRFpidjkyTlJSSkQ3cndCamRwSXpEdnF0R0hEVDAyZGlxL0UraE0yMXAxZ3BwMy9YQlE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.303/vqa-workbench-0.2.303-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXVsTEZmU3QzYjhwOXJFeXMyWmhRRlMxWFR1UEJ0VHB5MzVQTFRrZjdlM1dXdjJJMk56N0NLU0tuTlRNcE1CeG5GV1k4Y2NaTElubHAzQkNGUnlia1FrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODQ2ODgwCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMDRfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMDQKWHpXZUxnbk9WTStrUHlrbm9QZm1hazZTeXRTeUdsUmxGZ3hQUklYTStad0NLcy9sWDJ4UHNYT0xoM0NRcm5lbDcwRDkwVW84WUpRN2F6aHFPZUpzQ1E9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.304/vqa-workbench-0.2.304-setup.exe"
     }
   }
 }
