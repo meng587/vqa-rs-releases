@@ -1,11 +1,11 @@
 {
-  "version": "0.2.311",
-  "notes": "0.2.311\n\n- 「打不开输入」拆成分型：本机端口被占用 / 本机没有这个地址 / 对方端口没开 / 地址不通 / 被防火墙拦住 / 本机端口没绑上 / tcp 连不上 / 原因待查，状态行直接写结论，错误详情给对应动作（换端口、催上游、换地址、查路由）。\n- Windows 上 tcp 连不上时 ffmpeg 只印「Error number -138」，端口没人监听和地址不通的原文逐字相同（实测 127.0.0.1:5999、192.0.2.1:5000、10.255.255.1:5000 三份 stderr 完全一致），所以这种情况自己探一次（3 秒）：被拒 → 对方端口没开；连不上 → 地址不通；连上了却没出流 → 端口通但没出流。\n- 一次性转码（tcp 输入且没开实时读）的失败摘要走同一套分型，原来只有「ffmpeg 退出码 exit code: 0xffffff76：Error opening input files: Error number -138 occurred」。\n- 「来源连续 8 次启动即断」的收尾错误同样带分型与动作。\n- 认不出的措辞（Windows 有时只报一句 I/O error）不硬猜，兜底提示改成「先换接收端口试，再核对源地址」。\n- 修点开已失败的那路时标题停在上一路编号的问题（原来只在运行中才改标题）。\n- 新增单测覆盖各分型措辞、「认不出不乱改」与「非 tcp 地址不探测」；vqa-core 258 项、vqa-tauri 191 项通过。",
-  "pub_date": "2026-12-10T13:42:47Z",
+  "version": "0.2.312",
+  "notes": "0.2.312\n\n- 离线作业源打不开改成按文件侧原因分型：源文件不在了 / 没有读取权限 / MP4 索引块（moov）缺失 / 文件头认不出是媒体 / 输出盘满了，每条都带下一步动作。\n- 修一处说错话：直播那套「端口被占 / 地址不通」的话术会被套到本地文件上（离线队列里出现「打不开输入（原因待查）：先换个接收端口试」）。现在只有带协议头的网络输入才走这套，本地文件和 UNC 路径交给文件侧分型。\n- tcp 探测结果加 30 秒缓存：断流重连时同一地址不再每轮多等最多 3 秒。\n- 认不出的文件错误仍按「ffmpeg 退出码 N：原文」原样抛出，不乱改。\n- 新增单测覆盖文件侧五类措辞、「本地文件不套端口话术」的边界与探测缓存一致性；vqa-core 258 项、vqa-tauri 192 项通过。",
+  "pub_date": "2026-12-10T15:04:13Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWppb3o0MWMwWFRoaUpleFZZb3RRWFo4VFlCdFh2anduZGcveFQ0Y1JmMWRiWEdIZzdHeE84TEJoMERWR3duL05KRDFFdHNTWldUVXpEcGY0emJhalFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTEwMTUzCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMTFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMTEKV3ZxTng2cUNVYTQ4ZEJ3LzJJV3RxQW9ERkNmUis1cXZlRWJudDdnUFplN2V6bDB0Z05vU2ljdmh2dUVKY0w4aDFKVU9LUU9rTTNvRXVyWVl4WGtCQ1E9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.311/vqa-workbench-0.2.311-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWtaUHB4K1hESmllRXdVSnVwMTRUemlkTGtmaFVtWGxxRTUvV1dwZ1RkL3p2VWNiV2Z6MEV4OG9UamJJaXZSWUpnUVpLdkVINEQzY3JPSXBkUjd1UkFzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTE1MDUxCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMTJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMTIKQWUxcHMwbWVsbHFScU50VHRVeWtjUW1YOTZSWGVGTlY5YnNCRm55RDdBZkhod09KRFhDMmJwakcyWURUSGppQUExcWNEYWZVT1FaQjBwUTNRV2tNQWc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.312/vqa-workbench-0.2.312-setup.exe"
     }
   }
 }
