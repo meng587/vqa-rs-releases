@@ -1,11 +1,11 @@
 {
-  "version": "0.2.306",
-  "notes": "v0.2.306 — 离线转码批量转码链路修复\n\n- 离线转码恢复可用（P0）：0.2.180 起给离线作业套用了直播轮播的 `loop_list=true / loop_count=0`，引擎会给本地输入加 `-stream_loop -1`，同一个文件被无限重读——作业永远不收尾、已转时长一路涨到数十分钟、磁盘持续写入。现改为「播一轮即停」（`loop_list=false, loop_count=1`），60 秒源 2 秒转完、300 秒源 9 秒转完。\n- 进度条 / 每路 ETA / 整批剩余恢复：`mediainfo` 返回的容器块键名是 `format`，状态机却读 `format_info`，源时长恒为 0，百分比也就恒为 0。统一改走新增的 `mediainfo::duration_of()` 取值，并补契约单测锁死键名。\n- 转完自检不再误报：同一个键名问题曾让每个成功作业都挂上「输出时长读不出来（文件可能不完整）」。现在只在与源时长相差超过 1 秒且超过 1% 时才提示。\n- 并行同名不再互相覆盖：输出定名挪进队列锁内，并连同「同批里排队中 / 转码中作业已占用的名字」一起排重。两路同一模板并行时，第二个作业自动落 `-1`，不再两条都写同一个文件。\n- 实测（本机 0.2.306 安装版）：4 个源（60 秒 ×3 + 300 秒）2 路并行全部完成，进度 0→100 单调递增，速度 27–33×，输出 60/60/60/300 秒与源一致，自检零告警；copy 模式两路同名产出 `同批.ts` 与 `同批-1.ts`，两份都在。单测 vqa-tauri 184 项、vqa-core 254 项全过。\n- 已知限制（未在本次处理）：源文件本身被截断（如只拷了 20%）时，ffmpeg 对残缺 TS 不报错、ffprobe 也只读得出有效部分的时长，自检按「源 vs 输出」比对会判为一致。要拦住这类源，需要在收尾时解析 ffmpeg stderr 的损坏告警或核对源包连续性，留作后续版本。",
-  "pub_date": "2026-12-10T05:59:35Z",
+  "version": "0.2.307",
+  "notes": "v0.2.307 — 离线转码：残源检测（截断/丢包看得出来了）\n\n- 新增源侧损坏留痕：离线转码收尾时读 ffmpeg stderr 里「源自己坏了」的行（`concealing … errors`、`corrupt decoded frame`、`Packet corrupt`、`continuity check failed`），计数非零就在该作业下方挂一条橙色提示：`源有 N 处解码损坏（疑似截断或丢包），输出内容可能不完整`。\n- 与原有告警分开记：`warn` 记的是我们这边输出/连接出问题（写失败、断流、underflow 等），新增的 `corrupt` 只记源解码层的损坏。两个字段各自独立计数、各留最近一条原文（`corrupt_last`），旧快照里没有这两个键也能正常解析。\n- 提示会合并：同一个作业既有残源、输出时长又对不上源时，两条都显示，不会互相盖掉。\n- 为什么需要它：源被截断（比如只拷了 20%）时，ffmpeg 对残缺 TS 不报错、ffprobe 也只读得出有效部分的时长（例：60 秒源截断后读作 11.85 秒），「输出 vs 源」的时长自检必然判成一致。0.2.306 那版遇到这种源只能显示「已完成」，现在能明确提示。\n- 实测（本机 0.2.307 安装版）：截断到 20% 的 60 秒 TS → 已完成 + 「源有 2 处解码损坏（疑似截断或丢包）」；同批正常的 60 秒 TS → 无任何提示。\n- 单测：vqa-core 255 项、vqa-tauri 185 项全过（新增 `is_src_corrupt` 命中/不命中 4 条断言、`merge_warn` 三种组合断言）。\n- 定位说明：这是**提示**，不改作业结论。离线批量里残源往往还能出可用片段，采不采用由人判断；真要把残源直接判失败，得另立规则。",
+  "pub_date": "2026-12-10T06:40:17Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXRiU2JFUjJuQWdZaU93a2RIc2RWSExjWUliTHBnQ014b0hKVnZqaVdJcWdNM2QxcGVaelVjOHRQU2NxNDBMSkdXRjVzNEEyaXloYmhHL1JBbzVVVlFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODgyMzYxCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMDZfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMDYKSDJtVGtoS2E0UklodGFBQ1Y1Mm9Ba2lUeHhWUUJVbmhJYXFFbGJZMEljUTBzVTdMeXpaMytmN0k1TUZoUzBIeU4wWUN1dXBFWU5teWxkQkI2R2JTQ2c9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.306/vqa-workbench-0.2.306-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXRvOU5rbTBDV2JOUktEZ3A1dlA2czFEa044eUJTd3YxblYxWWhVSHBxeWFoajhzRjY4azA5djBueXZpbTUyNzRLMk0yei8wVkl1UWxOb0V2cjF5L2djPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODg0ODA0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMDdfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMDcKNGFlTVlxY3ZZbW0xU2QzTHVCaU4wSzFGL0RFZVkyd09VZFRsSzdJWDlnNXF5Wk1BeE8xdForN3dqdTh3R1VrOTI2d0E5MDJuN2pBSXhtb3Zka08wQmc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.307/vqa-workbench-0.2.307-setup.exe"
     }
   }
 }
