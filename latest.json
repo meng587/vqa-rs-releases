@@ -1,11 +1,11 @@
 {
-  "version": "0.2.309",
-  "notes": "v0.2.309（离线转码：开关记忆 + 截断文案给出路）\n\n- 修：设置页「拦下没拷完的源（TS 尾部截断）」的勾选状态没被记住——取消勾选后重开程序又自己勾回来。现在它跟其它离线设置一起存在本机，勾/不勾都能记住。\n- 改：源文件因尾部截断被拦下时，失败文案后面补一句「若文件仍在拷贝，拷完点「重试」」，因为监听目录是按「3 秒大小不变」入队的。\n- 补充：从网络盘往本机拖大文件，中途卡住超过 3 秒会被当成「拷贝已结束」入队，随后按截断判失败。判定本身没错，缺的是一句下一步该干什么，这一版补上。\n- 不变：判定规则（长度非包长整数倍、尾包首字节非 0x47）、残源提示阈值、转码参数一条都没动。\n- 验证：单元测试 190 项全部通过；取消勾选后重载仍为取消、重新勾选后重载仍为勾选；截断源失败文案带新提示，正常源照常转完。",
-  "pub_date": "2026-12-10T11:41:04Z",
+  "version": "0.2.310",
+  "notes": "v0.2.310（离线转码：残源可判失败）\n\n- 新增：设置 → 输出参数 → 源检查 加「有解码损坏就判失败」，勾上后转码日志里出现 concealing / corrupt decoded frame / packet corrupt / continuity check failed 任意一条，转完即判失败并删除已生成的产物，不再只给一句提示。\n- 默认不勾，保持 0.2.307 起的「只提示」行为；老页面不下发这个字段，升级后不会被突然判失败卡住整批。\n- 勾选状态跟其它离线设置一起记在本机，重开程序仍生效。\n- 边界：快速封装（流直通）不解码，查不出损坏，这一项对它无效；结构检查（TS 尾部截断）仍在起转前拦，两者互不影响。\n- 界面：「拦下没拷完的源」和「有解码损坏就判失败」单独归到「源检查」小节，各自带说明。\n- 验证：单元测试 191 项全部通过；损坏源 + 勾选 → 失败且磁盘无产物；正常源 + 勾选 → 照常完成；损坏源 + 不勾 → 完成并带橙字提示（回归）。",
+  "pub_date": "2026-12-10T12:42:49Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXBXQk9qSGZYK2pwU0NUZ2U4cjkweHNKbE0vTFhBNElrZ3JpNjQzZnoySnZRcnZPTnlWVXRRVk1rMHpiVFBpek9DYlhQUmlXUmlNWDlZY1hMUjRZMVFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTAyODUxCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMDlfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMDkKbEFlbXc4R00zOWVrRnMzdDNtRXRXQ1Fma1dJMjFoREVRTlNMUiszT1pseWx1Z3dWZm1ZMm5IMnB4YTVMODlEUUZPZWpjWkd4a2xMWjR3dE9jUG4wQVE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.309/vqa-workbench-0.2.309-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXQwQ0lmM0h4RFVaa3VWRitNSll5NU1iMU1sbWZzdzRwN09GdENoL01CQUpsc295dkxtWkx6RDdKSWNWbVlESVBpMmpKZjZHYWJCUXhJbkhYd2dYc1FJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTA2NTU2CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMTBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMTAKNWRwSUVmYlpmS3VCRDhPeWI2cFlCYWZkcnhpUm5UVnVKY09uVEFsR1hvSXoxcmpFdS9Xc2dIRys5ZEcvdytYcGhZMHhjeGhmMlcxNFNKWlBMSlF0QXc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.310/vqa-workbench-0.2.310-setup.exe"
     }
   }
 }
