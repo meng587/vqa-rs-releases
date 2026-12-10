@@ -1,11 +1,11 @@
 {
-  "version": "0.2.312",
-  "notes": "0.2.312\n\n- 离线作业源打不开改成按文件侧原因分型：源文件不在了 / 没有读取权限 / MP4 索引块（moov）缺失 / 文件头认不出是媒体 / 输出盘满了，每条都带下一步动作。\n- 修一处说错话：直播那套「端口被占 / 地址不通」的话术会被套到本地文件上（离线队列里出现「打不开输入（原因待查）：先换个接收端口试」）。现在只有带协议头的网络输入才走这套，本地文件和 UNC 路径交给文件侧分型。\n- tcp 探测结果加 30 秒缓存：断流重连时同一地址不再每轮多等最多 3 秒。\n- 认不出的文件错误仍按「ffmpeg 退出码 N：原文」原样抛出，不乱改。\n- 新增单测覆盖文件侧五类措辞、「本地文件不套端口话术」的边界与探测缓存一致性；vqa-core 258 项、vqa-tauri 192 项通过。",
-  "pub_date": "2026-12-10T15:04:13Z",
+  "version": "0.2.313",
+  "notes": "0.2.313\n\n直播转码：打不开输入再多两类能直接动手的结论\n\n- 主机名/域名解析不了。实测 tcp://no-such-host.invalid:5000：ffmpeg 先印「Failed to resolve hostname」，再补一句笼统的「Error opening input: I/O error」；摘要只留最后一行，于是落到「原因待查」。现在按输入地址本自己解析一次，1 秒给出「打不开输入（主机名解析不了）：核对拼写和 DNS，或直接填 IP」。\n- udp/rtp 8 秒包超时。起流带 -timeout 8000000，一个包都没到就是 I/O error；以前同样落「原因待查」，动作还写成「换个接收端口试」，方向相反。现在给「打不开输入（没收到包）：这一轮 8 秒内一个包都没到，确认上游已推流到该地址端口，组播要同网段且能加入」。\n\n新增零帧看门狗\n\n- 进程活着但 20 秒一帧不出，以前界面永远挂在「运行中 · 0 fps」，分不清上游没推流还是自己配错。现在给结论：tcp 源「没收到数据（端口通但没数据）」，udp 源「没收到数据（起流零帧）」，并写清下一步。真收到帧会自动撤掉。\n- tcp 源不走重连（is_live_url 不认 tcp），这类源连上却不发数据时没有看门狗就是永久卡住，这版补上。\n\n界面\n\n- 阶段名不再在健康芯片里重复第三遍（徽标 + 状态行已有两处）；故障时徽标只留大类（「没收到数据」），状态行给带限定的完整标签。\n\n实测（开发版 + 安装版）\n\n- tcp 主机名写错：1 秒出「打不开输入（主机名解析不了）」。\n- udp 组播无源：每轮「打不开输入（没收到包）」，按 2/4/8 s 退避重连，不再落「原因待查」。\n- tcp 端口通但不发数据：20 秒出「没收到数据（端口通但没数据）」。\n- 正常流回归：udp 5010 源 3 Mbps，40 秒 1008 帧、26 fps、2.60 Mbps，全程「运行中」，没有误报。\n- 离线转码回归：a.ts 已完成 24,544,152 字节；bad_media.ts「源打不开（文件头认不出是媒体）」；待删312.ts「源打不开（源文件不在了）」，与 0.2.312 一致。\n- 单测 vqa-core 260、vqa-tauri 192，tsc exit 0。",
+  "pub_date": "2026-12-10T20:47:27Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWtaUHB4K1hESmllRXdVSnVwMTRUemlkTGtmaFVtWGxxRTUvV1dwZ1RkL3p2VWNiV2Z6MEV4OG9UamJJaXZSWUpnUVpLdkVINEQzY3JPSXBkUjd1UkFzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTE1MDUxCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMTJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMTIKQWUxcHMwbWVsbHFScU50VHRVeWtjUW1YOTZSWGVGTlY5YnNCRm55RDdBZkhod09KRFhDMmJwakcyWURUSGppQUExcWNEYWZVT1FaQjBwUTNRV2tNQWc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.312/vqa-workbench-0.2.312-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWpyVWxMZUEycGRnYis3N3g0UGNEeDNEZmV1TGhPUmRGSitncnJkZ2dmN2l1MFUyZ1kxWkJCL2tMZDh2Nit6R1ZTa2Z3L1hIa2FsUnByOHlXR1lwVHdjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTM1NjMzCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMTNfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMTMKaVRMTEFpNGEzWXRrV2ZWWjQ1aWRuSTVFcDFRcHQ4V1hBN01qWWF2NmhrVzVrSTZ5UlZ2OG41YTBjeEtxbUZ0SGRtUGdlaER3UVJWanZ3d3hoNVNDRFE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.313/vqa-workbench-0.2.313-setup.exe"
     }
   }
 }
