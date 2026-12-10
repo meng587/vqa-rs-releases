@@ -1,11 +1,11 @@
 {
-  "version": "0.2.305",
-  "notes": "修掉一个会把内存放大 16 倍的老参数：收流地址的 fifo_size 一直在按\"字节\"写\n\n- ffmpeg 的 udp 协议参数 fifo_size 的单位是\"188 字节的 TS 包个数\"，不是字节。此前统一补的是 fifo_size=4194304，本意\"4 MB 环形缓冲\"，实际让 ffmpeg 按 4194304 个包申请缓冲——约 788 MB。\n- 真机对照（1080p、nvenc 3000k、延时 8 秒）：带这条参数时转码进程私有内存 1.30 GB、工作集从 354 MB 一路爬到 1081 MB 并在 15 分钟后停住；去掉这条参数后同一路工作集稳定在 335 MB，私有内存约 460 MB。四路并发总工作集从 4.3 GB 降到 1.34 GB，降幅约 69%。\n- 改法：收流 URL 不再追加 fifo_size（不写就用 ffmpeg 默认 28672 包 ≈ 5.4 MB，比原来想要的 4 MB 还宽）；rcvbuf=32 MB 与 overrun_nonfatal=1 保留。地址里自带的 fifo_size 以用户为准，但超过 65536 包（约 12.3 MB）的按上限改写，避免现场把字节数当包数填时再踩同一个坑。\n- 顺带修好 5 个 xcode 冒烟示例缺 delay_secs 字段导致 cargo test -p vqa-core 编不过的问题。\n- 回归：254 项单测通过、tsc 无错；四路 1080p 延时 8 秒跑 10 分钟，3118–3119 kbps、25 fps、丢帧 0、单路工作集恒定 335 MB；单路自检 6 秒收 1851 包、3.21 Mbps、连续性计数零错，判定合格。",
-  "pub_date": "2026-12-10T04:59:40Z",
+  "version": "0.2.306",
+  "notes": "v0.2.306 — 离线转码批量转码链路修复\n\n- 离线转码恢复可用（P0）：0.2.180 起给离线作业套用了直播轮播的 `loop_list=true / loop_count=0`，引擎会给本地输入加 `-stream_loop -1`，同一个文件被无限重读——作业永远不收尾、已转时长一路涨到数十分钟、磁盘持续写入。现改为「播一轮即停」（`loop_list=false, loop_count=1`），60 秒源 2 秒转完、300 秒源 9 秒转完。\n- 进度条 / 每路 ETA / 整批剩余恢复：`mediainfo` 返回的容器块键名是 `format`，状态机却读 `format_info`，源时长恒为 0，百分比也就恒为 0。统一改走新增的 `mediainfo::duration_of()` 取值，并补契约单测锁死键名。\n- 转完自检不再误报：同一个键名问题曾让每个成功作业都挂上「输出时长读不出来（文件可能不完整）」。现在只在与源时长相差超过 1 秒且超过 1% 时才提示。\n- 并行同名不再互相覆盖：输出定名挪进队列锁内，并连同「同批里排队中 / 转码中作业已占用的名字」一起排重。两路同一模板并行时，第二个作业自动落 `-1`，不再两条都写同一个文件。\n- 实测（本机 0.2.306 安装版）：4 个源（60 秒 ×3 + 300 秒）2 路并行全部完成，进度 0→100 单调递增，速度 27–33×，输出 60/60/60/300 秒与源一致，自检零告警；copy 模式两路同名产出 `同批.ts` 与 `同批-1.ts`，两份都在。单测 vqa-tauri 184 项、vqa-core 254 项全过。\n- 已知限制（未在本次处理）：源文件本身被截断（如只拷了 20%）时，ffmpeg 对残缺 TS 不报错、ffprobe 也只读得出有效部分的时长，自检按「源 vs 输出」比对会判为一致。要拦住这类源，需要在收尾时解析 ffmpeg stderr 的损坏告警或核对源包连续性，留作后续版本。",
+  "pub_date": "2026-12-10T05:59:35Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWlBV2E4dyt3b1ZpYko4cFAwRGZsSm9uNEIzK0FiVVBMaWx2cGRIcXVseWpSUm80VkhPQ0tNRkw0a1dZcllVMW9IckxaVlJteVNLNkxuajNrSVl4V3dBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODc4NzY2CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMDVfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMDUKeWdGbHNSOUEyZjZnQnV3SHE4Y28ybERLREh6QURyZm9KTFF0WjltYUpnYk5Tck41VFlGQVB5aVBMcjN5ZE9GNmdBZjZGS2k2R0dxM0pjU3RyK2kxQVE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.305/vqa-workbench-0.2.305-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXRiU2JFUjJuQWdZaU93a2RIc2RWSExjWUliTHBnQ014b0hKVnZqaVdJcWdNM2QxcGVaelVjOHRQU2NxNDBMSkdXRjVzNEEyaXloYmhHL1JBbzVVVlFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODgyMzYxCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMDZfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMDYKSDJtVGtoS2E0UklodGFBQ1Y1Mm9Ba2lUeHhWUUJVbmhJYXFFbGJZMEljUTBzVTdMeXpaMytmN0k1TUZoUzBIeU4wWUN1dXBFWU5teWxkQkI2R2JTQ2c9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.306/vqa-workbench-0.2.306-setup.exe"
     }
   }
 }
