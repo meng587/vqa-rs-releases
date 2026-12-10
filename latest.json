@@ -1,11 +1,11 @@
 {
-  "version": "0.2.310",
-  "notes": "v0.2.310（离线转码：残源可判失败）\n\n- 新增：设置 → 输出参数 → 源检查 加「有解码损坏就判失败」，勾上后转码日志里出现 concealing / corrupt decoded frame / packet corrupt / continuity check failed 任意一条，转完即判失败并删除已生成的产物，不再只给一句提示。\n- 默认不勾，保持 0.2.307 起的「只提示」行为；老页面不下发这个字段，升级后不会被突然判失败卡住整批。\n- 勾选状态跟其它离线设置一起记在本机，重开程序仍生效。\n- 边界：快速封装（流直通）不解码，查不出损坏，这一项对它无效；结构检查（TS 尾部截断）仍在起转前拦，两者互不影响。\n- 界面：「拦下没拷完的源」和「有解码损坏就判失败」单独归到「源检查」小节，各自带说明。\n- 验证：单元测试 191 项全部通过；损坏源 + 勾选 → 失败且磁盘无产物；正常源 + 勾选 → 照常完成；损坏源 + 不勾 → 完成并带橙字提示（回归）。",
-  "pub_date": "2026-12-10T12:42:49Z",
+  "version": "0.2.311",
+  "notes": "0.2.311\n\n- 「打不开输入」拆成分型：本机端口被占用 / 本机没有这个地址 / 对方端口没开 / 地址不通 / 被防火墙拦住 / 本机端口没绑上 / tcp 连不上 / 原因待查，状态行直接写结论，错误详情给对应动作（换端口、催上游、换地址、查路由）。\n- Windows 上 tcp 连不上时 ffmpeg 只印「Error number -138」，端口没人监听和地址不通的原文逐字相同（实测 127.0.0.1:5999、192.0.2.1:5000、10.255.255.1:5000 三份 stderr 完全一致），所以这种情况自己探一次（3 秒）：被拒 → 对方端口没开；连不上 → 地址不通；连上了却没出流 → 端口通但没出流。\n- 一次性转码（tcp 输入且没开实时读）的失败摘要走同一套分型，原来只有「ffmpeg 退出码 exit code: 0xffffff76：Error opening input files: Error number -138 occurred」。\n- 「来源连续 8 次启动即断」的收尾错误同样带分型与动作。\n- 认不出的措辞（Windows 有时只报一句 I/O error）不硬猜，兜底提示改成「先换接收端口试，再核对源地址」。\n- 修点开已失败的那路时标题停在上一路编号的问题（原来只在运行中才改标题）。\n- 新增单测覆盖各分型措辞、「认不出不乱改」与「非 tcp 地址不探测」；vqa-core 258 项、vqa-tauri 191 项通过。",
+  "pub_date": "2026-12-10T13:42:47Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXQwQ0lmM0h4RFVaa3VWRitNSll5NU1iMU1sbWZzdzRwN09GdENoL01CQUpsc295dkxtWkx6RDdKSWNWbVlESVBpMmpKZjZHYWJCUXhJbkhYd2dYc1FJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTA2NTU2CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMTBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMTAKNWRwSUVmYlpmS3VCRDhPeWI2cFlCYWZkcnhpUm5UVnVKY09uVEFsR1hvSXoxcmpFdS9Xc2dIRys5ZEcvdytYcGhZMHhjeGhmMlcxNFNKWlBMSlF0QXc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.310/vqa-workbench-0.2.310-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWppb3o0MWMwWFRoaUpleFZZb3RRWFo4VFlCdFh2anduZGcveFQ0Y1JmMWRiWEdIZzdHeE84TEJoMERWR3duL05KRDFFdHNTWldUVXpEcGY0emJhalFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTEwMTUzCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMTFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMTEKV3ZxTng2cUNVYTQ4ZEJ3LzJJV3RxQW9ERkNmUis1cXZlRWJudDdnUFplN2V6bDB0Z05vU2ljdmh2dUVKY0w4aDFKVU9LUU9rTTNvRXVyWVl4WGtCQ1E9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.311/vqa-workbench-0.2.311-setup.exe"
     }
   }
 }
