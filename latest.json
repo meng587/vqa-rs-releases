@@ -1,11 +1,11 @@
 {
-  "version": "0.2.308",
-  "notes": "v0.2.308 — 离线转码：没拷完的源直接拦下，残源提示带上首条原文\n\n- 新增源完整性检查：离线作业在起 ffmpeg 之前先看源文件尾——TS / M2T 按 188 字节包、M2TS / MTS 按 192 字节包，长度不是包长整数倍、或最后一个包的首字节不是 0x47，直接判「失败：源文件不完整」并写明残包字节数，不再白跑一遍注定出半截片子的转码。其它容器（MP4 / MKV 等）不做这项检查，MP4 截断 ffprobe 自己会报 moov 缺失。\n- 为什么需要它：被拷贝中断的 TS，ffmpeg 不报错、ffprobe 也只读得出剩下的那段时长，能安安静静转出一个「看起来正常」的残片。包长对齐与尾包同步字节是这类截断唯一确定性的证据。\n- 页面上可关：「输出参数 → 容器与元数据」新增「拦下没拷完的源（TS 尾部截断）」，默认勾选。确实只想导出残片前半段的场景可以关掉，关掉后行为与 0.2.307 一致。\n- 残源提示补首条原文：原来只说「源有 N 处解码损坏」，现在是「源有 N 处解码损坏（首条：corrupt decoded frame）」，并砍掉 ffmpeg 的模块前缀（`[vist#0:0/mpeg2video @ 0x…] [dec:…] `）——不砍的话 85 字全被十六进制地址占满，只看得到半句。原文压成一行、控制字符转空格、超 85 字加省略号。\n- 实测（本机 0.2.308）：\n  - `坏.ts`（4890933 字节，60 秒源截到 20%）→ 立即失败：「源文件不完整：TS 包不对齐（4890933 字节，尾部多出 113 字节残包），多半是拷贝中断」，磁盘无产物。\n  - `坏中段.ts`（24454664 字节，%188=0、尾包 0x47，但中段 5% 数据被打乱）→ 转封装直接完成不提示（copy 不解码，符合预期）；重编码 → 已完成 + 「源有 2 处解码损坏（首条：corrupt decoded frame），输出内容可能不完整」，输出 60.000 秒。\n  - `甲.ts`（正常 60 秒）→ 两轮都完成、无提示。\n- 单测：vqa-tauri 190 项全过（新增 `truncated_ts_tail_is_detected`、`tail_check_only_applies_to_transport_streams`、`src_guard_reads_real_file_tail`、`hint_strips_ffmpeg_module_prefix`，`merge_warn` 断言跟着新签名更新）。\n- 边界：这条只判「文件结构不完整」。结构完整但内容有损坏的源仍然照转，只在队列里给橙字提示——横幅丢包类素材本来就有零星损坏，判失败会把还能用的料一起拦掉。",
-  "pub_date": "2026-12-10T09:51:00Z",
+  "version": "0.2.309",
+  "notes": "v0.2.309（离线转码：开关记忆 + 截断文案给出路）\n\n- 修：设置页「拦下没拷完的源（TS 尾部截断）」的勾选状态没被记住——取消勾选后重开程序又自己勾回来。现在它跟其它离线设置一起存在本机，勾/不勾都能记住。\n- 改：源文件因尾部截断被拦下时，失败文案后面补一句「若文件仍在拷贝，拷完点「重试」」，因为监听目录是按「3 秒大小不变」入队的。\n- 补充：从网络盘往本机拖大文件，中途卡住超过 3 秒会被当成「拷贝已结束」入队，随后按截断判失败。判定本身没错，缺的是一句下一步该干什么，这一版补上。\n- 不变：判定规则（长度非包长整数倍、尾包首字节非 0x47）、残源提示阈值、转码参数一条都没动。\n- 验证：单元测试 190 项全部通过；取消勾选后重载仍为取消、重新勾选后重载仍为勾选；截断源失败文案带新提示，正常源照常转完。",
+  "pub_date": "2026-12-10T11:41:04Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXFjS1NJcTlxQ2I4T0M1MDRkaWVuWnVkVTlYSGxjZzVIbEtnd1RnVzFCaVlNK2JnL0lrcm9mcms1WFJXUUdGNEFRQWNWNWF4WjZ2WjlBSy9TZUNQNEFvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODk2MjQ2CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMDhfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMDgKN3RyWVZZdUtvZjQ2OU1VblRnSHlBWEFTb1M2anZLU3ZXb213ZDdhTjIvMXZlL0IvYWFTeUczTkVvN2pIb0U4K2VreC91d01YRi9kbWhmUkFHbkpJQlE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.308/vqa-workbench-0.2.308-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXBXQk9qSGZYK2pwU0NUZ2U4cjkweHNKbE0vTFhBNElrZ3JpNjQzZnoySnZRcnZPTnlWVXRRVk1rMHpiVFBpek9DYlhQUmlXUmlNWDlZY1hMUjRZMVFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTAyODUxCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMDlfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMDkKbEFlbXc4R00zOWVrRnMzdDNtRXRXQ1Fma1dJMjFoREVRTlNMUiszT1pseWx1Z3dWZm1ZMm5IMnB4YTVMODlEUUZPZWpjWkd4a2xMWjR3dE9jUG4wQVE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.309/vqa-workbench-0.2.309-setup.exe"
     }
   }
 }
