@@ -1,11 +1,11 @@
 {
-  "version": "0.2.304",
-  "notes": "v0.2.304：起流探测加硬超时、故障状态走告警色、长 GOP 输出自检补分辨率\n\n- 修掉「点开始转码一直转圈、连日志都不落」：起流前用 ffprobe 探宽高的那次调用，原来只给 udp/rtp 设了 -timeout，http/rtsp/srt 的源只要握手成功但一个字节都不发（死链、反向代理挂着），ffprobe 会无限等。现在改成统一硬超时（快探 3 秒、完整探测 5 秒，到点直接杀掉 ffprobe，按「认不出宽高」继续走非原生尺寸），实测死链 http 源起流 3.37 秒返回、不再挂死。\n- 「打不开输入（端口被占或地址不通）」状态块改成告警色，跟正常重连区分开；之前每轮重试都会闪回普通态，看不出根因。\n- 长 GOP 输出自检补分辨率：输出探测加第三档（8 秒窗口 / 6 MB）。GOP 设到 250（10 秒）时前两档落在一帧 IDR 都没有的区间，以前只报合格但分辨率为 0×0；现在实测能拿到 1280×720，代价是这一档多花约 8 秒（只在罕见的长 GOP 上触发）。\n- 单测 254 passed，tsc 干净；四路并发回归无退化（起流 1.4–1.7 秒、稳态 3.08 Mbps / 26 fps / drop 0、CPU 约 7% 单核、内存 72 MB 上下）。\n- 打包链路口令改走用户环境变量 VQA_SIGN_PASS：%APPDATA%\\vqa\\signing.txt 这几次发版前反复被清，口令文件不再作为唯一来源。",
-  "pub_date": "2026-12-09T20:08:14Z",
+  "version": "0.2.305",
+  "notes": "修掉一个会把内存放大 16 倍的老参数：收流地址的 fifo_size 一直在按\"字节\"写\n\n- ffmpeg 的 udp 协议参数 fifo_size 的单位是\"188 字节的 TS 包个数\"，不是字节。此前统一补的是 fifo_size=4194304，本意\"4 MB 环形缓冲\"，实际让 ffmpeg 按 4194304 个包申请缓冲——约 788 MB。\n- 真机对照（1080p、nvenc 3000k、延时 8 秒）：带这条参数时转码进程私有内存 1.30 GB、工作集从 354 MB 一路爬到 1081 MB 并在 15 分钟后停住；去掉这条参数后同一路工作集稳定在 335 MB，私有内存约 460 MB。四路并发总工作集从 4.3 GB 降到 1.34 GB，降幅约 69%。\n- 改法：收流 URL 不再追加 fifo_size（不写就用 ffmpeg 默认 28672 包 ≈ 5.4 MB，比原来想要的 4 MB 还宽）；rcvbuf=32 MB 与 overrun_nonfatal=1 保留。地址里自带的 fifo_size 以用户为准，但超过 65536 包（约 12.3 MB）的按上限改写，避免现场把字节数当包数填时再踩同一个坑。\n- 顺带修好 5 个 xcode 冒烟示例缺 delay_secs 字段导致 cargo test -p vqa-core 编不过的问题。\n- 回归：254 项单测通过、tsc 无错；四路 1080p 延时 8 秒跑 10 分钟，3118–3119 kbps、25 fps、丢帧 0、单路工作集恒定 335 MB；单路自检 6 秒收 1851 包、3.21 Mbps、连续性计数零错，判定合格。",
+  "pub_date": "2026-12-10T04:59:40Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXVsTEZmU3QzYjhwOXJFeXMyWmhRRlMxWFR1UEJ0VHB5MzVQTFRrZjdlM1dXdjJJMk56N0NLU0tuTlRNcE1CeG5GV1k4Y2NaTElubHAzQkNGUnlia1FrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODQ2ODgwCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMDRfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMDQKWHpXZUxnbk9WTStrUHlrbm9QZm1hazZTeXRTeUdsUmxGZ3hQUklYTStad0NLcy9sWDJ4UHNYT0xoM0NRcm5lbDcwRDkwVW84WUpRN2F6aHFPZUpzQ1E9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.304/vqa-workbench-0.2.304-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWlBV2E4dyt3b1ZpYko4cFAwRGZsSm9uNEIzK0FiVVBMaWx2cGRIcXVseWpSUm80VkhPQ0tNRkw0a1dZcllVMW9IckxaVlJteVNLNkxuajNrSVl4V3dBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODc4NzY2CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMDVfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMDUKeWdGbHNSOUEyZjZnQnV3SHE4Y28ybERLREh6QURyZm9KTFF0WjltYUpnYk5Tck41VFlGQVB5aVBMcjN5ZE9GNmdBZjZGS2k2R0dxM0pjU3RyK2kxQVE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.305/vqa-workbench-0.2.305-setup.exe"
     }
   }
 }
