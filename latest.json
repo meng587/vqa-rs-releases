@@ -1,11 +1,11 @@
 {
-  "version": "0.2.318",
-  "notes": "包长收口落到整形路径：地址里写 pkt_size=99999 不再让每个包超 MTU 分片\n\n- 上一版只把 pkt_size 收口做在直发路径，出口整形开启时真实目标地址完全没动过——整形线程拿地址里手写的 99999 去构造中转，ffmpeg 按 99999 字节一个包发，每包都被 IP 分片，接收端表现为间歇花屏、丢包，而界面上一切正常、不报任何错。现在整形分支与 TTL 走同一套：启动前就写进真实目标。\n- 越界不再钳到 65535，直接回默认 1316。65535 依然远超 MTU（1472），钳到边界值等于没救；而 99999、0、abc、空 这类写法本身没有合法语义，回到 MPEG-TS over UDP 的标准值才是可用状态。合法的大值（如 jumbo frame 9000）是显式意图，原样保留。\n- 启动日志的 TTL 行补上「单播目标 TTL 不生效」后缀：TTL 只管组播，单播目标上填多少都不会体现在包里，以前只能靠抓包反推。\n- 地址里 buffer_size 小于默认 1 MB 时打一行提示，写明 GOP 突发时可能 sendto 丢包。以前这个值有就照用，不提醒。\n- 转码概览里的 TTL 标出来源：`16（页面）` / `32（默认）`，不用回头翻表单。\n- 抓包表头 TTL 补说明：那是 IPv4 首部实测值，跨三层后看到的是每跳递减后的值。\n\n实测（开发版 0.2.318）：\n- 地址写 `udp://239.255.9.9:12370?pkt_size=99999` + 出口整形 → 应用内抓包 200 个包，包长 1316 占 132 个（其余为 TS 尾包 564 / 752），确认真实出口已按 1316 发；修前该路径会把 99999 原样带进整形中转。\n- 地址写 `?buffer_size=65536` → 日志「发送缓冲：64 KB（小于默认 1 MB），GOP 突发时可能 sendto 丢包」。\n- 单播 `udp://10.126.126.11:12372` + 页面 TTL=16 → 日志「组播 TTL：16（页面设置；单播目标 TTL 不生效）」。\n- 单测：vqa-core 266 通过（新增包长收口、tee 多路 TTL 规则、整形 TTL 归一 3 条）、vqa-tauri 203 通过；tsc 0。",
-  "pub_date": "2026-12-11T04:45:18Z",
+  "version": "0.2.319",
+  "notes": "组播源地址只能填本机网卡上的地址：填别处来的地址在起任务前就挡下\n\n- 以前源地址只校验「是不是点分 IPv4」，填对端地址、别名地址、从别的现场抄来的地址都能通过，等 ffmpeg bind 阶段才失败，界面只剩一句 bind failed，看不出是哪一项填错。现在源地址和输出网卡都必须落在本机网卡的真实地址上，报错直接列出可选地址（如「只能从本机网卡里选（可选：10.126.126.11、192.168.20.74）」）。\n- 页面侧同一口径：源地址不在本机网卡里时，输入框下方立刻出红字并列出可选地址，不用等到点「开始」。\n- 输入框候选与提示文案同步改：placeholder「留空 = 用输出网卡地址 · 只能选本机网卡地址」，说明里去掉原先「可填任意 IPv4、不要求属于本机网卡」的说法。\n- 校验抽成 check_out_source(ip, locals, label) 单独可测；输出网卡校验也补上了归属检查（此前前端有、后端只有格式检查，绕过页面直接调命令可以塞任意地址）。\n\n实测（开发版 0.2.319）：\n- 源地址填 `203.0.113.7`（TEST-NET 保留段，任何机器都不会分配）→ 启动被拒，报「组播源地址「203.0.113.7」不是本机网卡上的地址：只能从本机网卡里选（可选：10.126.126.11、172.24.144.1、192.168.20.74、192.168.72.1）」。\n- 源地址填本机 `10.126.126.11` → 正常起，应用内抓包 200 个包源 IP 全是 10.126.126.11。\n- 页面把源地址改成 203.0.113.7 → 提示行即时变红，文案同上，含可选地址。\n- 单测：vqa-core 267 通过（新增源地址归属校验 1 条，另改 2 条依赖旧行为的断言）、vqa-tauri 203 通过；tsc 0。",
+  "pub_date": "2026-12-11T06:42:41Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXNndVg3aTdXdDFnTmtPUFd3ay9oUXg5TER3NFl1ZDBwcmIzUDJYdVFGUWY5TElJMml0UWQ4OXNIRnR2Z3Nvb3Z2UHJ2T0p3ME5pb0xLWTVwM05iVUFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTY0MzA1CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMThfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMTgKeFloOFdSdmdlN0dqZTQxWUJIS1d4bU1wd3pNVmRlVW1lUmY1UkxNZmE1L3NJYkNLeVVLcU5GN3pTaTM0ZUdhMGJLV0ZpTmhtWkIrV3VlZWx3SHNnQVE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.318/vqa-workbench-0.2.318-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWpLWlcrNFdUbEViWVM1dUVTaS9kYUYxMjlkeVYreEJqZ25ua2Z0UHdYNEE0YzJ6VlJGeTRxZTBkZGNtMXVxbjBJa1JnME5XUnpSQ0tFTTBYN1dhWXdrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTcxMzU5CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMTlfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMTkKK05hVVRwbmRLMSs5VVFGbXRQenROS0RIZU5rcXlHaXZLeXd4dXJzWmlGbFhHeklmTUl6SUx2bm5CTkVick9HV2p3c3B4YXVEM2pkWXJzRGgvbGI0Qnc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.319/vqa-workbench-0.2.319-setup.exe"
     }
   }
 }
