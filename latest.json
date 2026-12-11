@@ -1,11 +1,11 @@
 {
-  "version": "0.2.323",
-  "notes": "0.2.323 直播转码：帧率转换按比例说清，隔行源自动去隔行\n\n- 丢帧按源/输出帧率的最简整数比归因：30→25 是 6:5、50→25 是 2:1、60→25 是 12:5；整数倍降帧（50→25 每 2 帧留 1）提示步进均匀无抖动，非整数倍写明每多少秒一次跳步，不再统一写成「每 N 帧抽 1 帧」\n- 新增「目标帧率」回显：换算一律按设置值，不再用 ffmpeg 实时 fps（起流瞬间报 26fps，会算出 30:13 这种假比例）\n- 隔行源（场序 tt/bb）起流时自动补 yadif 去隔行再抽帧，避免 1080i50 按 50→25 抽帧时隔场丢一半；日志、报告与输出帧率提示都标注场序与「已自动去隔行」\n- 带 -r 的输出显式钉 -fps_mode cfr，输出时间轴严格恒定帧率\n- GOP 输入框下加秒数换算：25 帧 @25fps = 1.00 秒一个 I 帧，要 2 秒就填 50 帧",
-  "pub_date": "2026-12-11T11:42:01Z",
+  "version": "0.2.324",
+  "notes": "0.2.324 离线转码：封装预检、AVS2 抽流可取消、丢帧上页面\n\n1) 快速转封装（copy）起进程前先按源编码判封装：msmpeg4v3/mpeg1video/RealVideo/PCM 这类\n   装不进 MP4（或 TS）的组合，直接在队列里判失败并写明「把模式改成重编码」，\n   不再跑到写文件头才报 Could not find tag for codec，也不占一次自动重试。\n2) AVS2 源抽裸流阶段改成 spawn + 400ms 轮询：抽流期间「取消」立刻生效\n   （实测 0.08 秒杀进程、不留半截 .es），页面能看到「抽 AVS2 裸流 42%」进度，\n   起抽前还先看 scratch 盘余量（不够就提前判失败，不会把系统盘写爆）。\n3) 离线页补上直播页那套口径：每行写「帧率 50→25fps（2:1）转换丢帧 4498」（悬停解释\n   是按目标帧率抽帧、不是编码丢帧）、「场序 TT · 已自动去隔行」；作业结束后这些账\n   仍然留着。每个作业的源探测从最多 4 次 ffprobe 降到 1 次（HDR 源不再多探一次\n   -show_frames）。\n4) 队列与页面细节：只有排队作业时暂停按钮也在；设置页点「返回」不再清空待转列表；\n   切到别的页面也能收到整批完成提示音；Web 模式隐藏离线转码入口（那边没有命令通道）；\n   queue.json 损坏时先备份成 .json.bad 再重建；copy 模式禁用「源解码损坏判失败」\n   并注明原因（不解码就检测不到）。",
+  "pub_date": "2026-12-11T12:34:46Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW1Td1Z3VlJrTDNrM3N6dnBYLzlEMzN1dzRGQWtKMDR5aXp0T201S25VYUZzajJVeHZEajZGdlo1U3IwTkpmcmwxSHM2UXlhT0lST3hsa1NjdnBCVkFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTg5MzE4CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMjNfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMjMKZHRVZkk2UGVkRDdhNVZudnUzV29aM1VBVHB2em5HRU16YmVTb0VXTHBvbzlPZ2lhdzlVb1hxRHRiRFRhOGVEb0htNlFTVGNlVnRuRUZubU9EVDF2QkE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.323/vqa-workbench-0.2.323-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXREMFpRSTh6S2NkTUdaT3RmY1ZNNDJXb0dHNWxqTWE2NW1SYnlKUGZkZ1pMM29zT1RHS1RFalJGZ0hqY1U2dHpGaGZrSlJsUkQvQzVKem9CNTJpdkEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTkyNDczCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMjRfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMjQKcWZGM24rUWV1NGpDYi9QRlJMUDNJWk1XMlRsQmRtKzkvU1lTZVl4ZGoxM2RlaDVwVnlqT2xMdmRia2gxNitZZ3o1eDRzdEY5N0hhcHRzdkxnRnptQXc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.324/vqa-workbench-0.2.324-setup.exe"
     }
   }
 }
