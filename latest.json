@@ -1,11 +1,11 @@
 {
-  "version": "0.2.321",
-  "notes": "0.2.321 离线转码修复\n\n- 修复：投放监听目录里转出来的产物被当成新文件再次入队，一路 a-out → a-out-out 无限衍生。输出目录留空或填成监听目录时，产物统一落到监听目录下的 _out 子目录。\n- 修复：.m2ts / .mts 被误判成「尾包截断」直接失败。192 字节包的同步字节在包内 +4（前 4 字节是时间码），之前读的是包首。\n- 修复：队列落盘超过 200 条时砍掉的是队头，排队中的作业重启后消失。改成先丢已结束的最旧记录，未结束的一条都不丢。\n- 改进：并行路数、投放监听（含已处理文件记录）随队列一起保存，重启后按上次的接着跑，不会把目录里已有的源重转一遍。\n- 改进：并行转码时磁盘预检会扣掉其它作业已占用的额度，避免两路各自检查都通过、合起来把盘写满。\n- 改进：失败/取消的作业及时释放进程句柄，队列行不再残留半截进度。",
-  "pub_date": "2026-12-11T08:48:38Z",
+  "version": "0.2.322",
+  "notes": "0.2.322\n\n- 直播转码：丢帧归因拆开——从 ffmpeg 输入流信息解析源帧率，源 30fps 按 25fps 输出时按「转换丢帧」中性显示（每 6 帧抽 1 帧），不再标红当故障\n- 输出帧率下方新增提示：写明源帧率与输出帧率、每秒抽（补）多少帧，并给「改用源帧率（零丢帧）」一键入口\n- 顶栏与健康芯片同步：转换抽帧显示「转换丢 N 帧」；只有速度掉到 1× 附近还丢帧才按异常报\n- 直播转码报告：丢帧一行注明是否为帧率转换\n- 实测：30fps 源 + 25fps 输出 → 源帧率 30、drop≈1/6、speed 1.01×；输出帧率留空 → drop=0、输出 30fps",
+  "pub_date": "2026-12-11T10:30:20Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWh1eXJwVnc1dDdwNTlZMzc5QXY4VmJtVjhjQzNjWUtZNWJ6MC9aRnZhN0R0UTZiSnJPVmtybkVvQlZQbFkvd0FKM1hGdmRaOWZTOUI1enlhWjNFOWc0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTc4OTA0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMjFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMjEKWERtVzA1WUZDVDlhNmh0ZmNKMnd6aTRSc2VRSGwxblRNUWdmU2doc3lrZXhOeTdTQnVUb2dnR2ZFTWl0ZWx2UWlLQ3BhVXJUOXIxemE2UklKQXV1RGc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.321/vqa-workbench-0.2.321-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXRXckZEZHRmMFRnT1ZNTmpiVXNDdnpuOUo3L2xwayttUDI0bUw2bzcvaDJCVUIwL2tnYXdvTHBsN3liNVhacU5hVGViMnQrRE9zTFRVU2dkamFBMVFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTg1MDA2CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMjJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMjIKLzJrY3dmUEZhODl4dERaTzZTZzBiL3VscWlJMjhQZUhQYmFWdEU2Ujg2MlZuU0R4MXloc0ZvZmE5TTQ1NG9FMzBPeGYzb1k2Qm93b2RFZ1RpVGxsQ1E9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.322/vqa-workbench-0.2.322-setup.exe"
     }
   }
 }
