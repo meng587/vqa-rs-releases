@@ -1,11 +1,11 @@
 {
-  "version": "0.2.315",
-  "notes": "v0.2.315 \n离线转码收尾三件事：失败自动重试一次、整批跑完有动静、日志不再无限长\n\n- 失败自动重试一次：说不清原因的失败（ffmpeg 退出码、输出文件被别的程序占着、网络盘瞬断）自己再跑一遍，人没回来就先把活救回来。每条作业只给一次机会，手动重试会重新给一次；两次都不成就摆着等人，备注写「自动重试后仍然失败」，不让人误以为还在等它自己好。\n- 认得出根因的不浪费这次机会：源打不开、输出盘空间不够、源有解码损坏三类直接判失败——重跑一遍结果一模一样。重试前先删上一次的半截产物，避免重跑被避让成 -1 的新文件名。\n- 整批跑完有动静：从忙转闲、且这一批干了 5 秒以上时，响两声短促提示音 + 任务栏图标闪烁 6 秒。切到别的窗口干活不用一直盯。开机恢复的小批次不会乱叮。\n- 打开输出目录：离线页底部新增按钮，一键在资源管理器里定位最近一个完成产物；没有产物时退到输出目录，再退到首条输入的所在目录。\n- 单会话日志轮转：每个转码会话落一份 xcode_*.log，原先只增不减，搬片一周能攒出几个 GB。现在每 20 次会话扫一次目录，只留最近 200 份，非 .log 文件不碰。\n\n实测（开发版）：\n1. 故意喂一个必错的 ffmpeg 参数（-map 0:v:99）→ 第一次报「Error opening output files: Invalid argument」，自动重试后仍失败；会话日志两份（两次尝试各一份），备注「失败一次（…），自动重试后仍然失败」。\n2. 日志目录预置 205 份旧 log + 一个 keeper-note.txt，跑一个会话后剩 200 份旧 + 1 份新 = 201，keeper-note.txt 未被删。\n3. 两个片正常 copy 一批：2/2 完成，产物 24,544,152 / 8,175,368 字节；点「打开输出目录」唤起资源管理器并定位到最近产物（explorer 新进程当场出现）。\n4. 任务栏闪烁权限放行：request_user_attention 以 Informational 调用返回成功，null 取消同样成功。\n\n单测：vqa-tauri 203 通过（新增 2 条：重试判定、队列持久化带 retried）、vqa-core 277 通过（新增 1 条：日志轮转只留最新 5 份且不碰非 .log 文件）、tsc 0 错误。",
-  "pub_date": "2026-12-11T00:42:49Z",
+  "version": "0.2.316",
+  "notes": "v0.2.316 \n清理已结束后关窗口，作业不会再冒出来\n\n- 「清理已结束」之后立刻关软件，2 秒一次的队列落盘周期可能刚好把清理前的旧快照写回去，下次开软件那几条已完成/失败的作业又回来了。现在清理、取消、重试、入队这几个改动队列的动作会当场落盘，并把「取快照 + 写盘」串成一把锁，旧快照写不回去。\n- 顺带：入队也不再等 2 秒，刚排上就落盘——排到一半关窗口、或者断电，回来还在。\n- 反复崩溃不再把「上次退出时这一路正在转，已重新排队」这句在备注里叠好几遍，写成一次就够。\n\n实测（开发版）：\n1. 两个片跑完 → 点「清理已结束」→ 0.8 秒后杀进程 → queue.json 当场是空的。\n2. 入队后 0.8 秒杀进程（此时正在转）→ 记录带「转码中」落盘；重开自动续跑，转完自检正常，备注只有一句「上次退出时这一路正在转，已重新排队」。\n3. 续跑完成后再清理 → 立即杀进程 → queue.json 是空的（0.2.315 此步会残留）。\n\n单测：vqa-tauri 203 通过、vqa-core 277 通过、tsc 0 错误。",
+  "pub_date": "2026-12-11T01:32:08Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXJWUEdwd2J4dVRESDJnL25mQ2EzK0NPTDU1TW5EOXM4cDJYZVFlVXBaczhPandZamZ0K2lyL0ZYSEVzZW5WcHR4T2VBMmZLNmROSUZVMU93RXpQb1FnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTQ5NzY3CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMTVfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMTUKd0dlek5WVVh4QmUxUUJBZUdhcURTM204L3VPUk5lanN1anIxcjJDUEtyMXNkS0p5RSthRCtIb0lLbnpJbnlNL1B2ZXZTSlhqaEwxOUd3Y3dwaFUwREE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.315/vqa-workbench-0.2.315-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW1RUEJPeThESURuUzRERnRySXFrZGRJNjhTVVk2RmFSNTBWeHVKK2FmTjBKVkVsUDBOdm80OTluZ3FqM1FCZlNUUFVhbmp1M1psbVR3MXVoS3o0QkE0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTUyNzE1CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMTZfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMTYKMGpiVWVLTDRhMElEUU0yVHNaZkVoaFR0blU5Mk8zQUVWTjU2d3ZmZHMzMU5Qc3J5Q0dEVk8wRmxmSjlxa2F6RStLaXVVUE1YYzNLMENJNlhQWlFpQkE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.316/vqa-workbench-0.2.316-setup.exe"
     }
   }
 }
