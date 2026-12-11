@@ -1,11 +1,11 @@
 {
-  "version": "0.2.316",
-  "notes": "v0.2.316 \n清理已结束后关窗口，作业不会再冒出来\n\n- 「清理已结束」之后立刻关软件，2 秒一次的队列落盘周期可能刚好把清理前的旧快照写回去，下次开软件那几条已完成/失败的作业又回来了。现在清理、取消、重试、入队这几个改动队列的动作会当场落盘，并把「取快照 + 写盘」串成一把锁，旧快照写不回去。\n- 顺带：入队也不再等 2 秒，刚排上就落盘——排到一半关窗口、或者断电，回来还在。\n- 反复崩溃不再把「上次退出时这一路正在转，已重新排队」这句在备注里叠好几遍，写成一次就够。\n\n实测（开发版）：\n1. 两个片跑完 → 点「清理已结束」→ 0.8 秒后杀进程 → queue.json 当场是空的。\n2. 入队后 0.8 秒杀进程（此时正在转）→ 记录带「转码中」落盘；重开自动续跑，转完自检正常，备注只有一句「上次退出时这一路正在转，已重新排队」。\n3. 续跑完成后再清理 → 立即杀进程 → queue.json 是空的（0.2.315 此步会残留）。\n\n单测：vqa-tauri 203 通过、vqa-core 277 通过、tsc 0 错误。",
-  "pub_date": "2026-12-11T01:32:08Z",
+  "version": "0.2.317",
+  "notes": "组播 TTL 口径统一：页面写 0 就是 32，地址里写错不再让转码起不来\n\n- 页面「0=默认 32」。之前写「0=默认 16」，那只是 ffmpeg 自己的默认——实际发包一律走 32（出口整形线程兜底 32、直发路径注入 32），页面文案和线上值对不上，抓包看着像\"设置不生效\"。\n- 地址里手写的 ttl 越界 / 非法就地收口：ttl=300 → 255，ttl=abc / 负数 / 空 → 32。以前 ttl=300 会让 ffmpeg 报 Value 300 out of range、界面只剩一句 Result too large，任务直接起不来。\n- ttl 参数名按整名、忽略大小写匹配：TTL=8 不再被补成两个 ttl；mytll=5 不再被误当成 ttl 而漏补默认值（落回 16）。\n- 出口整形只支持 IPv4：目标写 IPv6 或主机名时给出可读报错，不再是一句\"整形启动失败\"；延时播出必须开整形，报错里直接说明只能换 IPv4。\n- 启动日志新增「组播 TTL：N（来源）」，页面写 0 时实际发多少不用再靠抓包反推。\n- 整形线程设置 TTL 失败不再静默，补一行日志（与出口网卡失败的处理一致）。\n- TTL 输入框改成 0–255 的数字框，越界值自动收口。\n\n实测（开发版 0.2.317）：\n- 起直播转码 → 239.255.9.9:12360，应用内抓包读 IPv4 首部实测：页面 TTL=0 → 32；填 16 → 16；地址写 ?ttl=300 → 任务正常启动、实测 255；日志出现「组播 TTL：32（未填，用默认）」。\n- 输出改成 udp://[ff3e::1]:12362（IPv6）+ 整形 → 报「出口整形只支持 IPv4 目标（udp / rtp + 点分地址）…」，不再是一句整形启动失败。\n- 单测：vqa-core 263 通过（新增 TTL 收口 4 条：越界钳制、大小写、非法值、页面覆盖）、vqa-tauri 203 通过；tsc 0。",
+  "pub_date": "2026-12-11T04:00:20Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW1RUEJPeThESURuUzRERnRySXFrZGRJNjhTVVk2RmFSNTBWeHVKK2FmTjBKVkVsUDBOdm80OTluZ3FqM1FCZlNUUFVhbmp1M1psbVR3MXVoS3o0QkE0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTUyNzE1CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMTZfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMTYKMGpiVWVLTDRhMElEUU0yVHNaZkVoaFR0blU5Mk8zQUVWTjU2d3ZmZHMzMU5Qc3J5Q0dEVk8wRmxmSjlxa2F6RStLaXVVUE1YYzNLMENJNlhQWlFpQkE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.316/vqa-workbench-0.2.316-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXBZTGIxY2xKL1dLcFFOWHRjVGZXZ0U2YkdCbWZFTk93ZFJRbXNHaVQ3aVRtTkdKL1NqUEJ4SWxkb3c1NW5wMVFscnVJV1VTWlozSUplTis0OVMzS2dnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTYxNjA2CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMTdfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMTcKYnFSTXQ2b1FCSml5K2VrZ3VKMklXZWo2RVF4MmtvQnhqczIyS1FZZVYzcDZrZ29GNmJyQUlYeDNuWTAxTDF3UENUcG5yQWxqbW1qMmlZaUxTVzV2QVE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.317/vqa-workbench-0.2.317-setup.exe"
     }
   }
 }
