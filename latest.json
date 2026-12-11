@@ -1,11 +1,11 @@
 {
-  "version": "0.2.320",
-  "notes": "回退 0.2.319 对组播源地址的限制：源地址恢复可随意填，只提示不拦\n\n- 0.2.319 把源地址收紧成「只能填本机网卡上的地址」，方向理解反了。源地址本来就要允许随意填（VPN 地址、网卡别名、对端约定地址都有人这么用），这次恢复成只校验点分 IPv4 格式。\n- 填了不在本机网卡上的地址时，输入框下方给黄色提醒而不是红字拦截：「可以这样填（VPN / 别名 / 对端约定地址），但本机 bind 不住会报错」。起任务不再被前置校验挡住。\n- 输出网卡保持原样收紧：它是「从哪块卡发」，必须落在本机真实网卡地址上，报错列出可选地址（这一项 0.2.319 补的后端校验保留）。\n- placeholder 与说明文案恢复为「可填任意 IPv4」，写清允许与风险。\n\n实测（开发版 0.2.320）：\n- 源地址填 `203.0.113.7`（非本机）→ 任务正常提交，前置校验不再拦。\n- 源地址填本机 `10.126.126.11` → 正常起流，应用内抓包 200 个包源 IP 全是 10.126.126.11。\n- 页面把源地址改成 203.0.113.7 → 提示为黄色提醒「可以这样填……但本机 bind 不住会报错」，不阻断。\n- 单测：vqa-core 267 通过（源地址任意合法 IPv4 放行的断言恢复）、vqa-tauri 203 通过；tsc 0。",
-  "pub_date": "2026-12-11T07:33:08Z",
+  "version": "0.2.321",
+  "notes": "0.2.321 离线转码修复\n\n- 修复：投放监听目录里转出来的产物被当成新文件再次入队，一路 a-out → a-out-out 无限衍生。输出目录留空或填成监听目录时，产物统一落到监听目录下的 _out 子目录。\n- 修复：.m2ts / .mts 被误判成「尾包截断」直接失败。192 字节包的同步字节在包内 +4（前 4 字节是时间码），之前读的是包首。\n- 修复：队列落盘超过 200 条时砍掉的是队头，排队中的作业重启后消失。改成先丢已结束的最旧记录，未结束的一条都不丢。\n- 改进：并行路数、投放监听（含已处理文件记录）随队列一起保存，重启后按上次的接着跑，不会把目录里已有的源重转一遍。\n- 改进：并行转码时磁盘预检会扣掉其它作业已占用的额度，避免两路各自检查都通过、合起来把盘写满。\n- 改进：失败/取消的作业及时释放进程句柄，队列行不再残留半截进度。",
+  "pub_date": "2026-12-11T08:48:38Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXRaRmlaUlFyaE9nWmNrSVVDY0FrNHFKRjVxcUpNYXltRVEzeFdRd3B4dVZVWlk2UjhKemhiajhwWURFZzNhTjZSVnhkL3dYRFNUUkNYRHh4a0QzWGc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTc0Mzc0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMjBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMjAKYnpSSHdIUENTUWpuTVBHOEhkb2MxZ3d2bWhUc01lTzJFRlBlS1RVeWJpSXFhUTgyVndoNHVqY0ROUFRScjRVK2lBR2w2cFZnMFhWSXZvOGZRZjM1Qmc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.320/vqa-workbench-0.2.320-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWh1eXJwVnc1dDdwNTlZMzc5QXY4VmJtVjhjQzNjWUtZNWJ6MC9aRnZhN0R0UTZiSnJPVmtybkVvQlZQbFkvd0FKM1hGdmRaOWZTOUI1enlhWjNFOWc0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTc4OTA0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMjFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMjEKWERtVzA1WUZDVDlhNmh0ZmNKMnd6aTRSc2VRSGwxblRNUWdmU2doc3lrZXhOeTdTQnVUb2dnR2ZFTWl0ZWx2UWlLQ3BhVXJUOXIxemE2UklKQXV1RGc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.321/vqa-workbench-0.2.321-setup.exe"
     }
   }
 }
