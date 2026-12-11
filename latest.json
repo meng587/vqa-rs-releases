@@ -1,11 +1,11 @@
 {
-  "version": "0.2.322",
-  "notes": "0.2.322\n\n- 直播转码：丢帧归因拆开——从 ffmpeg 输入流信息解析源帧率，源 30fps 按 25fps 输出时按「转换丢帧」中性显示（每 6 帧抽 1 帧），不再标红当故障\n- 输出帧率下方新增提示：写明源帧率与输出帧率、每秒抽（补）多少帧，并给「改用源帧率（零丢帧）」一键入口\n- 顶栏与健康芯片同步：转换抽帧显示「转换丢 N 帧」；只有速度掉到 1× 附近还丢帧才按异常报\n- 直播转码报告：丢帧一行注明是否为帧率转换\n- 实测：30fps 源 + 25fps 输出 → 源帧率 30、drop≈1/6、speed 1.01×；输出帧率留空 → drop=0、输出 30fps",
-  "pub_date": "2026-12-11T10:30:20Z",
+  "version": "0.2.323",
+  "notes": "0.2.323 直播转码：帧率转换按比例说清，隔行源自动去隔行\n\n- 丢帧按源/输出帧率的最简整数比归因：30→25 是 6:5、50→25 是 2:1、60→25 是 12:5；整数倍降帧（50→25 每 2 帧留 1）提示步进均匀无抖动，非整数倍写明每多少秒一次跳步，不再统一写成「每 N 帧抽 1 帧」\n- 新增「目标帧率」回显：换算一律按设置值，不再用 ffmpeg 实时 fps（起流瞬间报 26fps，会算出 30:13 这种假比例）\n- 隔行源（场序 tt/bb）起流时自动补 yadif 去隔行再抽帧，避免 1080i50 按 50→25 抽帧时隔场丢一半；日志、报告与输出帧率提示都标注场序与「已自动去隔行」\n- 带 -r 的输出显式钉 -fps_mode cfr，输出时间轴严格恒定帧率\n- GOP 输入框下加秒数换算：25 帧 @25fps = 1.00 秒一个 I 帧，要 2 秒就填 50 帧",
+  "pub_date": "2026-12-11T11:42:01Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXRXckZEZHRmMFRnT1ZNTmpiVXNDdnpuOUo3L2xwayttUDI0bUw2bzcvaDJCVUIwL2tnYXdvTHBsN3liNVhacU5hVGViMnQrRE9zTFRVU2dkamFBMVFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTg1MDA2CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMjJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMjIKLzJrY3dmUEZhODl4dERaTzZTZzBiL3VscWlJMjhQZUhQYmFWdEU2Ujg2MlZuU0R4MXloc0ZvZmE5TTQ1NG9FMzBPeGYzb1k2Qm93b2RFZ1RpVGxsQ1E9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.322/vqa-workbench-0.2.322-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW1Td1Z3VlJrTDNrM3N6dnBYLzlEMzN1dzRGQWtKMDR5aXp0T201S25VYUZzajJVeHZEajZGdlo1U3IwTkpmcmwxSHM2UXlhT0lST3hsa1NjdnBCVkFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTg5MzE4CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMjNfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMjMKZHRVZkk2UGVkRDdhNVZudnUzV29aM1VBVHB2em5HRU16YmVTb0VXTHBvbzlPZ2lhdzlVb1hxRHRiRFRhOGVEb0htNlFTVGNlVnRuRUZubU9EVDF2QkE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.323/vqa-workbench-0.2.323-setup.exe"
     }
   }
 }
