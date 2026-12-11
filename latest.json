@@ -1,11 +1,11 @@
 {
-  "version": "0.2.317",
-  "notes": "组播 TTL 口径统一：页面写 0 就是 32，地址里写错不再让转码起不来\n\n- 页面「0=默认 32」。之前写「0=默认 16」，那只是 ffmpeg 自己的默认——实际发包一律走 32（出口整形线程兜底 32、直发路径注入 32），页面文案和线上值对不上，抓包看着像\"设置不生效\"。\n- 地址里手写的 ttl 越界 / 非法就地收口：ttl=300 → 255，ttl=abc / 负数 / 空 → 32。以前 ttl=300 会让 ffmpeg 报 Value 300 out of range、界面只剩一句 Result too large，任务直接起不来。\n- ttl 参数名按整名、忽略大小写匹配：TTL=8 不再被补成两个 ttl；mytll=5 不再被误当成 ttl 而漏补默认值（落回 16）。\n- 出口整形只支持 IPv4：目标写 IPv6 或主机名时给出可读报错，不再是一句\"整形启动失败\"；延时播出必须开整形，报错里直接说明只能换 IPv4。\n- 启动日志新增「组播 TTL：N（来源）」，页面写 0 时实际发多少不用再靠抓包反推。\n- 整形线程设置 TTL 失败不再静默，补一行日志（与出口网卡失败的处理一致）。\n- TTL 输入框改成 0–255 的数字框，越界值自动收口。\n\n实测（开发版 0.2.317）：\n- 起直播转码 → 239.255.9.9:12360，应用内抓包读 IPv4 首部实测：页面 TTL=0 → 32；填 16 → 16；地址写 ?ttl=300 → 任务正常启动、实测 255；日志出现「组播 TTL：32（未填，用默认）」。\n- 输出改成 udp://[ff3e::1]:12362（IPv6）+ 整形 → 报「出口整形只支持 IPv4 目标（udp / rtp + 点分地址）…」，不再是一句整形启动失败。\n- 单测：vqa-core 263 通过（新增 TTL 收口 4 条：越界钳制、大小写、非法值、页面覆盖）、vqa-tauri 203 通过；tsc 0。",
-  "pub_date": "2026-12-11T04:00:20Z",
+  "version": "0.2.318",
+  "notes": "包长收口落到整形路径：地址里写 pkt_size=99999 不再让每个包超 MTU 分片\n\n- 上一版只把 pkt_size 收口做在直发路径，出口整形开启时真实目标地址完全没动过——整形线程拿地址里手写的 99999 去构造中转，ffmpeg 按 99999 字节一个包发，每包都被 IP 分片，接收端表现为间歇花屏、丢包，而界面上一切正常、不报任何错。现在整形分支与 TTL 走同一套：启动前就写进真实目标。\n- 越界不再钳到 65535，直接回默认 1316。65535 依然远超 MTU（1472），钳到边界值等于没救；而 99999、0、abc、空 这类写法本身没有合法语义，回到 MPEG-TS over UDP 的标准值才是可用状态。合法的大值（如 jumbo frame 9000）是显式意图，原样保留。\n- 启动日志的 TTL 行补上「单播目标 TTL 不生效」后缀：TTL 只管组播，单播目标上填多少都不会体现在包里，以前只能靠抓包反推。\n- 地址里 buffer_size 小于默认 1 MB 时打一行提示，写明 GOP 突发时可能 sendto 丢包。以前这个值有就照用，不提醒。\n- 转码概览里的 TTL 标出来源：`16（页面）` / `32（默认）`，不用回头翻表单。\n- 抓包表头 TTL 补说明：那是 IPv4 首部实测值，跨三层后看到的是每跳递减后的值。\n\n实测（开发版 0.2.318）：\n- 地址写 `udp://239.255.9.9:12370?pkt_size=99999` + 出口整形 → 应用内抓包 200 个包，包长 1316 占 132 个（其余为 TS 尾包 564 / 752），确认真实出口已按 1316 发；修前该路径会把 99999 原样带进整形中转。\n- 地址写 `?buffer_size=65536` → 日志「发送缓冲：64 KB（小于默认 1 MB），GOP 突发时可能 sendto 丢包」。\n- 单播 `udp://10.126.126.11:12372` + 页面 TTL=16 → 日志「组播 TTL：16（页面设置；单播目标 TTL 不生效）」。\n- 单测：vqa-core 266 通过（新增包长收口、tee 多路 TTL 规则、整形 TTL 归一 3 条）、vqa-tauri 203 通过；tsc 0。",
+  "pub_date": "2026-12-11T04:45:18Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXBZTGIxY2xKL1dLcFFOWHRjVGZXZ0U2YkdCbWZFTk93ZFJRbXNHaVQ3aVRtTkdKL1NqUEJ4SWxkb3c1NW5wMVFscnVJV1VTWlozSUplTis0OVMzS2dnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTYxNjA2CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMTdfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMTcKYnFSTXQ2b1FCSml5K2VrZ3VKMklXZWo2RVF4MmtvQnhqczIyS1FZZVYzcDZrZ29GNmJyQUlYeDNuWTAxTDF3UENUcG5yQWxqbW1qMmlZaUxTVzV2QVE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.317/vqa-workbench-0.2.317-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXNndVg3aTdXdDFnTmtPUFd3ay9oUXg5TER3NFl1ZDBwcmIzUDJYdVFGUWY5TElJMml0UWQ4OXNIRnR2Z3Nvb3Z2UHJ2T0p3ME5pb0xLWTVwM05iVUFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTY0MzA1CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMThfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMTgKeFloOFdSdmdlN0dqZTQxWUJIS1d4bU1wd3pNVmRlVW1lUmY1UkxNZmE1L3NJYkNLeVVLcU5GN3pTaTM0ZUdhMGJLV0ZpTmhtWkIrV3VlZWx3SHNnQVE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.318/vqa-workbench-0.2.318-setup.exe"
     }
   }
 }
