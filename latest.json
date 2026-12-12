@@ -1,11 +1,11 @@
 {
-  "version": "0.2.324",
-  "notes": "0.2.324 离线转码：封装预检、AVS2 抽流可取消、丢帧上页面\n\n1) 快速转封装（copy）起进程前先按源编码判封装：msmpeg4v3/mpeg1video/RealVideo/PCM 这类\n   装不进 MP4（或 TS）的组合，直接在队列里判失败并写明「把模式改成重编码」，\n   不再跑到写文件头才报 Could not find tag for codec，也不占一次自动重试。\n2) AVS2 源抽裸流阶段改成 spawn + 400ms 轮询：抽流期间「取消」立刻生效\n   （实测 0.08 秒杀进程、不留半截 .es），页面能看到「抽 AVS2 裸流 42%」进度，\n   起抽前还先看 scratch 盘余量（不够就提前判失败，不会把系统盘写爆）。\n3) 离线页补上直播页那套口径：每行写「帧率 50→25fps（2:1）转换丢帧 4498」（悬停解释\n   是按目标帧率抽帧、不是编码丢帧）、「场序 TT · 已自动去隔行」；作业结束后这些账\n   仍然留着。每个作业的源探测从最多 4 次 ffprobe 降到 1 次（HDR 源不再多探一次\n   -show_frames）。\n4) 队列与页面细节：只有排队作业时暂停按钮也在；设置页点「返回」不再清空待转列表；\n   切到别的页面也能收到整批完成提示音；Web 模式隐藏离线转码入口（那边没有命令通道）；\n   queue.json 损坏时先备份成 .json.bad 再重建；copy 模式禁用「源解码损坏判失败」\n   并注明原因（不解码就检测不到）。",
-  "pub_date": "2026-12-11T12:34:46Z",
+  "version": "0.2.325",
+  "notes": "- 离线页「帧率转换 / 场序 / 抽流阶段」芯片改为中性信息色，不再与自检警告的黄色混用，避免被误读为告警\n- 真正的自检警告（⚑）仍保持黄色，一眼可分",
+  "pub_date": "2026-12-12T00:22:45Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXREMFpRSTh6S2NkTUdaT3RmY1ZNNDJXb0dHNWxqTWE2NW1SYnlKUGZkZ1pMM29zT1RHS1RFalJGZ0hqY1U2dHpGaGZrSlJsUkQvQzVKem9CNTJpdkEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTkyNDczCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMjRfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMjQKcWZGM24rUWV1NGpDYi9QRlJMUDNJWk1XMlRsQmRtKzkvU1lTZVl4ZGoxM2RlaDVwVnlqT2xMdmRia2gxNitZZ3o1eDRzdEY5N0hhcHRzdkxnRnptQXc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.324/vqa-workbench-0.2.324-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW43MWR2Y1VVTVd5K1R6bjRhWDBOaWNLT3lCa3BQV0l4dGJrNkZYem9NS2wzbmlvUTJWelpuZzMrbENXcTZJUGdoRGNuVy9venczMkdZTG8zSlpsTHc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDM0OTYyCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMjVfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMjUKWkF3THFtQXpRUFRrUTdkRXZsQ2d4dk9LWU9kaGhVTUVnV2RrRFFCLysrVlJpZG1TazNsM1YyVUNEZWRoQ2RuOUd2VGdlOUVUSnYraDBhYjF1akpYRHc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.325/vqa-workbench-0.2.325-setup.exe"
     }
   }
 }
