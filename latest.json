@@ -1,11 +1,11 @@
 {
-  "version": "0.2.328",
-  "notes": "## 音画同步与数据安全\n\n- **单测不再删数据**：修复测试辅助在真实数据目录上执行清理的问题——此前跑一遍 `cargo test -p vqa-core --lib` 会把 `%APPDATA%\\vqa` 整个删掉（共享配置、告警、导出记录一起没）。现在测试发现路径已被真实目录占用就直接跳过，绝不触碰真实数据。\n- **偏移 CSV 导出位置对齐**：导出改写到告警模块的默认根（有 D 盘时为 `D:\\vqa-data\\avsync`），在「告警处理」页复制目录即可找到刚导出的文件，不再出现「导出成功却找不到」。\n- **导出有明确反馈**：点击「导出偏移 CSV」后按钮临时变「已导出 ✓」，鼠标悬停显示完整路径，不再被每秒刷新的状态行覆盖。\n\n## 组播与漂移\n\n- **组播启停不再假失败**：ffmpeg 写流头失败（`exit −22` / `Could not write header`）时自动清残段并退避重试（400/800/1200 ms，最多 3 次），段数推进即重置计数；运行中取消仍按 50 ms 步进及时响应。\n- **漂移速率进告警**：连续 3 轮判定为「快速漂移」（≥100 ms/min）才置告警标志，界面显示「⚠ 快速漂移告警（连续 N 轮）」，偶发单点抖动不再误报。\n\n## 片源兼容\n\n- **隔行源自动去隔行**：识别 `field_order=tt/bb` 后自动切逐行，队列条标「场序 TT · 已自动去隔行」，输出 `field_order=progressive`。\n- **真 AVS2 修复两处**：① 强制 AVS3 解码器解 AVS2 时会报出假流头（15360×900），改为以 MPEG-TS 容器里的编码标识为准，不再把 AVS2 误判成 AVS3；② AVS2 桥接路径不再把 12 ms 起点差当定位参数喂给无时间轴的 y4m 管道，消除 40 ms 系统性偏移（实测与直解对照差 1 ms，修前 40 ms）。",
-  "pub_date": "2026-12-12T13:02:01Z",
+  "version": "0.2.329",
+  "notes": "0.2.329 视频分析三项落地 + 报告导出修复\n\n· 错误时间点：TR290 每项除\"首次\"外，再记前 32 次发生的时间/包号/字节偏移（同秒去重）。界面在\"最近发生/影响\"下列出可点时间点，点一下跳到该 TS 包；HTML 报告的 TR 表加\"后续时间点\"列，CSV 逐条列出。\n\n· 出错现场存证：新增\"存证\"按钮与自动存证。实时分析发现连续性错误上涨时（30 秒冷却）自动把最近 8 MB 码流（约 5～20 秒）写成裸 TS，落 %APPDATA%\\vqa\\analysis\\dump，自动存证只留最近 8 份；手动存证随时可抓，文件名 dump-<毫秒>.ts，可直接 ffprobe/VLC 打开复现。\n\n· CSV 明细导出：报告菜单新增\"CSV 明细\"，一个文件四段——概览、PID 明细、逐秒码率、错误时间点。\n\n· 报告导出修复：文件名时间戳原来带冒号（2026-12-13_01:17），Windows 下写文件必失败，设了报告目录后 md/html 都导不出来；改为 2026-12-13_01-17，三种格式恢复落盘。",
+  "pub_date": "2026-12-12T22:40:16Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXV0WHpnNnJya1hheTRNMkV5NFVSTlE4bStzREF1RHVJRDJjaUdSd1lRUTd4ZmJKYkMzeXpsTjVVRFRnSWV4ZlRLb085ZGxEc1BpbzBIMGJwTVNpWXd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDgwNTA3CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMjhfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMjgKYWhPVm93UVUzTi9PUGZwVU5HcFI1R1lJU2xER3E2bHViNTVLV0FjRWdZN0xzUndIZXJydDI3SlZXS2tCMUxPRm1LTm40bFNmMlo4MzJYQmVLQ0FUQ3c9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.328/vqa-workbench-0.2.328-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW5nN1pVSjY1NFRhSXBWNnRISFpQWGxpa0NXSjFkT3VKVWtuN3FIWENoajdYa3JzbzNRcy9KcmlRTXNlSlNZRlNCN3JmQkZJeVFnaUZHbWJudGJxS2dzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MTE1MjAyCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMjlfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMjkKYloxRmhJZWpCVW1Fd0l2VGFEd2Y0akFIdDdBbHZPOW5kd0FlZWZzUEEwVWg1OTBOb2hOd0xkbHd2MmtaYTdFNWtaK3dDa2JhY0hvTi9rL2NvMTl2QWc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.329/vqa-workbench-0.2.329-setup.exe"
     }
   }
 }
