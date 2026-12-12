@@ -1,11 +1,11 @@
 {
-  "version": "0.2.326",
-  "notes": "音画同步：检测口径三项修正，同步片不再被读成「超前 40ms」\n\n1) 画面活动度从「整帧平均差」改为 8×6 分块取最活跃 3 块：整帧均值会把人物口型、\n   字幕、局部小动作稀释到噪声底，静机位节目经常落到「无可对齐事件」；分块后整幅\n   切镜仍满格，局部动作也能在自己那几块顶起来。\n2) 音频先过 300–3400Hz 语音带通再算 40ms 包络：节目里的音乐低频、底噪不再盖住\n   语音起音。\n3) 修正整帧级系统偏差：画面活动度算的是「前一帧→当前帧」区间，音频窗算的是\n   「当前帧→下一帧」区间，两者差整整一帧——合成标定片（事件严格对齐、容器 pts\n   差 0）实测被读成 −39～−47ms。区间对齐后基准回到 −5～−7ms。\n4) 采样帧率自动不超过源帧率：25fps 源按 50fps 抽帧只是复制帧，音频侧没有对应细分，\n   会差半个分析帧（基准 −19～−25ms）；夹到源帧率后同一批样本读数一致。\n5) 标定回归容差收紧：基准 ≤15ms、人工偏移误差 ≤15ms、UDP 与文件差 ≤25ms，\n   再出现整帧级偏差会当场红。",
-  "pub_date": "2026-12-12T03:38:00Z",
+  "version": "0.2.327",
+  "notes": "## 音画同步：收尾四项\n\n- **短样本也能互证**：分段自洽门槛从 6 s 降到 2.5 s，3 s 级别素材即切两段交叉校验；切不出段或某段窗口内没有可对齐事件时，说明栏明确写「未做分段自洽校验 / 未形成互证」，不再让人误判为已校验。\n- **直播漂移斜率**：对累积偏移点做最小二乘拟合，输出 ms/min 漂移速率与趋势（稳定 <20 / 缓慢漂移 20–100 / 快速漂移 ≥100），不足 5 点或跨度的样本标「样本不足」。\n- **直播分析并发限流**：时戳探针与窗口分析各占名额，最多 2 路 ffmpeg 同时跑，超出则本轮让位并计数，说明栏显示「限流让位 N 轮」，避免多路直播把机器压垮。\n- **离线转码列表补帧率信息**：列表接口返回源帧率与目标帧率、场序，会话条直接标「30→25 / 50→25 抽帧」转换丢帧，隔行源可辨。\n\n上一版已含：转码完成后自动音画复测、参考音轨可选（多音轨可指定 a:N，网络源给序号引导）。",
+  "pub_date": "2026-12-12T10:34:16Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXRxb3JSZnZuSmFmSkFRN09pbUVZQzdVTlNJV0ZEWHl0OHlKTWV4MjliT09EWFlOdHNtcUhOTGlDYU55ZVJ4UU9ZNlB2Z1Z6VGhHOVB5LzB5d0ZGQUE0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDQ2Njc3CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMjZfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMjYKWHM0MU9GOE1wR2dBTlpYcjVzM05SUERtTWo4dzV1NDNON3VUVitVdDVPejh1NGVlNktubFBrZUFrbGNLTm9LOGtOVmEvNGdKOUVmbVpCam1vbkkzQ0E9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.326/vqa-workbench-0.2.326-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXZKWHozMjdFakNaeEY0OWxCOEU2eWNhMTdjMkVSc2FsdmplS0hsTXlsZVNpMGtJUWFzSm50bDA0bnEzQXpSTHN1KzRXNnM5dEIxYm4vTTZsUXhjY3c4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDcxNjQyCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMjdfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMjcKRlJqand6Q3FkK0ZLNW9CMm1zK3RzcTVIdDg4YnJzMEoyOENoczdIa1RIQnNuNWxOYVJ2bEFYY2t2YmtkWWtjUm85djY2TVFia0JLZmxzTjZWSEp5QUE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.327/vqa-workbench-0.2.327-setup.exe"
     }
   }
 }
