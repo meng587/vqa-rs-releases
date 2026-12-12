@@ -1,11 +1,11 @@
 {
-  "version": "0.2.325",
-  "notes": "- 离线页「帧率转换 / 场序 / 抽流阶段」芯片改为中性信息色，不再与自检警告的黄色混用，避免被误读为告警\n- 真正的自检警告（⚑）仍保持黄色，一眼可分",
-  "pub_date": "2026-12-12T00:22:45Z",
+  "version": "0.2.326",
+  "notes": "音画同步：检测口径三项修正，同步片不再被读成「超前 40ms」\n\n1) 画面活动度从「整帧平均差」改为 8×6 分块取最活跃 3 块：整帧均值会把人物口型、\n   字幕、局部小动作稀释到噪声底，静机位节目经常落到「无可对齐事件」；分块后整幅\n   切镜仍满格，局部动作也能在自己那几块顶起来。\n2) 音频先过 300–3400Hz 语音带通再算 40ms 包络：节目里的音乐低频、底噪不再盖住\n   语音起音。\n3) 修正整帧级系统偏差：画面活动度算的是「前一帧→当前帧」区间，音频窗算的是\n   「当前帧→下一帧」区间，两者差整整一帧——合成标定片（事件严格对齐、容器 pts\n   差 0）实测被读成 −39～−47ms。区间对齐后基准回到 −5～−7ms。\n4) 采样帧率自动不超过源帧率：25fps 源按 50fps 抽帧只是复制帧，音频侧没有对应细分，\n   会差半个分析帧（基准 −19～−25ms）；夹到源帧率后同一批样本读数一致。\n5) 标定回归容差收紧：基准 ≤15ms、人工偏移误差 ≤15ms、UDP 与文件差 ≤25ms，\n   再出现整帧级偏差会当场红。",
+  "pub_date": "2026-12-12T03:38:00Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW43MWR2Y1VVTVd5K1R6bjRhWDBOaWNLT3lCa3BQV0l4dGJrNkZYem9NS2wzbmlvUTJWelpuZzMrbENXcTZJUGdoRGNuVy9venczMkdZTG8zSlpsTHc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDM0OTYyCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMjVfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMjUKWkF3THFtQXpRUFRrUTdkRXZsQ2d4dk9LWU9kaGhVTUVnV2RrRFFCLysrVlJpZG1TazNsM1YyVUNEZWRoQ2RuOUd2VGdlOUVUSnYraDBhYjF1akpYRHc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.325/vqa-workbench-0.2.325-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXRxb3JSZnZuSmFmSkFRN09pbUVZQzdVTlNJV0ZEWHl0OHlKTWV4MjliT09EWFlOdHNtcUhOTGlDYU55ZVJ4UU9ZNlB2Z1Z6VGhHOVB5LzB5d0ZGQUE0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDQ2Njc3CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMjZfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMjYKWHM0MU9GOE1wR2dBTlpYcjVzM05SUERtTWo4dzV1NDNON3VUVitVdDVPejh1NGVlNktubFBrZUFrbGNLTm9LOGtOVmEvNGdKOUVmbVpCam1vbkkzQ0E9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.326/vqa-workbench-0.2.326-setup.exe"
     }
   }
 }
