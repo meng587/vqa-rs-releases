@@ -1,11 +1,11 @@
 {
-  "version": "0.2.329",
-  "notes": "0.2.329 视频分析三项落地 + 报告导出修复\n\n· 错误时间点：TR290 每项除\"首次\"外，再记前 32 次发生的时间/包号/字节偏移（同秒去重）。界面在\"最近发生/影响\"下列出可点时间点，点一下跳到该 TS 包；HTML 报告的 TR 表加\"后续时间点\"列，CSV 逐条列出。\n\n· 出错现场存证：新增\"存证\"按钮与自动存证。实时分析发现连续性错误上涨时（30 秒冷却）自动把最近 8 MB 码流（约 5～20 秒）写成裸 TS，落 %APPDATA%\\vqa\\analysis\\dump，自动存证只留最近 8 份；手动存证随时可抓，文件名 dump-<毫秒>.ts，可直接 ffprobe/VLC 打开复现。\n\n· CSV 明细导出：报告菜单新增\"CSV 明细\"，一个文件四段——概览、PID 明细、逐秒码率、错误时间点。\n\n· 报告导出修复：文件名时间戳原来带冒号（2026-12-13_01:17），Windows 下写文件必失败，设了报告目录后 md/html 都导不出来；改为 2026-12-13_01-17，三种格式恢复落盘。",
-  "pub_date": "2026-12-12T22:40:16Z",
+  "version": "0.2.330",
+  "notes": "0.2.330 直播转码「输出丢帧」根因修复：出口整形自动抬速\n\n· 根因：整形器的发送速率只在「延时播出」时按实测到达速率校准，普通整形一直按估出来的死数发。估值（重编码按目标码率×1.5，透传按页面上那个编码目标码率）跟真实线路码率差哪怕 1%，队列 3 秒填满后就开始按秒丢最旧的包——下游报 CC 错、缺参考帧，现场看到「输出丢帧」，而编码侧帧数一个不少（15456 帧 ÷ 515 秒 = 30.01 fps，零丢帧）。\n\n· 修复一：每秒按实测到达速率校准发送速率，对所有整形生效（不只延时播出）。抬高立即生效，回落每轮最多 20%，避免源短暂停顿把速率打回估值。每秒发包上限、队列容量跟着速率一起重算，否则抬速被这两个数吃掉。\n\n· 修复二：队列已经满时不干等着下一个校准窗口——当场按本窗口实测速率抬速，把「丢一串再自愈」压缩到「丢一两个」。\n\n· 修复三：透传（-c copy）时整形速率不再拿页面上的「编码目标码率」算，只给 300 kbps 起步下限，真实速率交给自适应。原来估低了必丢包、估高了整形形同虚设。\n\n· 断流重连不再把速率退回估值，避免每次重连重演一段「队列涨满、按秒丢包」。\n\n实测：故意把整形速率估成 1000 kbps，实际 1080p25 CBR 4000k 码流（线路 4.19 Mbps，估值只有实际的四分之一），跑 60 秒，整形丢包 0，发出 24398 包 / 收到 24398 包，10 ms 桶 p99/均值 1.71×、100 ms 桶 1.25×，整形效果没有被「放水」。修复前这一档会丢上万个包。\n\n· 单测：新增「整形速率估低时不丢包、靠自适应抬速」端到端用例（真实 UDP 路径 + 真实 pacing 线程），以及「透传不看编码目标码率」用例。cargo test -p vqa-core --lib 286 passed。",
+  "pub_date": "2026-12-15T01:28:24Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW5nN1pVSjY1NFRhSXBWNnRISFpQWGxpa0NXSjFkT3VKVWtuN3FIWENoajdYa3JzbzNRcy9KcmlRTXNlSlNZRlNCN3JmQkZJeVFnaUZHbWJudGJxS2dzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MTE1MjAyCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMjlfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMjkKYloxRmhJZWpCVW1Fd0l2VGFEd2Y0akFIdDdBbHZPOW5kd0FlZWZzUEEwVWg1OTBOb2hOd0xkbHd2MmtaYTdFNWtaK3dDa2JhY0hvTi9rL2NvMTl2QWc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.329/vqa-workbench-0.2.329-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW8vZzdIVzM3ZmZJVVhVNVJNazNSUTVaalJKKzVnNjg1REh4ZUR5cXNJZmRJTis2SmtXUjhoQ2JTbTNMUzUrZ0tzWHk4TjE1TVZ6WVNVYXdWMUEvWVE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3Mjk4MTAyCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMzBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMzAKMXVhWDN3MVVJdGhxNFlyNW1hVDhLOHJGZzNSQ0FpNEdZOUlxQVFZSXRQcDR0eUdPQStNRzJQNUQ2NnVYVkYyMlFQRTdwYVI0bVhLeFlFUW45RUNiQXc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.330/vqa-workbench-0.2.330-setup.exe"
     }
   }
 }
