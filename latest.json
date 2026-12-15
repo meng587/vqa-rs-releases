@@ -1,11 +1,11 @@
 {
-  "version": "0.2.333",
-  "notes": "0.2.333 Web 播放器：键盘快捷键、双击全屏与截图命名修正\n\n· 新增键盘快捷键，与桌面端保持同一套：空格播放/暂停、M 静音、S 截图，另加 F 全屏。焦点在来源输入框里时不会接管按键，输入地址不受影响。\n\n· 双击画面可直接进入/退出全屏。\n\n· 快捷键只在视频已经在播时生效，停止状态按这些键不会误触发。\n\n· 修正截图文件名的来源标签：网络源原来把 IP 末段和端口当成扩展名剥掉（udp://127.0.0.1:12345 会截成 127_0_0），多路不同端口截图会撞名；现在网络源整段保留，本地文件仍照旧去掉扩展名。",
-  "pub_date": "2026-12-15T15:35:45Z",
+  "version": "0.2.334",
+  "notes": "0.2.334 Web 播放器：「跳直播」延迟收口\n\n· 「跳直播」改为直接跳到缓冲末端往前 0.5 秒。原来用的是 hls.js 的 liveSyncPosition，它落在 2 秒切片边界上，实测跳完还剩 3~4 秒延迟；现在按浏览器真正能播到的最远位置落点。\n\n· 已经在最新画面时（差值不足 0.2 秒）不再往回调，提示「已经在直播最新画面」。\n\n· 真出画面后提示由「切片就绪，起播中…」改为「播放中」，原来起播成功后一直挂着起播文案。",
+  "pub_date": "2026-12-15T18:07:35Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWhxRHRVaUJBNWlYSmR5c1greWNhUlVDOXZBbkJKZmF3ODFKSjVnL1hQYk1IREl4NUNJdHpibXZYbzBzY2l5OVdMYXJMQVRSRVBqdXgzbXUrTTZxSmdnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzQ4OTMyCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMzNfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMzMKV2RBQjVlRFJMQTZMQXJsLzFITng2UFJVRStVanNpWkFxV1JSL3dEaS9Da2NaQUE1MkIxYkFZc2NmNjgxY3lTVDc4SVJLelNVTmxGOVJnUkI2ZWlJQnc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.333/vqa-workbench-0.2.333-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXFlUTZtdDRNM1NGeWxWNEYyb1VCYVZyWjRUMCtOdXJwcTlOdzVnKytPSTQyK0hIRFNXNjdkcGlXcktDODBvVDBkK04xRGpSenBodG9BYmFvT3JzZGc0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzU4MDQxCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMzRfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMzQKWlIvRGFPV05zd0N5VzRZcWtKVkxUMFIwSnRFVUVkRDBCdWFqT2w2NjA4ZDlWamVmMWU5MzJPSFNwQnY5SUVSNmQvM0dnTTE4M0VhaGxURGsvWXN6RHc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.334/vqa-workbench-0.2.334-setup.exe"
     }
   }
 }
