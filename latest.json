@@ -1,11 +1,11 @@
 {
-  "version": "0.2.332",
-  "notes": "0.2.332 Web 播放器：修复本地文件播放、新增延迟显示与跳直播、控制条补齐\n\n· 修「Web 端播本地文件打不开/只剩结尾」：服务端转码此前不限速，HLS 只保留最近 8 个切片（约 16 秒），一个本地文件会被全速转完，播放器一打开就落在文件末尾，转完进程退出、切片目录回收后直接报错。现在本地文件按实时速率读入（-re），能正常从头线性播放；网络源本身实时，不受影响也不加此参数。\n\n· 新增直播延迟显示：控制条实时显示「延迟 2.4s」，按已缓冲末端与当前播放点之差计算，超过 5 秒变色提醒。\n\n· 新增「跳直播」：延迟积压时一键丢掉缓冲回到最新画面，不用停掉再重开。\n\n· 控制条补齐：新增暂停/继续、音量滑条，静音按钮会随实际状态在「静音/取消静音」之间切换，音量滑条与静音状态互相同步。\n\n· 去掉 <video> 原生控制条：它和底部自定义控制条在全屏时会两层叠在一起，现在统一由自定义条承担，全屏下也是一套。\n\n· Web 端截图文件名与桌面端对齐前留：仍是浏览器下载，但命名改为带毫秒与来源，连续截图不再同秒重名。",
-  "pub_date": "2026-12-15T14:25:43Z",
+  "version": "0.2.333",
+  "notes": "0.2.333 Web 播放器：键盘快捷键、双击全屏与截图命名修正\n\n· 新增键盘快捷键，与桌面端保持同一套：空格播放/暂停、M 静音、S 截图，另加 F 全屏。焦点在来源输入框里时不会接管按键，输入地址不受影响。\n\n· 双击画面可直接进入/退出全屏。\n\n· 快捷键只在视频已经在播时生效，停止状态按这些键不会误触发。\n\n· 修正截图文件名的来源标签：网络源原来把 IP 末段和端口当成扩展名剥掉（udp://127.0.0.1:12345 会截成 127_0_0），多路不同端口截图会撞名；现在网络源整段保留，本地文件仍照旧去掉扩展名。",
+  "pub_date": "2026-12-15T15:35:45Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWlGb1J2SjdJTXpHbXJ4YUJXVHZnelVjOUlOZXZwWFdXQStlYVpYZ0R5OUFySUlmSElQYXNVUnFuVGs0azdVNTJnSDVxcVp5ZDhZN0NDU0pNamJtZFF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzQ0NzI5CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMzJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMzIKWjdUSTZDSmMrekIwcTZWWnBCMkJsTXdYNU9nRFg2aUtZTEJibUo5UEZWOEFVc3NMNDJxN2VPa0dxUUhBSm8yMTVMMjZPRnFHbUkyc2VBNlIwcldaQkE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.332/vqa-workbench-0.2.332-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWhxRHRVaUJBNWlYSmR5c1greWNhUlVDOXZBbkJKZmF3ODFKSjVnL1hQYk1IREl4NUNJdHpibXZYbzBzY2l5OVdMYXJMQVRSRVBqdXgzbXUrTTZxSmdnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzQ4OTMyCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMzNfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMzMKV2RBQjVlRFJMQTZMQXJsLzFITng2UFJVRStVanNpWkFxV1JSL3dEaS9Da2NaQUE1MkIxYkFZc2NmNjgxY3lTVDc4SVJLelNVTmxGOVJnUkI2ZWlJQnc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.333/vqa-workbench-0.2.333-setup.exe"
     }
   }
 }
