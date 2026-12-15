@@ -1,11 +1,11 @@
 {
-  "version": "0.2.331",
-  "notes": "0.2.331 播放器：逐帧步进与截图去重；Web 端全屏带控制条、断流重连\n\n· 逐帧步进：暂停后 ← → 或 , . 可一帧一帧前进/后退，播放中按会先自动暂停再走。走的是 mpv 原生 frame-step / frame-back-step，在 PTS 不连续的 TS 上也不会卡住（早期用 seek 定位回退会在 2.02 秒处卡死，已弃用）。\n\n· 截图不再互相覆盖：文件名改为「时间戳到毫秒 + 来源名」并自动避重（snap_20261215_202908_542_brd1080.png），同一秒连按多次也是三个独立文件。\n\n· Web 播放器全屏：点「全屏」时画面和底部控制条一起进全屏，Esc 退出，按钮文案同步变成「退出全屏」；全屏状态下去掉舞台圆角与留白，控制条改深色半透明，画面尽可能占满。\n\n· Web 播放器断流重连：源临时不可用时按 1、2、4、8、16 秒逐次退避重试，连续 5 次失败才停下并说明原因，不再无限空转；解码类错误先尝试内部恢复，两次无效再重建播放实例。\n\n· Web 播放器新增「直播流停滞」兜底：推流端断开但已切好的切片还在磁盘时，播放请求依然成功，hls.js 不会报错——以前画面会冻在最后一帧、界面还写着「起播中」，等不到任何重连。现在按「缓冲不再跟随播放点」判定停滞，10 秒没进展即按断流处理，走同一套退避并重建播放实例；累计 5 次仍失败则明确提示停止。\n\n· Web 播放器起播更快反馈：起播状态由固定 1.5 秒轮询改为 0.3 秒起、逐轮放大到 1.5 秒，等待期间显示已等待秒数，服务端转码启动慢时不再看起来像卡死。\n\n· 修「转码失败/会话被回收时提示一闪就没了」：停止播放内部会清空状态文案，原先先写错误再停止，错误被自己抹掉，用户只看到一片空白、按钮回到「开始播放」。现改为停止时保留原因，失败能明确看到是转码失败还是会话已被回收。",
-  "pub_date": "2026-12-15T13:51:54Z",
+  "version": "0.2.332",
+  "notes": "0.2.332 Web 播放器：修复本地文件播放、新增延迟显示与跳直播、控制条补齐\n\n· 修「Web 端播本地文件打不开/只剩结尾」：服务端转码此前不限速，HLS 只保留最近 8 个切片（约 16 秒），一个本地文件会被全速转完，播放器一打开就落在文件末尾，转完进程退出、切片目录回收后直接报错。现在本地文件按实时速率读入（-re），能正常从头线性播放；网络源本身实时，不受影响也不加此参数。\n\n· 新增直播延迟显示：控制条实时显示「延迟 2.4s」，按已缓冲末端与当前播放点之差计算，超过 5 秒变色提醒。\n\n· 新增「跳直播」：延迟积压时一键丢掉缓冲回到最新画面，不用停掉再重开。\n\n· 控制条补齐：新增暂停/继续、音量滑条，静音按钮会随实际状态在「静音/取消静音」之间切换，音量滑条与静音状态互相同步。\n\n· 去掉 <video> 原生控制条：它和底部自定义控制条在全屏时会两层叠在一起，现在统一由自定义条承担，全屏下也是一套。\n\n· Web 端截图文件名与桌面端对齐前留：仍是浏览器下载，但命名改为带毫秒与来源，连续截图不再同秒重名。",
+  "pub_date": "2026-12-15T14:25:43Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWlvZ0VjcWhkT3E1S012S3ZyMGsxTWFiTmx1aEdjMDZBTGRGaHVHd2c4clRvZ2JRYklTK2FycllXd252V0I3aFIzRzZhTndzZmZrWUx2a213YUwzVHdFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzQyNzAxCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMzFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMzEKa2xHeHNaalVmSUtBcFlrV3JJMEoyTTlyaWd1UnBXT0dCSDhDSUVFM1dCWUk2NUlObGZ6UEZUMlFpRGJqZkxjWjA0bHdTclBqNGlLdGRqK3k5aERpRHc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.331/vqa-workbench-0.2.331-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWlGb1J2SjdJTXpHbXJ4YUJXVHZnelVjOUlOZXZwWFdXQStlYVpYZ0R5OUFySUlmSElQYXNVUnFuVGs0azdVNTJnSDVxcVp5ZDhZN0NDU0pNamJtZFF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzQ0NzI5CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMzJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMzIKWjdUSTZDSmMrekIwcTZWWnBCMkJsTXdYNU9nRFg2aUtZTEJibUo5UEZWOEFVc3NMNDJxN2VPa0dxUUhBSm8yMTVMMjZPRnFHbUkyc2VBNlIwcldaQkE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.332/vqa-workbench-0.2.332-setup.exe"
     }
   }
 }
