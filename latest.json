@@ -1,11 +1,11 @@
 {
-  "version": "0.2.330",
-  "notes": "0.2.330 直播转码「输出丢帧」根因修复：出口整形自动抬速\n\n· 根因：整形器的发送速率只在「延时播出」时按实测到达速率校准，普通整形一直按估出来的死数发。估值（重编码按目标码率×1.5，透传按页面上那个编码目标码率）跟真实线路码率差哪怕 1%，队列 3 秒填满后就开始按秒丢最旧的包——下游报 CC 错、缺参考帧，现场看到「输出丢帧」，而编码侧帧数一个不少（15456 帧 ÷ 515 秒 = 30.01 fps，零丢帧）。\n\n· 修复一：每秒按实测到达速率校准发送速率，对所有整形生效（不只延时播出）。抬高立即生效，回落每轮最多 20%，避免源短暂停顿把速率打回估值。每秒发包上限、队列容量跟着速率一起重算，否则抬速被这两个数吃掉。\n\n· 修复二：队列已经满时不干等着下一个校准窗口——当场按本窗口实测速率抬速，把「丢一串再自愈」压缩到「丢一两个」。\n\n· 修复三：透传（-c copy）时整形速率不再拿页面上的「编码目标码率」算，只给 300 kbps 起步下限，真实速率交给自适应。原来估低了必丢包、估高了整形形同虚设。\n\n· 断流重连不再把速率退回估值，避免每次重连重演一段「队列涨满、按秒丢包」。\n\n实测：故意把整形速率估成 1000 kbps，实际 1080p25 CBR 4000k 码流（线路 4.19 Mbps，估值只有实际的四分之一），跑 60 秒，整形丢包 0，发出 24398 包 / 收到 24398 包，10 ms 桶 p99/均值 1.71×、100 ms 桶 1.25×，整形效果没有被「放水」。修复前这一档会丢上万个包。\n\n· 单测：新增「整形速率估低时不丢包、靠自适应抬速」端到端用例（真实 UDP 路径 + 真实 pacing 线程），以及「透传不看编码目标码率」用例。cargo test -p vqa-core --lib 286 passed。",
-  "pub_date": "2026-12-15T01:28:24Z",
+  "version": "0.2.331",
+  "notes": "0.2.331 播放器：逐帧步进与截图去重；Web 端全屏带控制条、断流重连\n\n· 逐帧步进：暂停后 ← → 或 , . 可一帧一帧前进/后退，播放中按会先自动暂停再走。走的是 mpv 原生 frame-step / frame-back-step，在 PTS 不连续的 TS 上也不会卡住（早期用 seek 定位回退会在 2.02 秒处卡死，已弃用）。\n\n· 截图不再互相覆盖：文件名改为「时间戳到毫秒 + 来源名」并自动避重（snap_20261215_202908_542_brd1080.png），同一秒连按多次也是三个独立文件。\n\n· Web 播放器全屏：点「全屏」时画面和底部控制条一起进全屏，Esc 退出，按钮文案同步变成「退出全屏」；全屏状态下去掉舞台圆角与留白，控制条改深色半透明，画面尽可能占满。\n\n· Web 播放器断流重连：源临时不可用时按 1、2、4、8、16 秒逐次退避重试，连续 5 次失败才停下并说明原因，不再无限空转；解码类错误先尝试内部恢复，两次无效再重建播放实例。\n\n· Web 播放器新增「直播流停滞」兜底：推流端断开但已切好的切片还在磁盘时，播放请求依然成功，hls.js 不会报错——以前画面会冻在最后一帧、界面还写着「起播中」，等不到任何重连。现在按「缓冲不再跟随播放点」判定停滞，10 秒没进展即按断流处理，走同一套退避并重建播放实例；累计 5 次仍失败则明确提示停止。\n\n· Web 播放器起播更快反馈：起播状态由固定 1.5 秒轮询改为 0.3 秒起、逐轮放大到 1.5 秒，等待期间显示已等待秒数，服务端转码启动慢时不再看起来像卡死。\n\n· 修「转码失败/会话被回收时提示一闪就没了」：停止播放内部会清空状态文案，原先先写错误再停止，错误被自己抹掉，用户只看到一片空白、按钮回到「开始播放」。现改为停止时保留原因，失败能明确看到是转码失败还是会话已被回收。",
+  "pub_date": "2026-12-15T13:51:54Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW8vZzdIVzM3ZmZJVVhVNVJNazNSUTVaalJKKzVnNjg1REh4ZUR5cXNJZmRJTis2SmtXUjhoQ2JTbTNMUzUrZ0tzWHk4TjE1TVZ6WVNVYXdWMUEvWVE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3Mjk4MTAyCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMzBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMzAKMXVhWDN3MVVJdGhxNFlyNW1hVDhLOHJGZzNSQ0FpNEdZOUlxQVFZSXRQcDR0eUdPQStNRzJQNUQ2NnVYVkYyMlFQRTdwYVI0bVhLeFlFUW45RUNiQXc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.330/vqa-workbench-0.2.330-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWlvZ0VjcWhkT3E1S012S3ZyMGsxTWFiTmx1aEdjMDZBTGRGaHVHd2c4clRvZ2JRYklTK2FycllXd252V0I3aFIzRzZhTndzZmZrWUx2a213YUwzVHdFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzQyNzAxCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMzFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMzEKa2xHeHNaalVmSUtBcFlrV3JJMEoyTTlyaWd1UnBXT0dCSDhDSUVFM1dCWUk2NUlObGZ6UEZUMlFpRGJqZkxjWjA0bHdTclBqNGlLdGRqK3k5aERpRHc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.331/vqa-workbench-0.2.331-setup.exe"
     }
   }
 }
