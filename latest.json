@@ -1,11 +1,11 @@
 {
-  "version": "0.2.335",
-  "notes": "0.2.335 Web 播放器与转码整理\n\n· 单击画面起播：自动播放被浏览器拦下时提示「请点一下画面」，但之前点画面没有任何反应。现在暂停中单击画面即恢复播放；播放中单击不拦截，双击进全屏不会误触暂停。\n\n· 启动时清空残留的 HLS 切片目录（%APPDATA%\\vqa\\web_hls）：上次异常退出没来得及停的会话目录不再越积越多（仅删自己建的 web_hls）。\n\n· 编码器改为硬件优先并真实探测：nvenc → qsv → amf → libx264 → libopenh264 → mf，候选需真编 5 帧彩条成功才选中（光看 -encoders 列表会选中没显卡的编码器）。本机 RTX 4060 Ti 将使用 h264_nvenc，不再固定走软编 libopenh264。\n\n· 闲置回收改为后台看门狗：原来只在有 API 请求进来时才清理（reap 挂在 status/start/stop 里），浏览器被直接结束或断网后前端不再轮询，ffmpeg 就一直挂着；现在加了一个 5 秒一循环的收尸线程，并把闲置超时由 150 秒缩短到 60 秒，异常退出的会话 60 秒左右必然被停掉并删净切片目录。\n\n· 一次性提示（播放中 / 已跳到直播最新画面 / 已经在直播最新画面 / 已截图）4.5 秒后自动消退。",
-  "pub_date": "2026-12-15T23:58:03Z",
+  "version": "0.2.336",
+  "notes": "0.2.336 Web 播放器来源历史、画中画与缓冲延迟\n\n· 来源历史：Web 播放器来源框右侧新增历史下拉，记录最近 5 条来源（与桌面播放器共用 player 历史）；打开页面自动回填上次用过的来源，点历史项直接起播。\n\n· 画中画：控制条新增「画中画」按钮（快捷键 P），视频可悬浮小窗播放，再次点击或点小窗关闭即退出；浏览器不支持时按钮自动隐藏，未起播时提示先播起来。\n\n· 缓冲延迟：原「延迟」改名为「缓冲延迟」，并做约 2 秒滑动平均（每 0.5 秒采样、保留 4 个），数字不再来回跳；悬停提示注明口径是当前播放点到已缓冲末端的距离，不是端到端直播延迟。",
+  "pub_date": "2026-12-16T00:21:56Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXNuUll3bDMxVHQxcE1uNzZkK2EvbWNST2RjKytTaFZFM1JraEpyQXB4aExLZGhpNE9iSDUwbk5vWEhqMG5pdnRjWlJBNmRrVnFHMjMwQjhwTzl6RlFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3Mzc5MDY5CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMzVfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMzUKc0tQSzc1Ti9zcE9mdjdZMVpaRFBWRXVGRDVLWGpDWEVEcmIwVVlyTGlCNlZYaE1jVVZvRXZsb1Y1N01nbGVaSEt1aVovMDNUQTd5UkUvdWJNZFROQUE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.335/vqa-workbench-0.2.335-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXFiUzh0V0pLNnc4SXVUaURKMW55MTJlaTZwNVl6Y3U1T21nRWgzUStrei8vQzR3aWpxWWFVcG5hc21IK2t1TVFEUlNPYVU2SDdocWN4Q0ZUZDZ5MkFvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzgwNTE0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMzZfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMzYKTEhySllxTzVOQzdLZTROek5ZYis3WStXNy9FbTZwRTB6UWJsNUsxei9iZUQxTGpPZHZOSW41Zm5leHAxdUFMWmhLS2lGY3Jsdm5LVTNSOVVpZ2dEQWc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.336/vqa-workbench-0.2.336-setup.exe"
     }
   }
 }
