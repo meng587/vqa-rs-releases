@@ -1,11 +1,11 @@
 {
-  "version": "0.2.337",
-  "notes": "0.2.337 Web 播放器页面美化\n\n· 修复空闲画面提示文字看不清：视频区黑底上原来用深墨色字，几乎不可读；现改为浅米色文字 + 居中半透明描边卡片，空闲背景加一层深青渐变，不再是死黑一块。\n\n· 控制条统一风格：控制按钮原先误用全局深色胶囊，现改为与宣纸青玉主题一致的浅底描边按钮；播放控制与工具按钮间加细分隔线，控制条上方加一条分隔线；暂停（「继续」可点）与静音生效时按钮高亮。\n\n· 缓冲延迟显示改为与按钮同高的胶囊徽标，等宽数字避免读数变化时抖动；右侧状态提示颜色减淡，不与主操作抢视觉。\n\n· 左侧 Web 检测端提示文案同步改为「缓冲延迟约 1–2 秒」，与新口径一致。",
-  "pub_date": "2026-12-16T01:35:44Z",
+  "version": "0.2.338",
+  "notes": "0.2.338 九鼎纹样重绘 · 商周青铜鼎谱\n\n· 左栏九鼎不再是九枚相同的通用鼎形，改按九件出土青铜鼎的实测形制逐一重绘为独立剪影：夏代二里头网格纹铜鼎（半环耳、锥状三足）、商前期杜岭方鼎（斗形方腹、四圆柱足）、商晚期子龙鼎、西周大盂鼎、商后期后母戊鼎（中位主鼎，长方形腹与四柱足）、西周大克鼎（宽沿大立耳、波曲纹）、西周晚期毛公鼎（半球腹、短蹄足）、战国曾侯乙升鼎（束腰平底、弧形外撇耳）、战国铸客大鼎（鼓腹圜底、附耳外侈）。九器自夏至战国依时代排列，后母戊鼎居中为主鼎。\n\n· 新增「九鼎档案卡」：悬停或点击任一鼎，向上浮出宣纸小卡（箭头对准该鼎），记其年代、出土时间地点、收藏机构、尺寸重量、形制要点与文物地位；点击可固定，Esc 或点击空白处关闭。图形与数据均按各馆公开藏品档案及文物主管部门资料绘制核对。\n\n· 九鼎承座线改为居中渐隐铜线，整体尺寸随侧栏宽度自适应（212 / 188 / 168px 三档），不挤压导航。",
+  "pub_date": "2026-12-16T03:27:47Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXB1YmRKUDBmWjhqS0RlQ1ZwRzM5aFdyOG8xTjBoMEdPN3FaUkQ2U1ZjMXJwdDJTOUtSVGhsRmxSSXZrQm5iUDRJanJhc1Q1VkF1UnRkRDBvTUtLdmdBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3Mzg0OTQyCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMzdfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMzcKR1hKYVljVXo1Wkp2anN6ZnE1NUlPbUtWNU1kK2xielJ5b2p6ekM1MWR1L1FQN1N1Vmk3R205V3JVMk9QaHVhQkQ1ckk3SHdxQ1dNVUVVVkZZMkxFQmc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.337/vqa-workbench-0.2.337-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWhvWGZ6U2lsaDZ6UmlhYitKMkZzSHVZQjIwNkVUaE43a3E0c0U2MVZvbS9rYUtoVHBuS3RVUEZSYmwvcFpLMmRROG1FOFZMVlk3b0RWaG5jcG5YMXdnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzkxNjY0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMzhfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMzgKWFppMVRrZUFsalYxUHM4U1hLTWFzQ3k3bnh1NEsrNUdXT0RWRDdwUkhTODdmNlRpYWtPMzA5TFdCV0p6UUNtczJFQVU2RVR6ZFdmVTVlejRhWnA1QVE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.338/vqa-workbench-0.2.338-setup.exe"
     }
   }
 }
