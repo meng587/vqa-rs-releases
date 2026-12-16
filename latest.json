@@ -1,11 +1,11 @@
 {
-  "version": "0.2.340",
-  "notes": "0.2.340 判定口径与文案客观性修正\n\n· 视频分析轮询汇总（页面、Markdown / HTML / Word 报告）的结论列不再只按 TR290 L2+ 报「正常」：判定改为同时计入字节同步错误与 TR290 一级、二级错误；只有三级项时标「仅三级项」，tr290 / sync_errors 数据缺失时标「未检出数据」，无异常时写「未见异常」而非「正常」。\n\n· 合规检测轮询汇总：存在未标注项且无不合格项时，结论由「全部合格（含未标注）」改为「无不合格项（未标注 N 项）」，与合规说明页「未标注不等于合格」的口径一致。\n\n· 视频分析 TR290 说明表：PCR 间隔错误的说明改为「STC 时钟异常，可能引起音画不同步」。\n\n· 九鼎档案卡：文物价值评述改为转引口吻（据某馆公开介绍 / 被视为 / 被誉为），不确定处保留「传」「一说」；卡底注明「资料核对 2026-12，以各馆现行公开资料为准」。",
-  "pub_date": "2026-12-16T07:21:05Z",
+  "version": "0.2.341",
+  "notes": "0.2.341 图标按键与交互细节优化\n\n· Web 播放器：「上传」按钮补回丢失的文件夹图标（此前运行期注入的 data-ic 占位不会被装配）；控制条「暂停/静音/跳直播/截图/画中画/全屏」补齐图标，桌面端图标文字样式保持一致，暂停/继续、静音/取消静音、画中画/退出画中画、全屏/退出全屏时图标与高亮同步切换，按钮高度从 28px 提到 32px；「截图」补上说明提示。\n\n· 视频分析 / 合规检测工具栏：「报告」改用文档图标（原与「存证」共用下载图标），「存证」改用保存图标，「工具」由循环箭头改为扳手图标；各页「历史」下拉补上 aria-label 并统一提示为「历史来源」。\n\n· AI 助手抽屉：后台任务、清空对话、关闭、导入附件、发送五个纯图标按钮补齐 aria-label；导入附件、沉淀本条、发送等偏小按钮放大到 28~32px。\n\n· 可用性：每个图标按钮/工具按钮加按压态（此前只有悬停态）；侧栏收起键、同看宫格「⋯」、关于页图标按钮、抓包另存/下载小按钮等偏小点击目标放大。",
+  "pub_date": "2026-12-16T08:03:26Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXR6WTlMR05ualMyRmtUSUFGaWM1QXA0NjhSd2pnVDJJcWNrQ3crc1ZaNmdhOVJ6Y1krZGJ1dEx2R25rU2FlNzQrbW54ZzlJVEdFN09tVEt3d1FJcXcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDA1NjYyCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNDBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNDAKRjhockZGdEpudDhhbVZrTys4bEFwTTlmVjVId0VlT09MZEdueE1BZkVJYkVUQlJoSERmVWNkclVvT1NOL2orVklYaVhoaUFhMnAzTUs1alliMXorQXc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.340/vqa-workbench-0.2.340-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWgyZGxMWXFTMlQ3TDFDN2pxbVZlMXJDcUkwNExNM0hVQkxKVmVZeGxGOFErQ1RUN2ZPbE9CRHhHbEtIRWdqRWduSlJQaHlQVFREcUcySTk4TndzRndZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDA4MjA0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNDFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNDEKS0t4VlZ1MGJNcFFvdVBHazd5U2NYVFg0OVpuV3l6VWwrbVkvZHlqT3hneEtIRWxjTDc3dXlYYlFmU3VOZDNnRWs4Q0RrVDJuckhrZmd3SStDRlJ6Qmc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.341/vqa-workbench-0.2.341-setup.exe"
     }
   }
 }
