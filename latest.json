@@ -1,11 +1,11 @@
 {
-  "version": "0.2.342",
-  "notes": "0.2.342 Web 端命令白名单与前后端命令契约校验\n\n· Web 端命令准入由“黑名单”改为“白名单”：只放行页面实际用到的 94 个命令（检测、查看、Web 播放与页面偏好类），其余一律拒绝——包括本机配置写入、诊断收集、机器人配置、本机对话框、取帧、监听范围修改，以及桌面播放器、直播转码、EasyTier、知识分享写入等。以后新增命令默认只对桌面端开放，确需在网页使用时必须显式登记并先做来源/键值校验。拒绝时仍按命令族给出可读说明（如播放器走服务端 HLS、直播转码请回桌面端等）。\n\n· 清理 dispatch 中 5 个早被拒绝却仍留着的死臂（channels_save / thresholds_set / player_settings_set / analysis_settings_set / alarm_settings_set）和整段重复的桌面专属拒绝臂；轮询命令表改为常量数组，便于单测核对。\n\n· 新增前后端命令契约检查（tools/check-cmd-contract.mjs），npm run build（含发版打包）前自动执行：前端 invoke 调用的命令必须在 Rust 注册表或 Web 专属命令里；Web 白名单与 dispatch 实现一一对应；轮询命令表是白名单的子集且无重复项。",
-  "pub_date": "2026-12-16T09:15:07Z",
+  "version": "0.2.343",
+  "notes": "0.2.343 核心算法审核整改（8 项）\n\n· 直播音画漂移告警修复：内容点统计改用累计计数，不再用定长（180 点）环形缓冲长度判断“本轮是否有新内容”。此前直播跑满 180 个点后长度不再变化，快速漂移连续 3 轮告警永远不触发。\n\n· 无净荷时长折算修正：按各 PID 自身包速率（该 PID 的时长 ÷ 自己的包数）折算最长无净荷段，不再拿全体包速率（混着空包、PSI、其他流）去乘，视频无净荷时长不再被严重算低。\n\n· 解码完整性判定：取帧进程改为捕获 stderr 并检查退出状态，结果新增“解码是否完整”和错误摘要。解出了一部分帧但中途解码报错/提前中断时，不再判合格，而是按解码错误判不合格并在实测栏写明中断原因。\n\n· PID 层扫描中途重同步：事件统计的切片喂入在失步（同步字节对不上）后会在后续窗口重新找同步锚点（连续 3 包同包长），并在余量不足时保留尾包到下一片，不再一次错位就把后面整段流丢掉；文件扫描与实时收流统一走这套逻辑，开头混有错位垃圾时也能保住前面的有效包。\n\n· TR 101 290 连续性计数：允许带适配字段的合法重复包（同 CC 且 adaptation_field 非空），不再误报 Continuity_count_error，与事件统计口径对齐；其余跳号仍报错。\n\n· 2 秒边界口径统一：全项目统一为“持续不超过 2s 合格、超过 2s 不合格”。合规判定（黑场/静帧）和取帧判定改为严格大于 2s 才判异常，修掉恰好 2.0s 时一处判错、一处判对及文案自相矛盾的问题。\n\n· PTS 错误事件时间归位：PTS 跳变事件改用当前包的 PCR 时钟（按字节偏移插值），不再统一记在偏移 0 的外推时刻上。\n\n· PCR 跳变尊重不连续标志：适配字段 discontinuity_indicator 置位（合法切源/插播）时，不再报 PCR 不连续和 PCR 间隔错误，并重置插值时钟，等下一个 PCR 到达后再恢复时间映射。\n\n· 补齐对应单元测试：CC 合法重复包与跳号、PCR 不连续标志抑制与时钟重置、每 PID 折算无净荷时长、中途失步重同步（切片与文件两条路径）、漂移告警在缓冲饱和后仍推进、解码中断判不合格、2.0s 边界判定。",
+  "pub_date": "2026-12-16T15:59:54Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW12T1J5dlpKV3pnRlEwa2RGNEJSS1E3NENveThtdWUrY0NCcE1yYlZJOEpra2lLQjlabkFIMC8yeUZTcm4xdExJYnhqelgzdm50K1hPa2xJSjVvRkFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDEyNTA0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNDJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNDIKZTE1OU51WE1mcFE0NFl6SWRTalg1VmduV2RucFEzYjdUVDlTdEhGcVFMZE15dkI2Z2RIY1VNWEI2NEZ4T0lRWlRHN243dDg1dGFjMjExa1E2dU5SQVE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.342/vqa-workbench-0.2.342-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW9ZMkxpWVIrZGRydEFkaU9BNVUzemRzYlJYNjBreUF5ZUNOMkdaUnhiSHEwMkdDTFE5NVdCVXV1Y1M5QU0wZUZ6dVp5MVlUM21kVkJLWHgyYTBCQ2dnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDM2NzgwCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNDNfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNDMKcnUwZmpUL0JhTXM1Q1lGZ3huTzNTK3pZNExnMjZmYjhSNXZXMHBuVWNaSUora2Vwc1VLZmNaOU02V0JQc0JiSXIyTFNEN3BIUTg2c3VMOXBycTZVQXc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.343/vqa-workbench-0.2.343-setup.exe"
     }
   }
 }
