@@ -1,11 +1,11 @@
 {
-  "version": "0.2.336",
-  "notes": "0.2.336 Web 播放器来源历史、画中画与缓冲延迟\n\n· 来源历史：Web 播放器来源框右侧新增历史下拉，记录最近 5 条来源（与桌面播放器共用 player 历史）；打开页面自动回填上次用过的来源，点历史项直接起播。\n\n· 画中画：控制条新增「画中画」按钮（快捷键 P），视频可悬浮小窗播放，再次点击或点小窗关闭即退出；浏览器不支持时按钮自动隐藏，未起播时提示先播起来。\n\n· 缓冲延迟：原「延迟」改名为「缓冲延迟」，并做约 2 秒滑动平均（每 0.5 秒采样、保留 4 个），数字不再来回跳；悬停提示注明口径是当前播放点到已缓冲末端的距离，不是端到端直播延迟。",
-  "pub_date": "2026-12-16T00:21:56Z",
+  "version": "0.2.337",
+  "notes": "0.2.337 Web 播放器页面美化\n\n· 修复空闲画面提示文字看不清：视频区黑底上原来用深墨色字，几乎不可读；现改为浅米色文字 + 居中半透明描边卡片，空闲背景加一层深青渐变，不再是死黑一块。\n\n· 控制条统一风格：控制按钮原先误用全局深色胶囊，现改为与宣纸青玉主题一致的浅底描边按钮；播放控制与工具按钮间加细分隔线，控制条上方加一条分隔线；暂停（「继续」可点）与静音生效时按钮高亮。\n\n· 缓冲延迟显示改为与按钮同高的胶囊徽标，等宽数字避免读数变化时抖动；右侧状态提示颜色减淡，不与主操作抢视觉。\n\n· 左侧 Web 检测端提示文案同步改为「缓冲延迟约 1–2 秒」，与新口径一致。",
+  "pub_date": "2026-12-16T01:35:44Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXFiUzh0V0pLNnc4SXVUaURKMW55MTJlaTZwNVl6Y3U1T21nRWgzUStrei8vQzR3aWpxWWFVcG5hc21IK2t1TVFEUlNPYVU2SDdocWN4Q0ZUZDZ5MkFvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzgwNTE0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMzZfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMzYKTEhySllxTzVOQzdLZTROek5ZYis3WStXNy9FbTZwRTB6UWJsNUsxei9iZUQxTGpPZHZOSW41Zm5leHAxdUFMWmhLS2lGY3Jsdm5LVTNSOVVpZ2dEQWc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.336/vqa-workbench-0.2.336-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXB1YmRKUDBmWjhqS0RlQ1ZwRzM5aFdyOG8xTjBoMEdPN3FaUkQ2U1ZjMXJwdDJTOUtSVGhsRmxSSXZrQm5iUDRJanJhc1Q1VkF1UnRkRDBvTUtLdmdBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3Mzg0OTQyCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMzdfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMzcKR1hKYVljVXo1Wkp2anN6ZnE1NUlPbUtWNU1kK2xielJ5b2p6ekM1MWR1L1FQN1N1Vmk3R205V3JVMk9QaHVhQkQ1ckk3SHdxQ1dNVUVVVkZZMkxFQmc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.337/vqa-workbench-0.2.337-setup.exe"
     }
   }
 }
