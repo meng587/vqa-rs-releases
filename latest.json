@@ -1,11 +1,11 @@
 {
-  "version": "0.2.334",
-  "notes": "0.2.334 Web 播放器：「跳直播」延迟收口\n\n· 「跳直播」改为直接跳到缓冲末端往前 0.5 秒。原来用的是 hls.js 的 liveSyncPosition，它落在 2 秒切片边界上，实测跳完还剩 3~4 秒延迟；现在按浏览器真正能播到的最远位置落点。\n\n· 已经在最新画面时（差值不足 0.2 秒）不再往回调，提示「已经在直播最新画面」。\n\n· 真出画面后提示由「切片就绪，起播中…」改为「播放中」，原来起播成功后一直挂着起播文案。",
-  "pub_date": "2026-12-15T18:07:35Z",
+  "version": "0.2.335",
+  "notes": "0.2.335 Web 播放器与转码整理\n\n· 单击画面起播：自动播放被浏览器拦下时提示「请点一下画面」，但之前点画面没有任何反应。现在暂停中单击画面即恢复播放；播放中单击不拦截，双击进全屏不会误触暂停。\n\n· 启动时清空残留的 HLS 切片目录（%APPDATA%\\vqa\\web_hls）：上次异常退出没来得及停的会话目录不再越积越多（仅删自己建的 web_hls）。\n\n· 编码器改为硬件优先并真实探测：nvenc → qsv → amf → libx264 → libopenh264 → mf，候选需真编 5 帧彩条成功才选中（光看 -encoders 列表会选中没显卡的编码器）。本机 RTX 4060 Ti 将使用 h264_nvenc，不再固定走软编 libopenh264。\n\n· 闲置回收改为后台看门狗：原来只在有 API 请求进来时才清理（reap 挂在 status/start/stop 里），浏览器被直接结束或断网后前端不再轮询，ffmpeg 就一直挂着；现在加了一个 5 秒一循环的收尸线程，并把闲置超时由 150 秒缩短到 60 秒，异常退出的会话 60 秒左右必然被停掉并删净切片目录。\n\n· 一次性提示（播放中 / 已跳到直播最新画面 / 已经在直播最新画面 / 已截图）4.5 秒后自动消退。",
+  "pub_date": "2026-12-15T23:58:03Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXFlUTZtdDRNM1NGeWxWNEYyb1VCYVZyWjRUMCtOdXJwcTlOdzVnKytPSTQyK0hIRFNXNjdkcGlXcktDODBvVDBkK04xRGpSenBodG9BYmFvT3JzZGc0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzU4MDQxCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMzRfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMzQKWlIvRGFPV05zd0N5VzRZcWtKVkxUMFIwSnRFVUVkRDBCdWFqT2w2NjA4ZDlWamVmMWU5MzJPSFNwQnY5SUVSNmQvM0dnTTE4M0VhaGxURGsvWXN6RHc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.334/vqa-workbench-0.2.334-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXNuUll3bDMxVHQxcE1uNzZkK2EvbWNST2RjKytTaFZFM1JraEpyQXB4aExLZGhpNE9iSDUwbk5vWEhqMG5pdnRjWlJBNmRrVnFHMjMwQjhwTzl6RlFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3Mzc5MDY5CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMzVfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMzUKc0tQSzc1Ti9zcE9mdjdZMVpaRFBWRXVGRDVLWGpDWEVEcmIwVVlyTGlCNlZYaE1jVVZvRXZsb1Y1N01nbGVaSEt1aVovMDNUQTd5UkUvdWJNZFROQUE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.335/vqa-workbench-0.2.335-setup.exe"
     }
   }
 }
