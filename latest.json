@@ -1,11 +1,11 @@
 {
-  "version": "0.2.341",
-  "notes": "0.2.341 图标按键与交互细节优化\n\n· Web 播放器：「上传」按钮补回丢失的文件夹图标（此前运行期注入的 data-ic 占位不会被装配）；控制条「暂停/静音/跳直播/截图/画中画/全屏」补齐图标，桌面端图标文字样式保持一致，暂停/继续、静音/取消静音、画中画/退出画中画、全屏/退出全屏时图标与高亮同步切换，按钮高度从 28px 提到 32px；「截图」补上说明提示。\n\n· 视频分析 / 合规检测工具栏：「报告」改用文档图标（原与「存证」共用下载图标），「存证」改用保存图标，「工具」由循环箭头改为扳手图标；各页「历史」下拉补上 aria-label 并统一提示为「历史来源」。\n\n· AI 助手抽屉：后台任务、清空对话、关闭、导入附件、发送五个纯图标按钮补齐 aria-label；导入附件、沉淀本条、发送等偏小按钮放大到 28~32px。\n\n· 可用性：每个图标按钮/工具按钮加按压态（此前只有悬停态）；侧栏收起键、同看宫格「⋯」、关于页图标按钮、抓包另存/下载小按钮等偏小点击目标放大。",
-  "pub_date": "2026-12-16T08:03:26Z",
+  "version": "0.2.342",
+  "notes": "0.2.342 Web 端命令白名单与前后端命令契约校验\n\n· Web 端命令准入由“黑名单”改为“白名单”：只放行页面实际用到的 94 个命令（检测、查看、Web 播放与页面偏好类），其余一律拒绝——包括本机配置写入、诊断收集、机器人配置、本机对话框、取帧、监听范围修改，以及桌面播放器、直播转码、EasyTier、知识分享写入等。以后新增命令默认只对桌面端开放，确需在网页使用时必须显式登记并先做来源/键值校验。拒绝时仍按命令族给出可读说明（如播放器走服务端 HLS、直播转码请回桌面端等）。\n\n· 清理 dispatch 中 5 个早被拒绝却仍留着的死臂（channels_save / thresholds_set / player_settings_set / analysis_settings_set / alarm_settings_set）和整段重复的桌面专属拒绝臂；轮询命令表改为常量数组，便于单测核对。\n\n· 新增前后端命令契约检查（tools/check-cmd-contract.mjs），npm run build（含发版打包）前自动执行：前端 invoke 调用的命令必须在 Rust 注册表或 Web 专属命令里；Web 白名单与 dispatch 实现一一对应；轮询命令表是白名单的子集且无重复项。",
+  "pub_date": "2026-12-16T09:15:07Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWgyZGxMWXFTMlQ3TDFDN2pxbVZlMXJDcUkwNExNM0hVQkxKVmVZeGxGOFErQ1RUN2ZPbE9CRHhHbEtIRWdqRWduSlJQaHlQVFREcUcySTk4TndzRndZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDA4MjA0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNDFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNDEKS0t4VlZ1MGJNcFFvdVBHazd5U2NYVFg0OVpuV3l6VWwrbVkvZHlqT3hneEtIRWxjTDc3dXlYYlFmU3VOZDNnRWs4Q0RrVDJuckhrZmd3SStDRlJ6Qmc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.341/vqa-workbench-0.2.341-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW12T1J5dlpKV3pnRlEwa2RGNEJSS1E3NENveThtdWUrY0NCcE1yYlZJOEpra2lLQjlabkFIMC8yeUZTcm4xdExJYnhqelgzdm50K1hPa2xJSjVvRkFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDEyNTA0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNDJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNDIKZTE1OU51WE1mcFE0NFl6SWRTalg1VmduV2RucFEzYjdUVDlTdEhGcVFMZE15dkI2Z2RIY1VNWEI2NEZ4T0lRWlRHN243dDg1dGFjMjExa1E2dU5SQVE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.342/vqa-workbench-0.2.342-setup.exe"
     }
   }
 }
