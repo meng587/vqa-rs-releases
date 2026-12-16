@@ -1,11 +1,11 @@
 {
-  "version": "0.2.338",
-  "notes": "0.2.338 九鼎纹样重绘 · 商周青铜鼎谱\n\n· 左栏九鼎不再是九枚相同的通用鼎形，改按九件出土青铜鼎的实测形制逐一重绘为独立剪影：夏代二里头网格纹铜鼎（半环耳、锥状三足）、商前期杜岭方鼎（斗形方腹、四圆柱足）、商晚期子龙鼎、西周大盂鼎、商后期后母戊鼎（中位主鼎，长方形腹与四柱足）、西周大克鼎（宽沿大立耳、波曲纹）、西周晚期毛公鼎（半球腹、短蹄足）、战国曾侯乙升鼎（束腰平底、弧形外撇耳）、战国铸客大鼎（鼓腹圜底、附耳外侈）。九器自夏至战国依时代排列，后母戊鼎居中为主鼎。\n\n· 新增「九鼎档案卡」：悬停或点击任一鼎，向上浮出宣纸小卡（箭头对准该鼎），记其年代、出土时间地点、收藏机构、尺寸重量、形制要点与文物地位；点击可固定，Esc 或点击空白处关闭。图形与数据均按各馆公开藏品档案及文物主管部门资料绘制核对。\n\n· 九鼎承座线改为居中渐隐铜线，整体尺寸随侧栏宽度自适应（212 / 188 / 168px 三档），不挤压导航。",
-  "pub_date": "2026-12-16T03:27:47Z",
+  "version": "0.2.339",
+  "notes": "0.2.339 九鼎档案卡细节收尾\n\n· 档案卡补一行排布口径「后母戊鼎居中为主鼎，两侧自夏至战国依序」，说明九器排序并非严格断代，中位后母戊鼎为锚点；九鼎组无障碍说明同步更新。\n\n· 窗口较矮时（卡片会顶出侧栏上沿）档案卡自动改为贴在侧栏右侧浮出，不再遮挡页头；卡片高度超出屏幕时可在卡内滚动。\n\n· 点击固定档案卡后可在卡内选中文字或滚动查看，点卡内空白不再误收起；窗口尺寸变化时自动重新判定卡片位置。",
+  "pub_date": "2026-12-16T04:51:25Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWhvWGZ6U2lsaDZ6UmlhYitKMkZzSHVZQjIwNkVUaE43a3E0c0U2MVZvbS9rYUtoVHBuS3RVUEZSYmwvcFpLMmRROG1FOFZMVlk3b0RWaG5jcG5YMXdnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzkxNjY0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMzhfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMzgKWFppMVRrZUFsalYxUHM4U1hLTWFzQ3k3bnh1NEsrNUdXT0RWRDdwUkhTODdmNlRpYWtPMzA5TFdCV0p6UUNtczJFQVU2RVR6ZFdmVTVlejRhWnA1QVE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.338/vqa-workbench-0.2.338-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW9EOHVXZnpUdW5BNUVEWkhUSWZhVUVDYk53c2tuUTJ4NEl5MGFnRVNPMnRiYVBRV0J3djRjMmt4dTlhazU2VEtFbnovZFFvTzlCOThSNVFsM3RzbEFZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3Mzk2NjgzCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMzlfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMzkKb016eXpCcFRjY2FBSjdjbDI3azJWVVBoTFNnZmdVeWxSL2dlK3NHWVBvcnpGeUliTjJ2R0pOc25wZ055QnhqUjVPMjhSRlNIczV2SXNLWS9JTTFCRHc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.339/vqa-workbench-0.2.339-setup.exe"
     }
   }
 }
