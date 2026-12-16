@@ -1,11 +1,11 @@
 {
-  "version": "0.2.339",
-  "notes": "0.2.339 九鼎档案卡细节收尾\n\n· 档案卡补一行排布口径「后母戊鼎居中为主鼎，两侧自夏至战国依序」，说明九器排序并非严格断代，中位后母戊鼎为锚点；九鼎组无障碍说明同步更新。\n\n· 窗口较矮时（卡片会顶出侧栏上沿）档案卡自动改为贴在侧栏右侧浮出，不再遮挡页头；卡片高度超出屏幕时可在卡内滚动。\n\n· 点击固定档案卡后可在卡内选中文字或滚动查看，点卡内空白不再误收起；窗口尺寸变化时自动重新判定卡片位置。",
-  "pub_date": "2026-12-16T04:51:25Z",
+  "version": "0.2.340",
+  "notes": "0.2.340 判定口径与文案客观性修正\n\n· 视频分析轮询汇总（页面、Markdown / HTML / Word 报告）的结论列不再只按 TR290 L2+ 报「正常」：判定改为同时计入字节同步错误与 TR290 一级、二级错误；只有三级项时标「仅三级项」，tr290 / sync_errors 数据缺失时标「未检出数据」，无异常时写「未见异常」而非「正常」。\n\n· 合规检测轮询汇总：存在未标注项且无不合格项时，结论由「全部合格（含未标注）」改为「无不合格项（未标注 N 项）」，与合规说明页「未标注不等于合格」的口径一致。\n\n· 视频分析 TR290 说明表：PCR 间隔错误的说明改为「STC 时钟异常，可能引起音画不同步」。\n\n· 九鼎档案卡：文物价值评述改为转引口吻（据某馆公开介绍 / 被视为 / 被誉为），不确定处保留「传」「一说」；卡底注明「资料核对 2026-12，以各馆现行公开资料为准」。",
+  "pub_date": "2026-12-16T07:21:05Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW9EOHVXZnpUdW5BNUVEWkhUSWZhVUVDYk53c2tuUTJ4NEl5MGFnRVNPMnRiYVBRV0J3djRjMmt4dTlhazU2VEtFbnovZFFvTzlCOThSNVFsM3RzbEFZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3Mzk2NjgzCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zMzlfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zMzkKb016eXpCcFRjY2FBSjdjbDI3azJWVVBoTFNnZmdVeWxSL2dlK3NHWVBvcnpGeUliTjJ2R0pOc25wZ055QnhqUjVPMjhSRlNIczV2SXNLWS9JTTFCRHc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.339/vqa-workbench-0.2.339-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXR6WTlMR05ualMyRmtUSUFGaWM1QXA0NjhSd2pnVDJJcWNrQ3crc1ZaNmdhOVJ6Y1krZGJ1dEx2R25rU2FlNzQrbW54ZzlJVEdFN09tVEt3d1FJcXcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDA1NjYyCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNDBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNDAKRjhockZGdEpudDhhbVZrTys4bEFwTTlmVjVId0VlT09MZEdueE1BZkVJYkVUQlJoSERmVWNkclVvT1NOL2orVklYaVhoaUFhMnAzTUs1alliMXorQXc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.340/vqa-workbench-0.2.340-setup.exe"
     }
   }
 }
