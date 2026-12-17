@@ -1,11 +1,11 @@
 {
-  "version": "0.2.344",
-  "notes": "0.2.344 PCR 分段统计与收流合规画面层回填\n\n· PCR 抖动/精度统计按不连续点分段：遇到适配字段 discontinuity_indicator 置位、PCR 跳变（PCR_discontinuity_error）或 PCR 间隔超限时，把前后的 PCR 序列断开成独立段，各段分别计算抖动（OJ/AC）、间隔与精度统计后再合并。此前切源/插播/循环点会造成整段出现几秒的假间隔和巨大抖动尖峰，误报 PCR_accuracy_error 或抖动超限；现在间隔、OJ、AC 都不跨段，总点数/跨度/超限点数按段求和，峰值取最大，CBR 结论取样本最多的一段。直播流（到达时间轴）在断点处清空 30 秒窗口，实时 PCR 统计从新段重新起算。\n\n· 收流模式合规检测补齐画面层：收流合规会话把开头攒到的裸 TS 样本落盘后，在后台线程跑一次取帧检测（解码还原 / 黑场 / 静帧），结果显示到「解码正确」（序号 20）和「画面主观异常」（序号 22）两项，不再恒为“未检测”。此前收流模式只接了传输层和 PID 层，节目画面项全部空着。\n\n· 收流片段标注：从直播流中途截取的样本首尾都不在完整 GOP 边界，衔接处必然有解码告警，因此样本结果标注为“截取片段”，只要稳定还原出帧就判解码正确，并在备注写明“片段首尾截断处告警不计，零告警完整逐帧校验请用离线文件”；离线文件仍按严格完整度判定，不适用此口径。\n\n· 取帧等待与重试：样本攒够 2MB（收流超过 15 秒）或 8MB 后才触发，后台执行不阻塞每秒快照轮询；失败时等样本再增长 2MB 再试，最多重试 3 次。新增会话代号校验，停止或切换频道后，上一路的迟到结果不会写进当前频道。\n\n· 文案更新：收流模式下取帧样本准备中、事件统计未取得等提示改为如实描述当前状态。\n\n· 补齐对应单元测试：分段统计忽略段间 PCR 跳变（整条算会炸出 5000ms 间隔作对照）、收流截取片段判解码正确而离线同状态仍判不合格。",
-  "pub_date": "2026-12-17T00:00:52Z",
+  "version": "0.2.345",
+  "notes": "0.2.345 事件统计 CC 口径对齐与本地回放包数精确累计\n\n· CC 重复包判定统一：事件统计（序号 19/21 的 PID 层扫描）此前把任意「同 CC」重复包都放过；现在与流扫描的 TR 101 290 连续性判定一致，只有带适配字段（afc=3 且 adaptation_field_length>0）的重复包才算合法重复，无适配字段却同 CC 的包按连续性错误计入（并计 1 个丢失包）。两套口径从此一致，不再出现同一段流在两处 CC 错误数不同。\n\n· 本地文件回放包数精确累计（微突发页）：ffmpeg 管道读边界不与 188 字节 TS 包边界对齐，原来每个读块用 n/188 向下取整并在不足一包时按 1 包计，总包数会随切块方式漂移；改为跨块保留余数字节，只对完整包计数和计字节，总包数与字节数严格满足 188×包数。\n\n· 热路径 remove(0) 评估：逐处核对后均为小容量有界队列（探测缓存 16、SSRC 切换记录 12、CC 历史 8、转码日志 60、直播 PTS 300 点、内容点 180 点、实时 PCR 窗口约 750 点），单次搬移量只有几 KB，按每秒几十次的频率累计开销可忽略；不做无谓改动以规避回归风险。\n\n· 补齐对应单元测试：无适配字段重复包计 CC 错误而带适配字段重复包不报错、非对齐切块下总包数精确为 1880/188。",
+  "pub_date": "2026-12-17T00:40:03Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXRhNXRKS01MOHNlQm82SnBBT1hFdkFPUE90TnNneDVrcFVwb0RHR21WbnZzQzBhV283dTl2WlpKMmdHdlVra3MzZldUWVZMSWkvc09lM3d4dWR2N0FrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDY1NjM4CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNDRfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNDQKbjBCWkl6ZWJENlI3djhOR05qRUNvL0llelhncEtKSGxPZ2h4d2FhU0RuSnkwdnc3V2REcnZnTTc5LzAvYmpjYWo5aVduQmFZdXZIVmY5Vjdya1E0Q3c9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.344/vqa-workbench-0.2.344-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXFKM3JlYVMwSGlQbFZ3T3g4L3ZlUStXQ3UvUkFVdElFYzd3YWJwc29NMUhwRnl5WXUzbDcrSmxuU0pNZG1lN3l6aHFmVTZCYStGYjQzd2VHM1RtN0FvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDY4MDAwCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNDVfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNDUKa2s1cm1pTWhXbFNUVEFyczdmbndrTXZkUm9NRE8xbUNHdE1JZjlNbkM1MExYWlFlb1phSytSdWlad21Xc0xmMWhXVWJlRm9uY0JLZU41SEJ3dFpNQkE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.345/vqa-workbench-0.2.345-setup.exe"
     }
   }
 }
