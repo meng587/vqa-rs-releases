@@ -1,11 +1,11 @@
 {
-  "version": "0.2.345",
-  "notes": "0.2.345 事件统计 CC 口径对齐与本地回放包数精确累计\n\n· CC 重复包判定统一：事件统计（序号 19/21 的 PID 层扫描）此前把任意「同 CC」重复包都放过；现在与流扫描的 TR 101 290 连续性判定一致，只有带适配字段（afc=3 且 adaptation_field_length>0）的重复包才算合法重复，无适配字段却同 CC 的包按连续性错误计入（并计 1 个丢失包）。两套口径从此一致，不再出现同一段流在两处 CC 错误数不同。\n\n· 本地文件回放包数精确累计（微突发页）：ffmpeg 管道读边界不与 188 字节 TS 包边界对齐，原来每个读块用 n/188 向下取整并在不足一包时按 1 包计，总包数会随切块方式漂移；改为跨块保留余数字节，只对完整包计数和计字节，总包数与字节数严格满足 188×包数。\n\n· 热路径 remove(0) 评估：逐处核对后均为小容量有界队列（探测缓存 16、SSRC 切换记录 12、CC 历史 8、转码日志 60、直播 PTS 300 点、内容点 180 点、实时 PCR 窗口约 750 点），单次搬移量只有几 KB，按每秒几十次的频率累计开销可忽略；不做无谓改动以规避回归风险。\n\n· 补齐对应单元测试：无适配字段重复包计 CC 错误而带适配字段重复包不报错、非对齐切块下总包数精确为 1880/188。",
-  "pub_date": "2026-12-17T00:40:03Z",
+  "version": "0.2.346",
+  "notes": "0.2.346 直播转码整形发送失败不再静默丢包 + 码率偏差口径修正\n\n· 出口整形发送加固（shaper）：整形线程向真实目标转发时，sendto 失败以前只判 is_ok()，包被直接吞掉且不计「整形丢包」，页面看着一切正常、下游却缺包报 CC 错；现在发送失败的包放回队首下一轮重试，不推进发包节奏也不计为已发送，新增「整形发送失败」计数（含前 1 次及每 500 次限频日志），显示在转码页健康芯片并写入自检告警，便于区分是「整形队列丢包」还是「出口网卡/发送缓冲发不出去」。退出前排空队列同样改为失败重试（最多等 3 秒，不卡停止）。\n\n· 码率偏差误报修正：健康栏原来把实际总码率直接与视频目标码率比，音频直通/重编码本身占 6%～14%，正常流也会常驻一条「码率 +13.9%」告警；改为按「视频目标 + 音频码率 + 约 3% TS 封装」算期望线路码率，偏差超过 10% 才提示，tip 同时给出目标、期望与实际值。\n\n· 30→25 帧转码场景已全链路复现：H.264 NVENC 720p25、2500k CBR、音频直通，输出回采 40 秒 TS 实测 CC 错 0、整形丢包 0、帧间隔恒 40ms，丢帧为 6:5 抽帧（页面已标注非故障）；整形器单独注入 1.5～8 Mbps 码率跳变实测零丢包。",
+  "pub_date": "2026-12-17T02:06:57Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXFKM3JlYVMwSGlQbFZ3T3g4L3ZlUStXQ3UvUkFVdElFYzd3YWJwc29NMUhwRnl5WXUzbDcrSmxuU0pNZG1lN3l6aHFmVTZCYStGYjQzd2VHM1RtN0FvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDY4MDAwCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNDVfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNDUKa2s1cm1pTWhXbFNUVEFyczdmbndrTXZkUm9NRE8xbUNHdE1JZjlNbkM1MExYWlFlb1phSytSdWlad21Xc0xmMWhXVWJlRm9uY0JLZU41SEJ3dFpNQkE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.345/vqa-workbench-0.2.345-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW1aMDQ4NWlqMC9mb0xSeUJnejd4RjJMUDBNVlRLUE9CcWtEb3BNVTFHYXNmVFRIQ2ZpVGlVdk9nbGdEdmEzcVM4aGVlTHRvS3ZKOHBwTUVGcTNaT1FRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDczMjE0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNDZfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNDYKS21RYjR1SHlZdEdEaE80eXl4WVNmYUJFLzZNaEJOdzA5eXozK0x6UUNjemNrK2djL2FnREQzSHlUL1hQbmRxdjRnN250YVdWRWdlSmIzV1NNbDRpQVE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.346/vqa-workbench-0.2.346-setup.exe"
     }
   }
 }
