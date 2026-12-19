@@ -1,11 +1,11 @@
 {
-  "version": "0.2.351",
-  "notes": "0.2.351 工具箱改为卡片入口，点击进入子页面\n\n· 工具箱首页由顶部标签页改为三张卡片入口：IPv4 地址计算、IPv6 地址计算、带宽测试，每张卡片含图标、标题、功能说明与特性标签，悬停有抬升与铜色描边反馈。\n\n· 点击卡片进入对应子页面，子页面顶部提供「← 返回工具箱」按钮与当前工具标题提示，按 Esc 也可返回首页；返回后再次进入各工具保留原有输入与计算结果，滑杆、链路打流等原有功能不变。\n\n· 首页顶部补「网络工具箱」标题与工具数量标识，整体沿用既有卡片与配色风格。",
-  "pub_date": "2026-12-19T15:31:15Z",
+  "version": "0.2.352",
+  "notes": "0.2.352 工具箱 IPv4 / IPv6 计算合并为「IP 地址计算」卡片\n\n· 工具箱首页由三张卡片精简为两张：IP 地址计算、带宽测试；原 IPv4 地址计算与 IPv6 地址计算合并为一张「IP 地址计算」卡片，入口说明同时涵盖 IPv4 子网 / 掩码换算、主机数反推与 IPv6 展开 / 压缩、前缀网段、地址类型、128 位二进制视图。\n\n· 进入「IP 地址计算」子页面后，顶部返回按钮右侧提供 IPv4 / IPv6 分段切换：IPv4 显示子网计算与按主机数反推两张卡片，IPv6 显示地址计算卡片；提示文字随切换同步更新，返回首页再进入会记住上次选择的协议版本。\n\n· 原有滑杆联动、二进制视图、链路打流等计算功能与状态保持不变。",
+  "pub_date": "2026-12-19T22:54:37Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWlwZ0paOThWSHovdWhsYzlPaTN5bS9STDNmb3ZBZ2J1bXVQYm52TG01Zm9xcXZoVEc2VXk2ZUtXZlFGV0pBaVgxYlVZWUQxOGJJaGdKN3pXaVFXeXdJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3Njk0MjYyCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNTFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNTEKVzdRd2h3U3NxQzEyUms2VjBDQXhKalZBU2VxTEJXSDFkRnRwZUJPMGV2YnhmdkkxTWVKOXJRYXo4cVI0N0JibUkwNjZiWEVhaW5lOUxReERmTVVEQmc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.351/vqa-workbench-0.2.351-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW5RV1VPK1lITDB0V1hBc043QnVFSGNCL3lDSWU1RzZVOU9UMUFJL3N3RjF4TURoQ1UzZDU5VnpBLytmclBxRXlmWitCblJ6NUlzVmlFd2E4SEpnZlFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzIwODYzCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNTJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNTIKczVFUk9pLzBiUVpKMm5HRXlxREFTQlI5TTFnTGtqWXdQL2hoblVvVHVZRmFINDJjVVdFK1A5OVNjNEtncVE4c0M1Y1Z3RjJzSXRnR2VEYzBjc1pNQ2c9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.352/vqa-workbench-0.2.352-setup.exe"
     }
   }
 }
