@@ -1,11 +1,11 @@
 {
-  "version": "0.2.346",
-  "notes": "0.2.346 直播转码整形发送失败不再静默丢包 + 码率偏差口径修正\n\n· 出口整形发送加固（shaper）：整形线程向真实目标转发时，sendto 失败以前只判 is_ok()，包被直接吞掉且不计「整形丢包」，页面看着一切正常、下游却缺包报 CC 错；现在发送失败的包放回队首下一轮重试，不推进发包节奏也不计为已发送，新增「整形发送失败」计数（含前 1 次及每 500 次限频日志），显示在转码页健康芯片并写入自检告警，便于区分是「整形队列丢包」还是「出口网卡/发送缓冲发不出去」。退出前排空队列同样改为失败重试（最多等 3 秒，不卡停止）。\n\n· 码率偏差误报修正：健康栏原来把实际总码率直接与视频目标码率比，音频直通/重编码本身占 6%～14%，正常流也会常驻一条「码率 +13.9%」告警；改为按「视频目标 + 音频码率 + 约 3% TS 封装」算期望线路码率，偏差超过 10% 才提示，tip 同时给出目标、期望与实际值。\n\n· 30→25 帧转码场景已全链路复现：H.264 NVENC 720p25、2500k CBR、音频直通，输出回采 40 秒 TS 实测 CC 错 0、整形丢包 0、帧间隔恒 40ms，丢帧为 6:5 抽帧（页面已标注非故障）；整形器单独注入 1.5～8 Mbps 码率跳变实测零丢包。",
-  "pub_date": "2026-12-17T02:06:57Z",
+  "version": "0.2.347",
+  "notes": "0.2.347 新增「工具箱」：IP 地址计算 + 带宽测试\n\n· 左侧导航新增「工具箱」页（知识库下方，白泽徽记），含两个标签页：IP 地址计算、带宽测试。\n\n· IP 地址计算：输入 IP（支持 192.168.1.10/24 写法）与掩码（前缀长度 0–32 或点分掩码均可，附 /16 /24 /25 /26 /30 常用前缀快捷按钮），实时给出网络地址（CIDR）、广播地址、子网掩码、反掩码（通配符，ACL/OSPF 用）、可用主机范围与地址总数，自动判定地址类型（RFC 1918 私有 / CGNAT / 回环 / 链路本地 / 组播 / 公网等）与 A–E 类、整数与十六进制形式，并附二进制位视图（网络位深色、主机位浅色）。另带「按主机数反推掩码」卡片：输入可用主机数（默认 50），给出最小可用前缀、点分掩码、每子网总地址与可用主机数；/31 点对点与 /32 单主机在结果中单独说明。\n\n· 带宽测试：「下载测速」可对任意 http/https 地址持续下载设定时长（5/10/15/30 秒，默认 10 秒，也可中途停止），显示平均速率（Mbps/Gbps）、已下载字节、用时与进度条，只统计流量不落盘；桌面端由本机 Rust 后端直接发起（不受 WebView 跨域限制，通过 reqwest 流式读取，可取消），Web 端在浏览器内用 fetch 流式下载（受目标 CORS 约束）。默认地址为 Cloudflare 公共测速端点，内网可换成内网 HTTP 服务器上的大文件地址。「码率 → 带宽 / 存储换算」按单路码率（Mbps）× 路数 × 时长（小时），给出总带宽（Mbps/MB/s/Gbps）、建议预留（×1.2 计协议开销与峰值余量）、单路每小时存储与总存储，按十进制 1 Mbps = 1,000,000 bit/s 计算，适合 IPTV / 组播链路规划。",
+  "pub_date": "2026-12-19T10:37:22Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW1aMDQ4NWlqMC9mb0xSeUJnejd4RjJMUDBNVlRLUE9CcWtEb3BNVTFHYXNmVFRIQ2ZpVGlVdk9nbGdEdmEzcVM4aGVlTHRvS3ZKOHBwTUVGcTNaT1FRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDczMjE0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNDZfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNDYKS21RYjR1SHlZdEdEaE80eXl4WVNmYUJFLzZNaEJOdzA5eXozK0x6UUNjemNrK2djL2FnREQzSHlUL1hQbmRxdjRnN250YVdWRWdlSmIzV1NNbDRpQVE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.346/vqa-workbench-0.2.346-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXFCdzZxMU1wWkQ4WmZWTVJ3ZUlJMWt5MmNJd1cwV0RpUW5ETTlJZEh0Snhud25KNHhlMzF5QXgwTll6ckR3dWZwOHg5REhSMVJvZURDVTEzSW15RVFvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3Njc2NjI4CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNDdfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNDcKTnZnQU9EK05PTWpDR0NTUy9qMzJWNWROekhlam1hVytxQUpDTmh3THBTV1lRRGlZNjRtVjBPc05VY095VktYVlJTVU9lNzVCTnhWNlhiNnRTdHJRQkE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.347/vqa-workbench-0.2.347-setup.exe"
     }
   }
 }
