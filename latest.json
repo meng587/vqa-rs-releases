@@ -1,11 +1,11 @@
 {
-  "version": "0.2.350",
-  "notes": "0.2.350 工具箱新增链路打流：选定发送方/接收方网卡测带宽使用率\n\n· 带宽测试页新增「链路打流 · 测带宽使用率」卡片：本机角色可选「发送方 / 接收方」，并可下拉选定本机网卡（自动列出在用网卡名称、IPv4 与链路速率，如 Realtek 2.5GbE 当前协商 1000 Mbps）；回环网卡放在末尾，便于本机验证。\n\n· 发送方以 UDP 全速发送满包数据（默认 1472 字节，MTU 1500 满包；时长 5/10/15/30 秒，端口与包大小可改），接收方按所选网卡与端口监听统计收包；两端各运行一套本工具，端口一致即可。实时刷新速率 Mbps、已发送/已接收字节、包数、用时、网卡链路速率与带宽使用率，可随时停止，到时自动结束。\n\n· 带宽使用率优先按所选网卡的系统收发字节计数器增量折算（含协议开销与其他流量），计数器不可用时按每包 +42 字节（以太网 14 + IPv4 20 + UDP 8）折算线速；实测载荷速率单独展示。Web 端不支持本机打流，会提示改用桌面端。",
-  "pub_date": "2026-12-19T14:33:25Z",
+  "version": "0.2.351",
+  "notes": "0.2.351 工具箱改为卡片入口，点击进入子页面\n\n· 工具箱首页由顶部标签页改为三张卡片入口：IPv4 地址计算、IPv6 地址计算、带宽测试，每张卡片含图标、标题、功能说明与特性标签，悬停有抬升与铜色描边反馈。\n\n· 点击卡片进入对应子页面，子页面顶部提供「← 返回工具箱」按钮与当前工具标题提示，按 Esc 也可返回首页；返回后再次进入各工具保留原有输入与计算结果，滑杆、链路打流等原有功能不变。\n\n· 首页顶部补「网络工具箱」标题与工具数量标识，整体沿用既有卡片与配色风格。",
+  "pub_date": "2026-12-19T15:31:15Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWllQnl0b0N1RTZJTW9vOEdvN2N1elNBc3J4OUlaTmFudFZVNWRsb1E0b3I0S3F6Y2d2OWFQY2ZMRFMrNnF5bnRmNUR4ajdlNjRQUzYvZHFNWnlvQ3dzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NjkwNzkxCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNTBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNTAKd2EyMEVTZks2bTl0NGM4STBYWHZPTjk2T2NtZm0rYU8rMzNHWFRpeVRLV0tNamJZNzZmM0J0Z0JrMW0rcjhVWFlpcVhYM3Z3bnRqQnBleE9FL2VBQWc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.350/vqa-workbench-0.2.350-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWlwZ0paOThWSHovdWhsYzlPaTN5bS9STDNmb3ZBZ2J1bXVQYm52TG01Zm9xcXZoVEc2VXk2ZUtXZlFGV0pBaVgxYlVZWUQxOGJJaGdKN3pXaVFXeXdJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3Njk0MjYyCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNTFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNTEKVzdRd2h3U3NxQzEyUms2VjBDQXhKalZBU2VxTEJXSDFkRnRwZUJPMGV2YnhmdkkxTWVKOXJRYXo4cVI0N0JibUkwNjZiWEVhaW5lOUxReERmTVVEQmc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.351/vqa-workbench-0.2.351-setup.exe"
     }
   }
 }
