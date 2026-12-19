@@ -1,11 +1,11 @@
 {
-  "version": "0.2.348",
-  "notes": "0.2.348 工具箱新增「IPv6 计算」\n\n· 左侧「工具箱」新增第三个标签页「IPv6 计算」（原 IP 地址计算标签更名 IPv4 计算），输入 IPv6 地址（支持 :: 缩写、%zone 后缀、内嵌 IPv4 写法，也可直接写 2001:db8::1/64）与前缀长度（0–128，附 /48 /56 /64 /112 /128 快捷按钮），实时计算。\n\n· 输出：8 组补零展开全写、RFC 5952 规范压缩写法（IPv4 映射地址写作 ::ffff:a.b.c.d）、网段前缀（网络地址 /CIDR）、网段末地址（IPv6 无广播）、子网掩码、地址总数（2^主机位，如 /64 为 18,446,744,073,709,551,616 个）、地址类型（未指定 / 回环 / IPv4 映射 / NAT64 / 丢弃前缀 / 文档示例 / Teredo / 6to4 / ULA / 链路本地 / 组播 / 全球单播等）、内嵌 IPv4（映射 / NAT64 / 6to4 自动解析）、后 64 位接口 ID（前缀 ≤ /64 时）、128 位整数（十六进制与十进制，BigInt 精确计算）。\n\n· 128 位二进制位视图分前 64 位 / 后 64 位两行显示 IP 与掩码，网络位深色、主机位浅色；非法地址（多段 ::、超过 8 组等）与前缀越界（>128）均给出明确提示。",
-  "pub_date": "2026-12-19T10:57:10Z",
+  "version": "0.2.349",
+  "notes": "0.2.349 工具箱支持滑杆拖动实时计算\n\n· IPv4 / IPv6 / 按主机数反推 / 码率带宽换算全部加入滑杆：拖动即算、无需回车，滑杆与输入框双向联动（拖动滑杆会同步回填输入框，手动输入数值也会同步滑动位置与右侧读数）。\n\n· IPv4 子网：前缀滑杆 /0–/32，拖动时自动清掉 IP 框里的 /xx 后缀并按新前缀实时给出网络地址、广播地址、可用范围与二进制位视图，快捷前缀按钮与点分掩码输入同样会同步滑杆位置。IPv6：前缀滑杆 /0–/128，实时刷新展开/压缩写法、网段前缀与末地址、地址总数、地址类型及 128 位二进制视图。按主机数反推：滑杆 1–1024 台（输入超过 1024 时滑杆停在上限、读数仍显示实际主机数）。码率换算：单路码率 0.5–100 Mbps、路数 1–100、时长 1–168 小时三根滑杆联动换算总带宽、预留带宽与存储。\n\n· 滑杆采用与界面一致的铜色进度轨与圆形滑块，填充比例随数值实时变化，焦点态与悬停放大反馈。",
+  "pub_date": "2026-12-19T11:11:01Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWxVWWtKRFJHQytFTzJiYnJNR1lzc3BBT1NmVTZDLzFWdk5LZVpEdS9LYktvVVUzTy9PekgyWTYyN3Z0SXlkMTQxVld0b2djeHdYQk9qTFhraXYvOUE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3Njc3ODI4CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNDhfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNDgKNlNjVU5qbUpQd1luQnhjc3lVZ1h6ZFFDRUp5ZVcvcTZWcUJRbFVUWFRVYjhtcXQ3Y0MxSVRlcjJLSXZkd05hUzNpZW94aFg3cHp0L2daQXhsNzd0RHc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.348/vqa-workbench-0.2.348-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWdXVmQzNUVPdWIwZDRzMGpNSmU2RlNDZ1JMT2M1eXh1dm0yZFV0Y1BhVGE4Q1ZlMmpyQ2hRS1pRcytBZ3NRQXc3VlRwQWRnd2JlaEFTMGtveCtHZEFZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3Njc4NjQ4CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNDlfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNDkKS3F5MFNJZFl6eWpTazIvMmJFVzZqZDdzTktQWHZqMHFoMHNTeXB0TThBZUNMd0dIazlhV0hJcGNIZ211VksxZTFTMGk4c2kwbTd4SEZsVGd3cDNRQ1E9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.349/vqa-workbench-0.2.349-setup.exe"
     }
   }
 }
