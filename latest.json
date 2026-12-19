@@ -1,11 +1,11 @@
 {
-  "version": "0.2.349",
-  "notes": "0.2.349 工具箱支持滑杆拖动实时计算\n\n· IPv4 / IPv6 / 按主机数反推 / 码率带宽换算全部加入滑杆：拖动即算、无需回车，滑杆与输入框双向联动（拖动滑杆会同步回填输入框，手动输入数值也会同步滑动位置与右侧读数）。\n\n· IPv4 子网：前缀滑杆 /0–/32，拖动时自动清掉 IP 框里的 /xx 后缀并按新前缀实时给出网络地址、广播地址、可用范围与二进制位视图，快捷前缀按钮与点分掩码输入同样会同步滑杆位置。IPv6：前缀滑杆 /0–/128，实时刷新展开/压缩写法、网段前缀与末地址、地址总数、地址类型及 128 位二进制视图。按主机数反推：滑杆 1–1024 台（输入超过 1024 时滑杆停在上限、读数仍显示实际主机数）。码率换算：单路码率 0.5–100 Mbps、路数 1–100、时长 1–168 小时三根滑杆联动换算总带宽、预留带宽与存储。\n\n· 滑杆采用与界面一致的铜色进度轨与圆形滑块，填充比例随数值实时变化，焦点态与悬停放大反馈。",
-  "pub_date": "2026-12-19T11:11:01Z",
+  "version": "0.2.350",
+  "notes": "0.2.350 工具箱新增链路打流：选定发送方/接收方网卡测带宽使用率\n\n· 带宽测试页新增「链路打流 · 测带宽使用率」卡片：本机角色可选「发送方 / 接收方」，并可下拉选定本机网卡（自动列出在用网卡名称、IPv4 与链路速率，如 Realtek 2.5GbE 当前协商 1000 Mbps）；回环网卡放在末尾，便于本机验证。\n\n· 发送方以 UDP 全速发送满包数据（默认 1472 字节，MTU 1500 满包；时长 5/10/15/30 秒，端口与包大小可改），接收方按所选网卡与端口监听统计收包；两端各运行一套本工具，端口一致即可。实时刷新速率 Mbps、已发送/已接收字节、包数、用时、网卡链路速率与带宽使用率，可随时停止，到时自动结束。\n\n· 带宽使用率优先按所选网卡的系统收发字节计数器增量折算（含协议开销与其他流量），计数器不可用时按每包 +42 字节（以太网 14 + IPv4 20 + UDP 8）折算线速；实测载荷速率单独展示。Web 端不支持本机打流，会提示改用桌面端。",
+  "pub_date": "2026-12-19T14:33:25Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWdXVmQzNUVPdWIwZDRzMGpNSmU2RlNDZ1JMT2M1eXh1dm0yZFV0Y1BhVGE4Q1ZlMmpyQ2hRS1pRcytBZ3NRQXc3VlRwQWRnd2JlaEFTMGtveCtHZEFZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3Njc4NjQ4CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNDlfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNDkKS3F5MFNJZFl6eWpTazIvMmJFVzZqZDdzTktQWHZqMHFoMHNTeXB0TThBZUNMd0dIazlhV0hJcGNIZ211VksxZTFTMGk4c2kwbTd4SEZsVGd3cDNRQ1E9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.349/vqa-workbench-0.2.349-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWllQnl0b0N1RTZJTW9vOEdvN2N1elNBc3J4OUlaTmFudFZVNWRsb1E0b3I0S3F6Y2d2OWFQY2ZMRFMrNnF5bnRmNUR4ajdlNjRQUzYvZHFNWnlvQ3dzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NjkwNzkxCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNTBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNTAKd2EyMEVTZks2bTl0NGM4STBYWHZPTjk2T2NtZm0rYU8rMzNHWFRpeVRLV0tNamJZNzZmM0J0Z0JrMW0rcjhVWFlpcVhYM3Z3bnRqQnBleE9FL2VBQWc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.350/vqa-workbench-0.2.350-setup.exe"
     }
   }
 }
