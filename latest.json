@@ -1,11 +1,11 @@
 {
-  "version": "0.2.355",
-  "notes": "0.2.355 工具箱新增常用查询：IP 查询 / 域名解析 / Whois / MAC 厂商 / 证书查询\n\n· 新增「IP 查询」：查询 IP 或域名的归属地、运营商、ASN、时区与经纬度，留空查本机公网 IP；主用 ip-api.com，失败自动回退 ipinfo.io。\n\n· 新增「域名解析」：本机直接发送 UDP DNS 查询，支持 A / AAAA / CNAME / MX / TXT / NS 记录，可指定 DNS 服务器，默认依次尝试 223.5.5.5 / 119.29.29.29 / 8.8.8.8，结果表格展示记录值与 TTL。\n\n· 新增「Whois 查询」：域名先向 IANA 获取注册局服务器再查询（内置常见 TLD 兜底映射），IP 查询 ARIN 记录，展示耗时、服务器与完整原始记录。\n\n· 新增「MAC 厂商查询」：内置约 4 万条离线 OUI 厂商库（Wireshark manuf），输入 MAC 自动识别前 24 位对应厂商，支持冒号 / 短横线 / 点分 / 纯十六进制写法。\n\n· 新增「证书查询」：本机与目标完成 TLS 握手并解析 X.509 证书，展示主体、颁发者、有效期与剩余天数、SAN、TLS 版本与套件、SHA-256 指纹及完整证书链。\n\n· 以上常用查询均需桌面端运行（Web 端提示仅桌面端可用）；工具箱首页常用查询分组现已上线并纳入搜索。",
-  "pub_date": "2026-12-20T04:03:09Z",
+  "version": "0.2.356",
+  "notes": "0.2.356 工具箱新增探测与诊断：端口扫描 / Ping / Telnet / HTTP 测试 / UDP 测试 / 局域网扫描\n\n· 新增「端口扫描」：对本机可达目标并发（64）发起 TCP 连接探测，支持逗号 / 空格分隔与 a-b 范围端口（单次最多 1024 个），可设单端口超时，列出开放端口、常见服务名与连接耗时。\n\n· 新增「Ping 测试」：调用 Windows ICMP Echo 探测 IPv4 目标（IP 或可解析到 IPv4 的域名），逐包展示成功 / 超时、RTT 与 TTL，汇总发送 / 接收、丢包率与最小 / 平均 / 最大延迟。\n\n· 新增「Telnet 探测」：连接目标 TCP 端口读取 Banner，可选发送一行文本并读取回显，自动过滤 Telnet 协商控制字节，支持自定义端口与读取等待时间。\n\n· 新增「HTTP 测试」：本机直接发送 GET / HEAD / POST 请求（自动跟随最多 5 次重定向，POST 支持 JSON / 文本正文），展示状态码、耗时、最终 URL、响应头与最多 16 KB 正文预览。\n\n· 新增「UDP 测试」：向目标 UDP 端口逐个发送带序号探测报文并等待回包，统计收发数量、丢包率与最小 / 平均 / 最大 RTT，识别端口不可达提示；可调次数、等待时间与报文长度（32–1024 字节）。\n\n· 新增「局域网扫描」：按 /24 网段并发 ICMP 探测存活主机（网段留空自动取本机网卡所在网段），结合本机 ARP 缓存列出 IP、MAC 与厂商，区分 ICMP 响应、ARP 表存在与本机。\n\n· 以上探测与诊断工具均需桌面端运行（Web 端提示仅桌面端可用）；工具箱首页现共 16 个工具（常用查询 5 / 探测与诊断 7 / 计算与设备 4），全部纳入搜索。",
+  "pub_date": "2026-12-20T04:19:07Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXVUKzJHTlpXc0p5a0hzejh6L1ZoSDNnNDM4NlpjY2IvZHhBZ2NKcE94NGJ2NndDNFlCWXRjL2Z0VXhHUVZPS1RQTGswL2VWQUt1OFBSMzIvclIrbkFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzM5Mzc2CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNTVfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNTUKVEp4Sk5IZ0pBN1NvZ3o3RDFpNkFoY0Vnb0ZsbnhMTjRwMzZldDc2elFXU2RleFRCWFFuSGtiVTBHTnVwTGNBc3B2dllvc0daNnBGcmdPNUNCam5KQXc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.355/vqa-workbench-0.2.355-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXNwNlhqVWVYUTBJa0Fxa0t6UVprd2gzYmtRNWJaeEE4K3VGTmI5WWZRdnFOQlc3SnFwKzhhajNQZGlPdGo2TGp3ME5sT3hlNFhka2NtcG12UmlBb1E4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzQwMzM0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNTZfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNTYKSm1iYjBQZmNGalFxL3Vid2g0QkwvWW9nNm93aVEyRTl2STA4YldHcEY1ckhROGVxRGVpVVJUWXhBbUdmSVp5NnNBby9CNFcvOUVUUC9NeFBqam5KRGc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.356/vqa-workbench-0.2.356-setup.exe"
     }
   }
 }
