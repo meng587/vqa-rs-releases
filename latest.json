@@ -1,11 +1,11 @@
 {
-  "version": "0.2.357",
-  "notes": "0.2.357 工具箱探测与诊断优化：Ping 支持 IPv6、扫描提速、快捷端口与参数记忆\n\n· Ping 测试新增 IPv6 支持：可探测 IPv6 地址或仅解析到 IPv6 的域名（双栈域名仍优先 IPv4），通过 Windows ICMPv6 Echo 收发并统计丢包率与延迟，逐包展示 RTT；IPv6 不返回 TTL 时显示“—”。\n\n· 端口扫描并发从 64 提升到 128，大端口范围扫描更快；常见服务名补充 MQTT、SIP、STUN/TURN、TeamViewer、Prometheus、RabbitMQ、BGP 等端口。\n\n· 端口扫描子页新增“快捷端口”预设：常用 / Web / 远程登录 / 数据库 / 1–1024，一键填入并高亮当前预设。\n\n· 局域网扫描并发从 64 提升到 128，缩短 /24 网段扫描耗时；本机 MAC 在 ARP 表缺失时回退读取本机网卡地址。\n\n· UDP 测试按序号校验回包，自动丢弃上一包迟到的回显并继续等待当前序号，避免串包导致 RTT 统计偏差。\n\n· 探测与诊断 6 个工具的目标、端口、超时、次数、POST 正文等输入自动保存在本地，关闭页面或重启应用后自动恢复上次填写内容。",
-  "pub_date": "2026-12-20T04:37:21Z",
+  "version": "0.2.358",
+  "notes": "0.2.358 工具箱新增「SSH 终端（PuTTY）」：内置官方开源 PuTTY 0.85 便携版\n\n· 工具箱「探测与诊断」新增「SSH 终端（PuTTY）」卡片与子页，填写主机、端口（默认 22）、用户名后一键打开独立 PuTTY 窗口，在窗口中完成交互登录；可选填密码或 PuTTY 格式私钥文件。\n\n· 安装包内置官方 PuTTY 64 位便携版（Release 0.85，MIT 许可，随包附带 LICENCE 许可证），无需单独安装即可使用，适用于路由器、交换机、Linux 服务器等 SSH 远程登录。\n\n· 输入校验与提示：密码可留空由 PuTTY 窗口提示输入（更安全）；端口校验 1–65535；私钥文件会校验是否存在；Web 端点击会提示仅桌面端可用。\n\n· 主机、端口、用户名、私钥路径自动记忆，关闭页面后保留；密码不落盘，避免明文保存。",
+  "pub_date": "2026-12-20T05:02:07Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW1HQWZ2cHFUaUZLS2tiNXpJc1k0RkpqV3Q1VmVtVysxRkFib0xTVldBNmlydUxzeWlkWmVybitpbHIzZWU2Q3VUcGVKeXFvcU9WRGdDOU1SY0Uzd3dzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzQxNDI4CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNTdfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNTcKQ09CdEt4dmg3KzJJeHFCRkswbStacGN6eXZBV2dIWm53YWdUVkpYaWJkYmc0ZUM4eTNoZjRuaHBJZ292WTlLcXppbWRzaXRGcGJhdndNZTZUakFvQnc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.357/vqa-workbench-0.2.357-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXBhdFJyS3MxNDNxYlpOUGhLckpvMkg3RFhocUJjRVQ1SlZPNlg5eU5sbUVOWjZUd2hXTVFOdHMrbHlKczZxR1BjL25KUStzLzJ1VE9LS3h2NWlnc2dZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzQyOTE0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNThfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNTgKR3o2Q1orN21nTHVYYjhHZXg0K3RycTZuK1hXTlkwbks0by9vcmVkVzRJa2tGMDgyVTJJYnh1Nlh5V0ZsaG85NWtMTWZJN1ZpVUdGckczVDRBdDlxRHc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.358/vqa-workbench-0.2.358-setup.exe"
     }
   }
 }
