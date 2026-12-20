@@ -1,11 +1,11 @@
 {
-  "version": "0.2.362",
-  "notes": "0.2.362 工具箱更名为「拓展工具」\n\n· 左侧导航入口由「工具箱」改为「拓展工具」，入口悬停提示同步更新。\n\n· 页面顶部标题、说明副标题与右侧印章同步改为「拓展工具」与「拓」字。\n\n· 页内引导文案改为「点击卡片进入对应工具，按 Esc 或『返回拓展工具』可回到这里」，子页返回按钮改为「← 返回拓展工具」，底部状态栏同步显示「拓展工具」。\n\n· 18 个工具卡片、分组、搜索与子页功能保持不变，逐一复核通过。",
-  "pub_date": "2026-12-20T06:39:53Z",
+  "version": "0.2.363",
+  "notes": "0.2.363 拓展工具页的页眉神兽徽记由「白泽」改为「当康」\n\n· 原先「拓展工具」页与「源码录制」页都使用了「白泽」徽记，属于重复；现改为独立徽记「当康」（东山经 · 钦山），各页面徽记不再重复。\n\n· 页眉副标题副文案与页面功能不变。",
+  "pub_date": "2026-12-20T07:13:33Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXNoR04waEhXaVU5VlZ3cGRTNzJSMEh2VU9EZXFkaWFXaEN2OXZNTFFrUVhlMFk3UzgxeXhxS2lHUnI5clA2dGFocnA5amVzME9TcldQNTYyWVpGYVF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzQ4NzgwCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNjJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNjIKSEFuT3dLS3VWaW1yaTNEZFZvZk1NbnllSUhKMXBxUGYyUWtVS3BUdk5zMnJ0alRlOHhGM25zdktJY3VmelMxM3dqYUVuSDJ5TCtLUi9ydk1XbWVWQ0E9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.362/vqa-workbench-0.2.362-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW1rUk41TVBzYmN4MzFIa09GVys0TmtKekh5WmdscHpveXhxT0lXMmE1WEdva1FEU0IvbjlkbldaSEpoV3daZWo5TlkwTWw5VlB6THk1cm9paHlqVGc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzUwODAwCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNjNfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNjMKZGUyQTkwbUhGUEVSb0RORVE1Sm5HRDZTNWRXYllXeHpYRkx5MzkwK1Y3WVFGZXNId2dsdTE2T0krRXR0RDVycm5zMGhYb052bWI0eDNzZ3lIdkp6QWc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.363/vqa-workbench-0.2.363-setup.exe"
     }
   }
 }
