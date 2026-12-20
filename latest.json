@@ -1,11 +1,11 @@
 {
-  "version": "0.2.361",
-  "notes": "0.2.361 工具箱图标统一为矢量图标，核对全部 18 个工具功能与文案\n\n· 工具箱首页 18 张卡片图标由文本符号统一替换为矢量线性图标，28 个图标逐一对应功能（放大镜=IP 查询、@=域名解析、扫描框=MAC 厂商/局域网扫描、盾牌=证书查询、电波=Ping、插头=Telnet、终端窗口=PuTTY、文件上传=PSCP、仪表盘=带宽测试、三节点网络=IP 计算、01=进制转换、尺子=数值转换、电源=WoL 等），消除原先 HTTP/UDP/带宽同符号、扫描类同符号的重复问题，并修复个别字符缺字模糊。\n\n· 搜索框图标同步改为矢量图标；三个分组改为不同色系区分（常用查询铜色、探测与诊断墨绿、计算与设备棕橙）。\n\n· 逐项核对全部 18 个子页入口、标题提示和功能：卡片点击进入子页、Esc/返回回到首页、子页切换均正常；补齐搜索关键词与卡片描述——Ping 标注支持 IPv4 / IPv6，SSH 终端卡片写明 Telnet / Raw / 串口、会话、端口转发、X11 / Agent 转发、自动命令与 PuTTYgen，IP 地址计算补上反掩码（通配符）说明；搜索「反掩码」「puttygen」「ipv6」「串口」均可命中对应工具。\n\n· 文件传输（PSCP）本地文件选择按钮初始文案改为「选择文件…」，与切换方向后的文案保持一致。",
-  "pub_date": "2026-12-20T06:22:26Z",
+  "version": "0.2.362",
+  "notes": "0.2.362 工具箱更名为「拓展工具」\n\n· 左侧导航入口由「工具箱」改为「拓展工具」，入口悬停提示同步更新。\n\n· 页面顶部标题、说明副标题与右侧印章同步改为「拓展工具」与「拓」字。\n\n· 页内引导文案改为「点击卡片进入对应工具，按 Esc 或『返回拓展工具』可回到这里」，子页返回按钮改为「← 返回拓展工具」，底部状态栏同步显示「拓展工具」。\n\n· 18 个工具卡片、分组、搜索与子页功能保持不变，逐一复核通过。",
+  "pub_date": "2026-12-20T06:39:53Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWdUYkt2RElpNE1rUnh6Q1JoalcxREhvcmJUd01yU24wSG5rRXJ5TUFwektUbGwwa3p1VFhhbWprd2NLYmVIQkpxT1ZYOW5IbkFLTkY1aENkU0xENFFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzQ3NzMyCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNjFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNjEKRVFlRzI0OXNKcis4VFlQQ1ZOTkFvYTUxSkZQc0N2YmtSTmdqV2FQb24xN3J0Q2F3Q0VtS2ErWnNLeE0xMEFydlpkbWE1eFpXL2dJTTJrSnlZT3ZzQXc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.361/vqa-workbench-0.2.361-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXNoR04waEhXaVU5VlZ3cGRTNzJSMEh2VU9EZXFkaWFXaEN2OXZNTFFrUVhlMFk3UzgxeXhxS2lHUnI5clA2dGFocnA5amVzME9TcldQNTYyWVpGYVF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzQ4NzgwCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNjJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNjIKSEFuT3dLS3VWaW1yaTNEZFZvZk1NbnllSUhKMXBxUGYyUWtVS3BUdk5zMnJ0alRlOHhGM25zdktJY3VmelMxM3dqYUVuSDJ5TCtLUi9ydk1XbWVWQ0E9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.362/vqa-workbench-0.2.362-setup.exe"
     }
   }
 }
