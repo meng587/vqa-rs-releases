@@ -1,11 +1,11 @@
 {
-  "version": "0.2.352",
-  "notes": "0.2.352 工具箱 IPv4 / IPv6 计算合并为「IP 地址计算」卡片\n\n· 工具箱首页由三张卡片精简为两张：IP 地址计算、带宽测试；原 IPv4 地址计算与 IPv6 地址计算合并为一张「IP 地址计算」卡片，入口说明同时涵盖 IPv4 子网 / 掩码换算、主机数反推与 IPv6 展开 / 压缩、前缀网段、地址类型、128 位二进制视图。\n\n· 进入「IP 地址计算」子页面后，顶部返回按钮右侧提供 IPv4 / IPv6 分段切换：IPv4 显示子网计算与按主机数反推两张卡片，IPv6 显示地址计算卡片；提示文字随切换同步更新，返回首页再进入会记住上次选择的协议版本。\n\n· 原有滑杆联动、二进制视图、链路打流等计算功能与状态保持不变。",
-  "pub_date": "2026-12-19T22:54:37Z",
+  "version": "0.2.353",
+  "notes": "0.2.353 工具箱新增「子网划分」\n\n· IPv4 地址计算页新增「子网划分」卡片：输入待划分网段（如 192.168.1.0/24，也支持「IP 掩码」写法），设定新前缀长度或点 2 / 4 / 8 / 16 / 32 个快捷划分数，拖动新前缀滑杆实时联动计算。\n\n· 结果区给出原网段、新前缀长度、划分子网数、每子网总地址、每子网可用主机与新子网掩码；下方明细表逐条列出每个子网的子网地址、可用主机范围、广播地址与可用主机数，表头吸顶、超长列表可滚动（最多列出 256 条并提示总数）。\n\n· 输入含主机位时自动按所在网络地址划分并给出提示；原前缀 /30 及以上、新前缀不大于原前缀或超过 /30 时给出明确错误说明。",
+  "pub_date": "2026-12-20T03:17:37Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW5RV1VPK1lITDB0V1hBc043QnVFSGNCL3lDSWU1RzZVOU9UMUFJL3N3RjF4TURoQ1UzZDU5VnpBLytmclBxRXlmWitCblJ6NUlzVmlFd2E4SEpnZlFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzIwODYzCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNTJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNTIKczVFUk9pLzBiUVpKMm5HRXlxREFTQlI5TTFnTGtqWXdQL2hoblVvVHVZRmFINDJjVVdFK1A5OVNjNEtncVE4c0M1Y1Z3RjJzSXRnR2VEYzBjc1pNQ2c9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.352/vqa-workbench-0.2.352-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXNKR0FvRWs0di9mMGVnaUlnZWw0NkJNdnBBYmFPcW9wTjlNNitKT09QVVJITkZRaVN3UWdJQXgvQXgyNjVUYnZPV0p3WXQ1R2RMSlFzczVpbUtsdHdNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzM2NjQzCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNTNfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNTMKRHFWSk14OUY0bXZIdFduREhYOVVDZGptZzQ5dEpoQmRjOXJyY1RkSTg4aWZkbW8raEFmcm8xUjlEYjExTEZJL1kweGx0QTlTZjBvQzVLYU5PK3hqQ0E9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.353/vqa-workbench-0.2.353-setup.exe"
     }
   }
 }
