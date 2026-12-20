@@ -1,11 +1,11 @@
 {
-  "version": "0.2.354",
-  "notes": "0.2.354 工具箱首页分组改版，新增进制转换 / 数值转换 / WoL 唤醒\n\n· 工具箱首页改为按使用场景分组（常用查询 / 探测与诊断 / 计算与设备），每张卡片带图标、说明与标签，新增搜索框按名称或关键词实时过滤并自动统计每组与全部工具数量。\n\n· 新增「进制转换」：支持二 / 八 / 十 / 十六进制互转，0x / 0b / 0o 前缀自动识别、负数与大整数，给出位宽字节数与 64 位补码视图。\n\n· 新增「数值转换」：存储容量（B / KB / MB / GB / TB / KiB / MiB / GiB）与带宽速率（bps / Kbps / Mbps / Gbps）单位互转。\n\n· 新增「WoL 唤醒」：桌面端 UDP 广播发送 Wake-on-LAN 魔术包（默认端口 9，连发 3 次），校验 MAC 与广播地址格式，Web 端提示仅桌面端可用。",
-  "pub_date": "2026-12-20T03:46:29Z",
+  "version": "0.2.355",
+  "notes": "0.2.355 工具箱新增常用查询：IP 查询 / 域名解析 / Whois / MAC 厂商 / 证书查询\n\n· 新增「IP 查询」：查询 IP 或域名的归属地、运营商、ASN、时区与经纬度，留空查本机公网 IP；主用 ip-api.com，失败自动回退 ipinfo.io。\n\n· 新增「域名解析」：本机直接发送 UDP DNS 查询，支持 A / AAAA / CNAME / MX / TXT / NS 记录，可指定 DNS 服务器，默认依次尝试 223.5.5.5 / 119.29.29.29 / 8.8.8.8，结果表格展示记录值与 TTL。\n\n· 新增「Whois 查询」：域名先向 IANA 获取注册局服务器再查询（内置常见 TLD 兜底映射），IP 查询 ARIN 记录，展示耗时、服务器与完整原始记录。\n\n· 新增「MAC 厂商查询」：内置约 4 万条离线 OUI 厂商库（Wireshark manuf），输入 MAC 自动识别前 24 位对应厂商，支持冒号 / 短横线 / 点分 / 纯十六进制写法。\n\n· 新增「证书查询」：本机与目标完成 TLS 握手并解析 X.509 证书，展示主体、颁发者、有效期与剩余天数、SAN、TLS 版本与套件、SHA-256 指纹及完整证书链。\n\n· 以上常用查询均需桌面端运行（Web 端提示仅桌面端可用）；工具箱首页常用查询分组现已上线并纳入搜索。",
+  "pub_date": "2026-12-20T04:03:09Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWdVekJ0algrSTlYVkM2S2xhRTF0Ymo3NktYSWYwK0RQT0tla1BianM4b2VET1Z4Q3dUUitXYWp2LzEzQ1pKLzdxUHJNUjU3RVB5YkwzZCtIbEpKU0FrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzM4Mzg3CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNTRfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNTQKYkd5emcyTXZPRmNicWY1RkNuZTRYNUk0a21JajB0QlhqRlRVM1puTDJmZHgxZ3BiZWh6UWNpak4yNkVOcDZXTll1SmEydTk4eUhFczN3MWZXWVh3Q3c9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.354/vqa-workbench-0.2.354-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXVUKzJHTlpXc0p5a0hzejh6L1ZoSDNnNDM4NlpjY2IvZHhBZ2NKcE94NGJ2NndDNFlCWXRjL2Z0VXhHUVZPS1RQTGswL2VWQUt1OFBSMzIvclIrbkFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzM5Mzc2CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNTVfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNTUKVEp4Sk5IZ0pBN1NvZ3o3RDFpNkFoY0Vnb0ZsbnhMTjRwMzZldDc2elFXU2RleFRCWFFuSGtiVTBHTnVwTGNBc3B2dllvc0daNnBGcmdPNUNCam5KQXc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.355/vqa-workbench-0.2.355-setup.exe"
     }
   }
 }
