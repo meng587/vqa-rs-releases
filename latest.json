@@ -1,11 +1,11 @@
 {
-  "version": "0.2.358",
-  "notes": "0.2.358 工具箱新增「SSH 终端（PuTTY）」：内置官方开源 PuTTY 0.85 便携版\n\n· 工具箱「探测与诊断」新增「SSH 终端（PuTTY）」卡片与子页，填写主机、端口（默认 22）、用户名后一键打开独立 PuTTY 窗口，在窗口中完成交互登录；可选填密码或 PuTTY 格式私钥文件。\n\n· 安装包内置官方 PuTTY 64 位便携版（Release 0.85，MIT 许可，随包附带 LICENCE 许可证），无需单独安装即可使用，适用于路由器、交换机、Linux 服务器等 SSH 远程登录。\n\n· 输入校验与提示：密码可留空由 PuTTY 窗口提示输入（更安全）；端口校验 1–65535；私钥文件会校验是否存在；Web 端点击会提示仅桌面端可用。\n\n· 主机、端口、用户名、私钥路径自动记忆，关闭页面后保留；密码不落盘，避免明文保存。",
-  "pub_date": "2026-12-20T05:02:07Z",
+  "version": "0.2.359",
+  "notes": "0.2.359 工具箱 PuTTY 功能补全：多协议、会话管理、私钥选择、端口转发，并新增文件传输（PSCP）\n\n· SSH 终端（PuTTY）协议扩展：支持 SSH / Telnet / Raw（原始 TCP）/ 串口 Serial（COM 口号 + 波特率 300–921600），按协议自动切换显示对应字段。\n\n· 新增“已保存的会话”：可保存当前协议、主机、端口、用户名、私钥路径、终端尺寸、转发规则与自动命令（不保存密码），点击标签一键载入、点 ✕ 删除，最多保存 30 条。\n\n· 私钥文件支持“浏览…”选择 .ppk；新增“测试连通性”按钮（TCP 端口探测并显示握手耗时），新增“PuTTYgen 密钥管理”按钮直接打开内置 PuTTYgen 生成或转换密钥。\n\n· 高级选项：终端列数/行数（-geometry）、X11 转发（-X）、Agent 转发（-A）、端口转发（-L 本地 / -R 远程 / -D 动态 SOCKS，最多 16 条）、登录后自动执行命令（-m）。\n\n· 新增“文件传输（PSCP）”工具卡片与子页：使用内置官方 PSCP 基于 SSH 上传或下载文件/目录，支持密码或 .ppk 私钥、递归目录（-r）、非交互 -batch 与本地文件选择/保存对话框，完成后展示 PSCP 输出与耗时。\n\n· 安装包新增内置官方 64 位 puttygen.exe 与 pscp.exe（Release 0.85，MIT 许可）；扩展输入（含复选框）继续自动记忆，密码不落盘。",
+  "pub_date": "2026-12-20T05:28:50Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXBhdFJyS3MxNDNxYlpOUGhLckpvMkg3RFhocUJjRVQ1SlZPNlg5eU5sbUVOWjZUd2hXTVFOdHMrbHlKczZxR1BjL25KUStzLzJ1VE9LS3h2NWlnc2dZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzQyOTE0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNThfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNTgKR3o2Q1orN21nTHVYYjhHZXg0K3RycTZuK1hXTlkwbks0by9vcmVkVzRJa2tGMDgyVTJJYnh1Nlh5V0ZsaG85NWtMTWZJN1ZpVUdGckczVDRBdDlxRHc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.358/vqa-workbench-0.2.358-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXZHaXJWdkQ4bVlqZTViRlh6NzNyZlFnNVVHeUNsTG1OUzhORHVrZGR0QXh2Vm5MblBjRFdRenNxMmMzS1YxMzdjQlp4Y1l5OE5zaTd5QkFrTjh6eUFJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzQ0NTE2CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNTlfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNTkKc2I1K0dqenlYdDVxc0tuUkhiV04rdWdLUEhXbzF0MTJ1MmcwMEFMVGNDbHVmaDk4ZTRPZlAzYXhBclA1WG9sd0JrL0xUaXgyZ3FxN0RJck9DcnRyQWc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.359/vqa-workbench-0.2.359-setup.exe"
     }
   }
 }
