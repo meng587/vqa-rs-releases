@@ -1,11 +1,11 @@
 {
-  "version": "0.2.359",
-  "notes": "0.2.359 工具箱 PuTTY 功能补全：多协议、会话管理、私钥选择、端口转发，并新增文件传输（PSCP）\n\n· SSH 终端（PuTTY）协议扩展：支持 SSH / Telnet / Raw（原始 TCP）/ 串口 Serial（COM 口号 + 波特率 300–921600），按协议自动切换显示对应字段。\n\n· 新增“已保存的会话”：可保存当前协议、主机、端口、用户名、私钥路径、终端尺寸、转发规则与自动命令（不保存密码），点击标签一键载入、点 ✕ 删除，最多保存 30 条。\n\n· 私钥文件支持“浏览…”选择 .ppk；新增“测试连通性”按钮（TCP 端口探测并显示握手耗时），新增“PuTTYgen 密钥管理”按钮直接打开内置 PuTTYgen 生成或转换密钥。\n\n· 高级选项：终端列数/行数（-geometry）、X11 转发（-X）、Agent 转发（-A）、端口转发（-L 本地 / -R 远程 / -D 动态 SOCKS，最多 16 条）、登录后自动执行命令（-m）。\n\n· 新增“文件传输（PSCP）”工具卡片与子页：使用内置官方 PSCP 基于 SSH 上传或下载文件/目录，支持密码或 .ppk 私钥、递归目录（-r）、非交互 -batch 与本地文件选择/保存对话框，完成后展示 PSCP 输出与耗时。\n\n· 安装包新增内置官方 64 位 puttygen.exe 与 pscp.exe（Release 0.85，MIT 许可）；扩展输入（含复选框）继续自动记忆，密码不落盘。",
-  "pub_date": "2026-12-20T05:28:50Z",
+  "version": "0.2.360",
+  "notes": "0.2.360 修复 PuTTY 启动参数：终端尺寸改用临时会话、Telnet 不再误传 -pw\n\n· 修复点击「打开 PuTTY」弹出 “unknown option -geometry”：Windows 版 PuTTY 不支持 -geometry（仅 Unix pterm 支持），改为先把终端列数/行数写入临时注册表会话，再以 -load 载入；PuTTY 启动后自动清理临时会话，不污染会话列表。\n\n· 修复 Telnet 填写密码时弹出 “the -pw option can only be used with the SSH protocol”：-pw 现在只对 SSH 生效；密码输入框在 Telnet / Raw / 串口模式下隐藏，Telnet 密码改在 PuTTY 窗口内输入；点击载入已保存会话时自动清空密码框。\n\n· 端口转发规则上限修正为 16 条（原实现第 16 条被误判超限），补充边界单元测试；串口波特率下拉补齐 230400 / 460800 / 921600。\n\n· 已用真实内置 PuTTY / PSCP / PuTTYgen 二进制逐项核验 SSH / Telnet / Raw / 串口、-L/-R/-D 转发、-X/-A、-m 自动命令与终端尺寸。",
+  "pub_date": "2026-12-20T06:06:09Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXZHaXJWdkQ4bVlqZTViRlh6NzNyZlFnNVVHeUNsTG1OUzhORHVrZGR0QXh2Vm5MblBjRFdRenNxMmMzS1YxMzdjQlp4Y1l5OE5zaTd5QkFrTjh6eUFJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzQ0NTE2CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNTlfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNTkKc2I1K0dqenlYdDVxc0tuUkhiV04rdWdLUEhXbzF0MTJ1MmcwMEFMVGNDbHVmaDk4ZTRPZlAzYXhBclA1WG9sd0JrL0xUaXgyZ3FxN0RJck9DcnRyQWc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.359/vqa-workbench-0.2.359-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWt1aWNwSzQ0ZEx1YUs0Wmh1ZGFVblZOV1o5TGFzckQ1Z0k3UkhKSFVCbndVbm1JcExQSG1ZNW0wMzhoODJXRlF6LzZDeGhHSkRtZm96TmZPQmxDQkFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzQ2NzU2CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNjBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNjAKYXVQa1JTVzhmM0pBS2txemFUdTJrSmVIeEQwZFp1aXhIbWg4TUIrZnBoeWFZRGpralBFZElrbkowWDdOaWU3M0ZuamUzaE16alRKbUY5a3VTYkw1QWc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.360/vqa-workbench-0.2.360-setup.exe"
     }
   }
 }
