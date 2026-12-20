@@ -1,11 +1,11 @@
 {
-  "version": "0.2.363",
-  "notes": "0.2.363 拓展工具页的页眉神兽徽记由「白泽」改为「当康」\n\n· 原先「拓展工具」页与「源码录制」页都使用了「白泽」徽记，属于重复；现改为独立徽记「当康」（东山经 · 钦山），各页面徽记不再重复。\n\n· 页眉副标题副文案与页面功能不变。",
-  "pub_date": "2026-12-20T07:13:33Z",
+  "version": "0.2.364",
+  "notes": "0.2.364 拓展工具新增 FTP / SFTP 文件管理\n\n· 拓展工具「探测与诊断」新增「FTP / SFTP 文件管理」卡片：FTP 与 SFTP 协议切换共用一套连接参数与文件列表界面，支持浏览远端目录、进入下级 / 返回上级、上传（可多选文件）、下载、新建目录、重命名与删除（文件 / 空目录）。\n\n· FTP 由纯 Rust 标准库实现（USER / PASS、TYPE I、EPSV / PASV 数据连接、LIST 解析，兼容 Unix 与 DOS 列表格式）；SFTP 使用内置官方 PuTTY 0.85 的 psftp.exe（已校验 SHA256），支持密码或 .ppk 私钥。\n\n· SFTP 首次连接未缓存的主机会自动信任本次主机密钥并在结果中显示 SHA256 指纹，检测到主机密钥变化时立即中止；密码不保存到本地，主机 / 端口 / 用户名 / 私钥路径沿用本地状态保存。\n\n· 列表区分目录与文件，显示大小、修改时间并统计数量；每次操作独立连接、完成后自动刷新列表。单文件传输（目录递归传输可继续使用 PSCP）。",
+  "pub_date": "2026-12-20T07:50:30Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW1rUk41TVBzYmN4MzFIa09GVys0TmtKekh5WmdscHpveXhxT0lXMmE1WEdva1FEU0IvbjlkbldaSEpoV3daZWo5TlkwTWw5VlB6THk1cm9paHlqVGc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzUwODAwCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNjNfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNjMKZGUyQTkwbUhGUEVSb0RORVE1Sm5HRDZTNWRXYllXeHpYRkx5MzkwK1Y3WVFGZXNId2dsdTE2T0krRXR0RDVycm5zMGhYb052bWI0eDNzZ3lIdkp6QWc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.363/vqa-workbench-0.2.363-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXF3bC96MzI2L0llM01EeWVYSWNXSUtLTGhoRVFnNzZXeFFUQ2p3cUtJUzhHY3dOSVkzQXdCaXphQ2dpWkVMV1kwZmpPenRrV0RYOEkraGdJbGxUbXc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzUzMDE3CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNjRfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNjQKOXVCdGl1SjJ2Z0pNM0NYcGxuS1RmN3NtMnY5UW1DVEhOZTRiU1JBS0E0bVMyNTFpMUxRMGgvMXdoVzJMMjNHMGNtL2lQNVFCV1RtK2E4MjYzSDRtQ0E9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.364/vqa-workbench-0.2.364-setup.exe"
     }
   }
 }
