@@ -1,11 +1,11 @@
 {
-  "version": "0.2.360",
-  "notes": "0.2.360 修复 PuTTY 启动参数：终端尺寸改用临时会话、Telnet 不再误传 -pw\n\n· 修复点击「打开 PuTTY」弹出 “unknown option -geometry”：Windows 版 PuTTY 不支持 -geometry（仅 Unix pterm 支持），改为先把终端列数/行数写入临时注册表会话，再以 -load 载入；PuTTY 启动后自动清理临时会话，不污染会话列表。\n\n· 修复 Telnet 填写密码时弹出 “the -pw option can only be used with the SSH protocol”：-pw 现在只对 SSH 生效；密码输入框在 Telnet / Raw / 串口模式下隐藏，Telnet 密码改在 PuTTY 窗口内输入；点击载入已保存会话时自动清空密码框。\n\n· 端口转发规则上限修正为 16 条（原实现第 16 条被误判超限），补充边界单元测试；串口波特率下拉补齐 230400 / 460800 / 921600。\n\n· 已用真实内置 PuTTY / PSCP / PuTTYgen 二进制逐项核验 SSH / Telnet / Raw / 串口、-L/-R/-D 转发、-X/-A、-m 自动命令与终端尺寸。",
-  "pub_date": "2026-12-20T06:06:09Z",
+  "version": "0.2.361",
+  "notes": "0.2.361 工具箱图标统一为矢量图标，核对全部 18 个工具功能与文案\n\n· 工具箱首页 18 张卡片图标由文本符号统一替换为矢量线性图标，28 个图标逐一对应功能（放大镜=IP 查询、@=域名解析、扫描框=MAC 厂商/局域网扫描、盾牌=证书查询、电波=Ping、插头=Telnet、终端窗口=PuTTY、文件上传=PSCP、仪表盘=带宽测试、三节点网络=IP 计算、01=进制转换、尺子=数值转换、电源=WoL 等），消除原先 HTTP/UDP/带宽同符号、扫描类同符号的重复问题，并修复个别字符缺字模糊。\n\n· 搜索框图标同步改为矢量图标；三个分组改为不同色系区分（常用查询铜色、探测与诊断墨绿、计算与设备棕橙）。\n\n· 逐项核对全部 18 个子页入口、标题提示和功能：卡片点击进入子页、Esc/返回回到首页、子页切换均正常；补齐搜索关键词与卡片描述——Ping 标注支持 IPv4 / IPv6，SSH 终端卡片写明 Telnet / Raw / 串口、会话、端口转发、X11 / Agent 转发、自动命令与 PuTTYgen，IP 地址计算补上反掩码（通配符）说明；搜索「反掩码」「puttygen」「ipv6」「串口」均可命中对应工具。\n\n· 文件传输（PSCP）本地文件选择按钮初始文案改为「选择文件…」，与切换方向后的文案保持一致。",
+  "pub_date": "2026-12-20T06:22:26Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWt1aWNwSzQ0ZEx1YUs0Wmh1ZGFVblZOV1o5TGFzckQ1Z0k3UkhKSFVCbndVbm1JcExQSG1ZNW0wMzhoODJXRlF6LzZDeGhHSkRtZm96TmZPQmxDQkFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzQ2NzU2CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNjBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNjAKYXVQa1JTVzhmM0pBS2txemFUdTJrSmVIeEQwZFp1aXhIbWg4TUIrZnBoeWFZRGpralBFZElrbkowWDdOaWU3M0ZuamUzaE16alRKbUY5a3VTYkw1QWc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.360/vqa-workbench-0.2.360-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWdUYkt2RElpNE1rUnh6Q1JoalcxREhvcmJUd01yU24wSG5rRXJ5TUFwektUbGwwa3p1VFhhbWprd2NLYmVIQkpxT1ZYOW5IbkFLTkY1aENkU0xENFFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzQ3NzMyCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNjFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNjEKRVFlRzI0OXNKcis4VFlQQ1ZOTkFvYTUxSkZQc0N2YmtSTmdqV2FQb24xN3J0Q2F3Q0VtS2ErWnNLeE0xMEFydlpkbWE1eFpXL2dJTTJrSnlZT3ZzQXc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.361/vqa-workbench-0.2.361-setup.exe"
     }
   }
 }
