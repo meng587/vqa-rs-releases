@@ -1,11 +1,11 @@
 {
-  "version": "0.2.377",
-  "notes": "0.2.377 异地组网：WireGuard / Tailscale / OpenVPN / ZeroTier 官方安装包随包内置，支持一键离线安装\n\n· 内置客户端：四种组网客户端的官方安装包随安装包内置在 bin\\wan\\（均校验过官方数字签名）：\n  - WireGuard 1.1.1（wireguard-1.1.1.msi）\n  - Tailscale 1.106.6（tailscale-1.106.6.msi）\n  - OpenVPN 2.7.10（openvpn-2.7.10.msi）\n  - ZeroTier One（zerotier.msi）\n· 未检测到客户端时：界面提示内置安装包名称，并给出「安装内置客户端」按钮；管理员权限下通过 msiexec 静默离线安装（无需联网），安装完成后自动重新检测并显示版本；非管理员时明确提示先以管理员身份重启。\n· 启动即装：未安装客户端时直接点「启动组网」，会先自动离线安装内置客户端，再继续按配置启动，无需手动先装客户端。\n· 已安装官方客户端时直接复用，不重复安装；安装失败时回显 msiexec 退出码、日志路径与日志末尾，写入 %TEMP%\\vqa-wan-install-<协议>.log。\n· 安装包新增 4 个内置安装资源（程序体积约 +190MB），前端显示更新：协议栏提示「内置官方安装包，未安装可一键离线安装」。\n· 验证：wan_cmds 10 项单测通过（新增内置包识别与挑选、提示文案测试，并实测仓库 bin\\wan 四个包均可被识别）；前端 tsc + 命令契约检查通过；无头 Chrome 模拟验证「未安装提示 → 安装内置客户端 → 已就绪」以及「未安装直接启动 → 自动安装 → 启动成功」全流程。",
-  "pub_date": "2026-12-21T13:31:18Z",
+  "version": "0.2.378",
+  "notes": "0.2.378 异地组网：Tailscale 改为按需联网下载安装，安装包体积从 292.7 MB 降回约 130 MB\n\n· 体积缩减：Tailscale 官方 amd64 安装包约 164 MB（且几乎不可再压缩），是 0.2.377 安装包变大的唯一原因；改为不随包内置，首次安装时联网下载。\n· 保留内置：WireGuard 1.1.1、OpenVPN 2.7.10、ZeroTier One 三个官方安装包继续随包内置，未安装时仍可一键离线静默安装，完全离线可用。\n· Tailscale 安装流程：未检测到客户端时，面板提供「下载并安装（164 MB）」按钮，并将提示改为联网获取；点击后显示已等待秒数，下载完成后校验 SHA-256（与官方包一致才继续），再调用 msiexec 静默安装，装完自动重新检测版本。安装包缓存在 %TEMP%，校验通过后再次安装可直接复用。\n· 启动即装同样适用：Tailscale 未安装时直接点「启动组网」，会先自动下载并安装，再继续按配置启动；已安装官方客户端的直接复用。\n· 安全性：下载地址固定为 Tailscale 官方源（pkgs.tailscale.com），不接收前端传入的任何 URL；下载文件校验值固化在程序内；非管理员在下载前即被拦截，避免白等 164 MB。\n· 验证：wan_cmds 10 项单测通过（更新内置包识别与提示文案测试，锁定 Tailscale 下载地址/SHA-256 元数据）；前端 tsc 与命令契约检查通过；无头 Chrome 模拟验证 Tailscale「未安装 → 点击下载并安装（显示等待秒数）→ 校验安装完成 → 启动运行」全流程，以及 WireGuard / OpenVPN 内置安装回归。",
+  "pub_date": "2026-12-21T23:49:14Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWlYQjZjVXU0WG1mSE40RE0vR3pRUXlhRzhtNVhsRko3bXlmM2FSOWVxenZzWjBidHlaK1JORG4vdmpENHZES001M0NNZDZJYjZXWDR2N3RFM0JwNEEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODU5ODYyCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNzdfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNzcKVUtBYm42UmtjYUNsTzRCS2dFVzlQSitvMHRxZnRzVjErTnFZV05NSDlBL2dGRld3aHFjY01QTW5SQUtIZ09IOFVMVE1rNzJvZCt0dm9ua01zQnl5Q3c9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.377/vqa-workbench-0.2.377-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW92OUpHMzJNU2FCV2tQU0t2QkQwNUxlbzkvak1iZlZjL2hXenJpbllKMCsxSVlKeUE5ZFpCQWdlUTdDaG9DWFM4cWl6aENrazB2c0Z4eGxldUtqK0FnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODk2OTUxCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNzhfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNzgKZUZzUCtlRjNJOFFCdDM2Q21Pd0tsOGw2T3pvMHJMeXZkaGRTdWNBQ1ZIbnZZWnpQTmp1WW9ZV1pzNE1sMUQxa2N1QzVEczMxUHorcE5uSktXcUtyQWc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.378/vqa-workbench-0.2.378-setup.exe"
     }
   }
 }
