@@ -1,11 +1,11 @@
 {
-  "version": "0.2.375",
-  "notes": "0.2.375 视频分析 · 声道页签：取消响应更及时 + 连续重测不再抢流\n\n· 修复：实时流持续有数据到达时，解码循环原先只在「50ms 没收到数据块」时才检查取消标志，数据源源不断时会拖到本次时长跑完才生效；现在每收到一个数据块也立即检查，点「取消」基本瞬断（探测 / 解码 / 测响度任一阶段均可）。\n· 修复：快速「取消 → 重新分析」或连续切音轨 / 时长时，新任务会先等上一次任务收尾（最多 3 秒）再启动探测，避免新旧 ffprobe / ffmpeg 同时抢同一个流（尤其同一 UDP 端口）导致偶发首帧抓不到或报错。\n· 取消命令在任务已结束收尾时返回 false，语义更准确。\n· 单测增至 14 项全部通过（新增：探测阶段取消应立刻结束，不用等探测超时）；Tauri 命令层编译通过。",
-  "pub_date": "2026-12-21T12:05:01Z",
+  "version": "0.2.376",
+  "notes": "0.2.376 异地组网：EasyTier 页改名，新增 WireGuard / Tailscale / OpenVPN / ZeroTier\n\n· 页面改版：原「EasyTier 组网」更名为「异地组网」，顶部新增协议切换条：EasyTier（内置）｜WireGuard｜Tailscale｜OpenVPN｜ZeroTier，可记忆上次所选协议。\n· 新增四种协议：检测本机已安装的官方客户端（不随包分发），支持保存参数、启动 / 停止、2 秒轮询状态、连接详情表、实时日志与复制；未安装时给出安装提示，非管理员时顶部提示提权。\n  - WireGuard：读取 .conf，按文件名为隧道名安装 / 卸载 WireGuard 隧道服务，展示接口地址、对端、允许路由、DNS、Keepalive 等。\n  - Tailscale：调用 tailscale.exe up / down / status --json，支持 Auth Key、主机名、出口节点、宣告 / 接受子网路由，展示虚拟 IP 与对等节点在线数。\n  - OpenVPN：以子进程运行 openvpn.exe --config，支持账号密码文件，实时抓取日志并在启动失败时回显错误。\n  - ZeroTier：通过 zerotier-cli 加入 / 退出网络（16 位十六进制网络 ID），展示节点 ID、服务状态与各网络连接情况。\n· 安全与边界：Web 端继续拒绝 easytier_ 与 wan_ 前缀命令；启动 / 停止前校验管理员权限；配置校验覆盖隧道名、路由前缀（IPv4 ≤ 32 / IPv6 ≤ 128）、网络 ID 等。\n· 同步更新：侧栏导航、页面标题、设置页说明、AI 工具说明统一改为「异地组网（EasyTier）」。\n· 单测：wan_cmds 新增 9 项全部通过，vqa-tauri 全量 263 项通过（link_blast 限速测试在并发负载下偶发超时，单独重跑通过）；前端 tsc + 命令契约检查通过；无头 Chrome 模拟五种协议面板切换、保存、启停、非管理员提示、客户端缺失提示全部通过。",
+  "pub_date": "2026-12-21T12:32:27Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXFvVUlNM3lwcXFHQjFGeEU3QU40VEpTTnVsaWU3ZW5iSEsySzNJTkF2UDNLeXdNbGJCV0lMa0h5eE9vY1lKTk5UNzBGak8xd0thWDZodXlOdFJ4WEE0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODU0Njg3CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNzVfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNzUKTVhqRDBnbXlKenRFSzRjT1F2YzduRXdVUWFYYlQwL2duK3drZC9HOG5pOG5uUmgvNWhuSnpIa2ZRRzd3aWZyOFovZ1lDL2tVbVlUOWlKZnJ6U0hlQ2c9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.375/vqa-workbench-0.2.375-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXBROGlETmozaFUybUNKakV1MU9yUFJ3ZzJLbEpiUzVOdWpsZGZaa0ErT205VTVzK2ZXd2ZXZDZJaGhCd2o5eWxxaldiaStDZUJqTlNNdHlrNFBLRmd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODU2MzMzCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNzZfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNzYKQjBrS0RIdXpiVEo4SnBNVGIrQjhlWTVOUXZmKzRWYjdUMVhkMXdzMk4vNFQyNkJZc3pVcGt4dCtieTNISnhYTzl1L2J2SU5VRDVpNDB4dy9Bd0U4REE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.376/vqa-workbench-0.2.376-setup.exe"
     }
   }
 }
