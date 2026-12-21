@@ -1,11 +1,11 @@
 {
-  "version": "0.2.365",
-  "notes": "0.2.365 拓展工具 · IP 查询升级：多源聚合 + 风控评估 + 本机泄露检测\n\n· 归属地、运营商、ASN、时区、经纬度改由 6 个公开数据源（ip-api.com / ipwho.is / ip.sb / ipinfo.io / ipapi.is / proxycheck.io）并行查询后多数表决：只有严格过半的结论才会输出，没形成多数的字段留空而不是硬给一个；每个字段的支持票数写进一致性摘要（如 6/6 源响应成功 · 国家 6/6 · 城市 4/6 · ASN 6/6）。\n\n· 源间分歧逐条列在「多源分歧 / 提示」里，例如某 IP 5 个源判为香港、1 个源判为巴西时，会明确标出分歧和各源票数；经纬度按 1.5° 聚类取一致簇均值并注明簇内源数。新增「多源比对」表格，列出每个数据源的原始归属地、运营商、ASN、风险标记、风险分与耗时，失败源显示原因。\n\n· 新增「风控评估」卡片：综合 ip-api.com 的 proxy / hosting / mobile 标记与 proxycheck.io 的代理类型（VPN / Tor / Business 等）和风险分（0-100），给出高 / 中 / 低三档风险等级与风险标签（Tor 出口节点、代理/VPN、机房/托管 IP、移动网络）；两源结论矛盾时在卡片下方给出说明（如 8.8.8.8 被 ip-api 标为代理但 proxycheck 判为 Business 风险分 0）。\n\n· 新增「本机泄露检测」卡片：检测本机 IPv4 出口、IPv6 出口（强制 IPv6 源地址请求独立探测，无 IPv6 连通性时明确说明不构成绕过泄露）、系统 DNS 服务器及其归属地 / 运营商（Windows 读取 ipconfig /all 活动适配器 DNS），并通过 WebRTC STUN 采集浏览器公网候选地址与出口 IP 比对；逐项给出正常 / 提示 / 风险结论，DNS 归属地与出口地区不一致时提示可能存在 DNS 泄露。留空查询本机公网 IP 时自动执行一次泄露检测，也可点击「检测本机泄露」单独运行。\n\n· 内网 / 保留地址（10.x、192.168.x、127.x、100.64.x、fc00::/7 等）改为本地直接判定，不再调用公网数据源，也不展示风控与多源比对卡片。",
-  "pub_date": "2026-12-21T00:09:03Z",
+  "version": "0.2.366",
+  "notes": "0.2.366 拓展工具 · 带宽测试：链路打流支持多线程并发\n\n· 「链路打流」新增「并发线程」选项（1 / 2 / 4 / 8 / 16，默认 4）：发送方每个线程各自绑定一个独立 UDP 套接字（同网卡、系统分配临时端口）并发全速发包，绕开单线程每秒包数瓶颈；接收方多线程共享同一个监听套接字并发接收。两端各自设置线程数即可。\n\n· 实测（本机回环、1472 字节载荷）：1 线程 2.65 Gbps → 2 线程 4.01 Gbps → 4 线程 6.39 Gbps → 8 线程 9.32 Gbps → 16 线程 9.55 Gbps，千兆 / 2.5G 链路用默认 4 线程即可跑满，万兆建议 8–16 线程。\n\n· 状态栏进度提示与完成摘要会显示本次使用的线程数；打流状态快照新增 threads 字段，旧参数缺省按 1 线程处理，保持兼容。",
+  "pub_date": "2026-12-21T00:47:58Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXFIRFpGOFNsN1hGSkJNcmw0dU9JTEtxOG5GMUJVd3BCWjdXWVJOb2Y2bFdLbDFoaGtVZGVWN29XbHRFQ0d3MkNoN0lBOFlyVVR6SEpuZkdFSFNxcmc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODExNzI5CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNjVfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNjUKL2h6L3gvU2dDMWUzQ1p5N1ltcUxXeVk3eThQNExHSnkrOGpMaVh0UUhBbWJnZjZIcm0yNGdRWVhPOG5iWldJUjNuamxSTmNISFYzb1h4YzFLNFhjQmc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.365/vqa-workbench-0.2.365-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWxyNFh1YUJjYThxV1ZNUC9yNWJxY3FkbHAzYVlJb1lMR2lZbVZyQTloNjVSZnhWRFJBUDNlcFNqSGhObC9zQ2dCRDJORzdkYTlaWGF3YXdaSGdmSGdnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODE0MDY0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNjZfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNjYKOXNSYzYzbzFLaUhyTytxSDlVNmtJYlRUYW5xUjl1MXU5ZFdKN1VNbk1LdHJnOHlIYVBhaDNVbFNuMlFmdVY2anpiMzJpbEh0WjRHdFNTRFc2YVpwREE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.366/vqa-workbench-0.2.366-setup.exe"
     }
   }
 }
