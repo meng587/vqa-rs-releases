@@ -1,11 +1,11 @@
 {
-  "version": "0.2.364",
-  "notes": "0.2.364 拓展工具新增 FTP / SFTP 文件管理\n\n· 拓展工具「探测与诊断」新增「FTP / SFTP 文件管理」卡片：FTP 与 SFTP 协议切换共用一套连接参数与文件列表界面，支持浏览远端目录、进入下级 / 返回上级、上传（可多选文件）、下载、新建目录、重命名与删除（文件 / 空目录）。\n\n· FTP 由纯 Rust 标准库实现（USER / PASS、TYPE I、EPSV / PASV 数据连接、LIST 解析，兼容 Unix 与 DOS 列表格式）；SFTP 使用内置官方 PuTTY 0.85 的 psftp.exe（已校验 SHA256），支持密码或 .ppk 私钥。\n\n· SFTP 首次连接未缓存的主机会自动信任本次主机密钥并在结果中显示 SHA256 指纹，检测到主机密钥变化时立即中止；密码不保存到本地，主机 / 端口 / 用户名 / 私钥路径沿用本地状态保存。\n\n· 列表区分目录与文件，显示大小、修改时间并统计数量；每次操作独立连接、完成后自动刷新列表。单文件传输（目录递归传输可继续使用 PSCP）。",
-  "pub_date": "2026-12-20T07:50:30Z",
+  "version": "0.2.365",
+  "notes": "0.2.365 拓展工具 · IP 查询升级：多源聚合 + 风控评估 + 本机泄露检测\n\n· 归属地、运营商、ASN、时区、经纬度改由 6 个公开数据源（ip-api.com / ipwho.is / ip.sb / ipinfo.io / ipapi.is / proxycheck.io）并行查询后多数表决：只有严格过半的结论才会输出，没形成多数的字段留空而不是硬给一个；每个字段的支持票数写进一致性摘要（如 6/6 源响应成功 · 国家 6/6 · 城市 4/6 · ASN 6/6）。\n\n· 源间分歧逐条列在「多源分歧 / 提示」里，例如某 IP 5 个源判为香港、1 个源判为巴西时，会明确标出分歧和各源票数；经纬度按 1.5° 聚类取一致簇均值并注明簇内源数。新增「多源比对」表格，列出每个数据源的原始归属地、运营商、ASN、风险标记、风险分与耗时，失败源显示原因。\n\n· 新增「风控评估」卡片：综合 ip-api.com 的 proxy / hosting / mobile 标记与 proxycheck.io 的代理类型（VPN / Tor / Business 等）和风险分（0-100），给出高 / 中 / 低三档风险等级与风险标签（Tor 出口节点、代理/VPN、机房/托管 IP、移动网络）；两源结论矛盾时在卡片下方给出说明（如 8.8.8.8 被 ip-api 标为代理但 proxycheck 判为 Business 风险分 0）。\n\n· 新增「本机泄露检测」卡片：检测本机 IPv4 出口、IPv6 出口（强制 IPv6 源地址请求独立探测，无 IPv6 连通性时明确说明不构成绕过泄露）、系统 DNS 服务器及其归属地 / 运营商（Windows 读取 ipconfig /all 活动适配器 DNS），并通过 WebRTC STUN 采集浏览器公网候选地址与出口 IP 比对；逐项给出正常 / 提示 / 风险结论，DNS 归属地与出口地区不一致时提示可能存在 DNS 泄露。留空查询本机公网 IP 时自动执行一次泄露检测，也可点击「检测本机泄露」单独运行。\n\n· 内网 / 保留地址（10.x、192.168.x、127.x、100.64.x、fc00::/7 等）改为本地直接判定，不再调用公网数据源，也不展示风控与多源比对卡片。",
+  "pub_date": "2026-12-21T00:09:03Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXF3bC96MzI2L0llM01EeWVYSWNXSUtLTGhoRVFnNzZXeFFUQ2p3cUtJUzhHY3dOSVkzQXdCaXphQ2dpWkVMV1kwZmpPenRrV0RYOEkraGdJbGxUbXc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzUzMDE3CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNjRfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNjQKOXVCdGl1SjJ2Z0pNM0NYcGxuS1RmN3NtMnY5UW1DVEhOZTRiU1JBS0E0bVMyNTFpMUxRMGgvMXdoVzJMMjNHMGNtL2lQNVFCV1RtK2E4MjYzSDRtQ0E9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.364/vqa-workbench-0.2.364-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXFIRFpGOFNsN1hGSkJNcmw0dU9JTEtxOG5GMUJVd3BCWjdXWVJOb2Y2bFdLbDFoaGtVZGVWN29XbHRFQ0d3MkNoN0lBOFlyVVR6SEpuZkdFSFNxcmc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODExNzI5CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNjVfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNjUKL2h6L3gvU2dDMWUzQ1p5N1ltcUxXeVk3eThQNExHSnkrOGpMaVh0UUhBbWJnZjZIcm0yNGdRWVhPOG5iWldJUjNuamxSTmNISFYzb1h4YzFLNFhjQmc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.365/vqa-workbench-0.2.365-setup.exe"
     }
   }
 }
