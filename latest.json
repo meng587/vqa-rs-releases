@@ -1,11 +1,11 @@
 {
-  "version": "0.2.376",
-  "notes": "0.2.376 异地组网：EasyTier 页改名，新增 WireGuard / Tailscale / OpenVPN / ZeroTier\n\n· 页面改版：原「EasyTier 组网」更名为「异地组网」，顶部新增协议切换条：EasyTier（内置）｜WireGuard｜Tailscale｜OpenVPN｜ZeroTier，可记忆上次所选协议。\n· 新增四种协议：检测本机已安装的官方客户端（不随包分发），支持保存参数、启动 / 停止、2 秒轮询状态、连接详情表、实时日志与复制；未安装时给出安装提示，非管理员时顶部提示提权。\n  - WireGuard：读取 .conf，按文件名为隧道名安装 / 卸载 WireGuard 隧道服务，展示接口地址、对端、允许路由、DNS、Keepalive 等。\n  - Tailscale：调用 tailscale.exe up / down / status --json，支持 Auth Key、主机名、出口节点、宣告 / 接受子网路由，展示虚拟 IP 与对等节点在线数。\n  - OpenVPN：以子进程运行 openvpn.exe --config，支持账号密码文件，实时抓取日志并在启动失败时回显错误。\n  - ZeroTier：通过 zerotier-cli 加入 / 退出网络（16 位十六进制网络 ID），展示节点 ID、服务状态与各网络连接情况。\n· 安全与边界：Web 端继续拒绝 easytier_ 与 wan_ 前缀命令；启动 / 停止前校验管理员权限；配置校验覆盖隧道名、路由前缀（IPv4 ≤ 32 / IPv6 ≤ 128）、网络 ID 等。\n· 同步更新：侧栏导航、页面标题、设置页说明、AI 工具说明统一改为「异地组网（EasyTier）」。\n· 单测：wan_cmds 新增 9 项全部通过，vqa-tauri 全量 263 项通过（link_blast 限速测试在并发负载下偶发超时，单独重跑通过）；前端 tsc + 命令契约检查通过；无头 Chrome 模拟五种协议面板切换、保存、启停、非管理员提示、客户端缺失提示全部通过。",
-  "pub_date": "2026-12-21T12:32:27Z",
+  "version": "0.2.377",
+  "notes": "0.2.377 异地组网：WireGuard / Tailscale / OpenVPN / ZeroTier 官方安装包随包内置，支持一键离线安装\n\n· 内置客户端：四种组网客户端的官方安装包随安装包内置在 bin\\wan\\（均校验过官方数字签名）：\n  - WireGuard 1.1.1（wireguard-1.1.1.msi）\n  - Tailscale 1.106.6（tailscale-1.106.6.msi）\n  - OpenVPN 2.7.10（openvpn-2.7.10.msi）\n  - ZeroTier One（zerotier.msi）\n· 未检测到客户端时：界面提示内置安装包名称，并给出「安装内置客户端」按钮；管理员权限下通过 msiexec 静默离线安装（无需联网），安装完成后自动重新检测并显示版本；非管理员时明确提示先以管理员身份重启。\n· 启动即装：未安装客户端时直接点「启动组网」，会先自动离线安装内置客户端，再继续按配置启动，无需手动先装客户端。\n· 已安装官方客户端时直接复用，不重复安装；安装失败时回显 msiexec 退出码、日志路径与日志末尾，写入 %TEMP%\\vqa-wan-install-<协议>.log。\n· 安装包新增 4 个内置安装资源（程序体积约 +190MB），前端显示更新：协议栏提示「内置官方安装包，未安装可一键离线安装」。\n· 验证：wan_cmds 10 项单测通过（新增内置包识别与挑选、提示文案测试，并实测仓库 bin\\wan 四个包均可被识别）；前端 tsc + 命令契约检查通过；无头 Chrome 模拟验证「未安装提示 → 安装内置客户端 → 已就绪」以及「未安装直接启动 → 自动安装 → 启动成功」全流程。",
+  "pub_date": "2026-12-21T13:31:18Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXBROGlETmozaFUybUNKakV1MU9yUFJ3ZzJLbEpiUzVOdWpsZGZaa0ErT205VTVzK2ZXd2ZXZDZJaGhCd2o5eWxxaldiaStDZUJqTlNNdHlrNFBLRmd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODU2MzMzCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNzZfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNzYKQjBrS0RIdXpiVEo4SnBNVGIrQjhlWTVOUXZmKzRWYjdUMVhkMXdzMk4vNFQyNkJZc3pVcGt4dCtieTNISnhYTzl1L2J2SU5VRDVpNDB4dy9Bd0U4REE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.376/vqa-workbench-0.2.376-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWlYQjZjVXU0WG1mSE40RE0vR3pRUXlhRzhtNVhsRko3bXlmM2FSOWVxenZzWjBidHlaK1JORG4vdmpENHZES001M0NNZDZJYjZXWDR2N3RFM0JwNEEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODU5ODYyCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNzdfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNzcKVUtBYm42UmtjYUNsTzRCS2dFVzlQSitvMHRxZnRzVjErTnFZV05NSDlBL2dGRld3aHFjY01QTW5SQUtIZ09IOFVMVE1rNzJvZCt0dm9ua01zQnl5Q3c9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.377/vqa-workbench-0.2.377-setup.exe"
     }
   }
 }
