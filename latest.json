@@ -1,11 +1,11 @@
 {
-  "version": "0.2.372",
-  "notes": "0.2.372 视频分析：新增「声道」页签，按声道体检音频\n\n· 视频分析页新增「声道」页签（概览 / 流结构 / … / 码率 之后）：对当前扫描来源（TS 文件或组播 / 单播流）用 ffmpeg 解码一段音频（默认 10 秒，可选 5 / 10 / 15 / 30 / 60 秒），按声道逐一实测并给出结论。\n· 各声道电平：RMS 电平 / 峰值电平（dBFS，带电平条）、静音占比（100ms 窗 RMS < -60 dBFS）、削波采样数与占比（|采样| ≥ 0.999）、直流偏移。\n· 异常检出：某声道无信号（未接 / 未编码 / 映射丢失）、削波、左 / 右声道反相（相关系数 ≤ -0.5，接线极性反或编码相位错）、左 / 右几乎完全相同（≥ 0.995，疑似单声道复制伪立体声）、左右声道电平差 ≥ 6 dB；多声道源（5.1 / 7.1 等）同时给出声道对相关性并标出反相 / 重复映射。\n· 响度：按 EBU R128 测整段综合响度（LUFS）、响度范围（LRA）与真峰值（dBTP），过响 / 过轻 / 真峰值接近满刻度会提示。\n· 支持多音轨来源切换音轨分析；结果带「正常 / 需关注 / 存在异常」总结论与逐条发现项。Web 端不可用，请在桌面端使用。",
-  "pub_date": "2026-12-21T06:33:19Z",
+  "version": "0.2.373",
+  "notes": "0.2.373 视频分析 · 声道页签：修复网络源（UDP / RTP 单播流）测不到响度的问题\n\n· 问题：声道分析对网络直播源同时起两路 ffmpeg——一路解 PCM 测电平/声道相关，一路跑 ebur128 测响度——两路都要连同一个组播/单播地址。单播流上下两路会抢同一个本地端口，其中一路收不到数据，导致「响度（EBU R128）」三项（综合响度 / 真峰值 / 响度范围）在网络源上显示「未测到响度」。本地文件不受影响。\n· 修复：网络源只建立一次连接，解码 PCM 时顺手落一份临时 f32le 文件，解码结束后对临时文件跑 ebur128（用完即删），响度结果与本地文件一致；本地文件仍保持两路并行，速度不变。\n· 顺手把读取音轨探测的超时从 8 秒放宽到 12 秒（实测活跃流的 ffprobe 默认探测约 5 秒，留出组播加入余量）；「分析中」提示补充耗时说明：本地约 时长 + 2 秒，网络源约 时长 + 6 秒。\n· 新增单测「raw f32le 临时文件测响度」，与原有 9 项声道单测共 10 项全部通过。",
+  "pub_date": "2026-12-21T07:07:03Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWg0WklsWjNIalNzWk5ucUd3WE9RVFA0bC96RjFxUUZPS3NBSTZIdWovTEhycTc1dVd6dTh5WDNsWEErMVc3S3Z6bFlXNU00aVUxRytyclBZMWI3bFFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODM0Nzg1CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNzJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNzIKL0REanF2WFRDWTlyL0ptRlNNTG9jU0JPR2xPODRuZW1yZW9OSXljY0ZNUFlkRVFUZTBKcjRveW0xdVpYWnllbUdLZFZDL29mWmo2QU55Mm82anhEQWc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.372/vqa-workbench-0.2.372-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW9UREl2eFVlQkcxWHF4ZkU5TFJBMlRjTTNNZ0N4Y2pYbFRhRkppQVR4Z2NwRjdWNEtDQ0FoUmRhUzRNbGJSMTNaU2l2cm9uQUpQckQyck54NUoreUE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODM2ODA5CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNzNfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNzMKUWozWXdXNTBsUmpSUElodTEwVk4vQ3h2eXBJZUg3UFNKaEhxd2xiZFcvRG8xOTFnRm0wOGRndVpRSmVCTU5MUGVNQkdQTVFUU0NkeW9KWllBTS9GQ2c9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.373/vqa-workbench-0.2.373-setup.exe"
     }
   }
 }
