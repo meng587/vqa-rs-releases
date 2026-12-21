@@ -1,11 +1,11 @@
 {
-  "version": "0.2.371",
-  "notes": "0.2.371 拓展工具 · 链路打流：新增「清空」按钮，方便重新测试\n\n· 链路打流表单「开始打流」旁新增「清空」按钮：一键清空上一轮的平均速率、带宽使用率、已发送 / 已接收字节、包数、用时、丢包估算、时延抖动、乱序 / 重复与实时速率曲线，恢复初始提示，便于重新测试。\n\n· 打流进行中「清空」按钮置灰禁用（需先停止打流）；点「开始打流 / 开始监听」时仍会自动清零上一轮结果。",
-  "pub_date": "2026-12-21T03:20:29Z",
+  "version": "0.2.372",
+  "notes": "0.2.372 视频分析：新增「声道」页签，按声道体检音频\n\n· 视频分析页新增「声道」页签（概览 / 流结构 / … / 码率 之后）：对当前扫描来源（TS 文件或组播 / 单播流）用 ffmpeg 解码一段音频（默认 10 秒，可选 5 / 10 / 15 / 30 / 60 秒），按声道逐一实测并给出结论。\n· 各声道电平：RMS 电平 / 峰值电平（dBFS，带电平条）、静音占比（100ms 窗 RMS < -60 dBFS）、削波采样数与占比（|采样| ≥ 0.999）、直流偏移。\n· 异常检出：某声道无信号（未接 / 未编码 / 映射丢失）、削波、左 / 右声道反相（相关系数 ≤ -0.5，接线极性反或编码相位错）、左 / 右几乎完全相同（≥ 0.995，疑似单声道复制伪立体声）、左右声道电平差 ≥ 6 dB；多声道源（5.1 / 7.1 等）同时给出声道对相关性并标出反相 / 重复映射。\n· 响度：按 EBU R128 测整段综合响度（LUFS）、响度范围（LRA）与真峰值（dBTP），过响 / 过轻 / 真峰值接近满刻度会提示。\n· 支持多音轨来源切换音轨分析；结果带「正常 / 需关注 / 存在异常」总结论与逐条发现项。Web 端不可用，请在桌面端使用。",
+  "pub_date": "2026-12-21T06:33:19Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXZ4Z2hLRC9hRkxQT2lxczR6d2REZ05uWGYrWTRrSlA1TVJWdXRnb1dSS0RpVk5sMnBPeEhocGt3M1grMHJDa2l6Z2V6S1pkUXBsYzVhNXZmaXFoZVFJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODIzMjE1CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNzFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNzEKYVpoOUpRdVZkNXczZ0RaL0lxQjAzcitieGdrOFQxVTUwREtyNld2dUo0U0c5U0huTlBPVGN4Y2g1VHcxc0NzWWhxYXFITy9uV2xqKzlpWU5VaVh0REE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.371/vqa-workbench-0.2.371-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWg0WklsWjNIalNzWk5ucUd3WE9RVFA0bC96RjFxUUZPS3NBSTZIdWovTEhycTc1dVd6dTh5WDNsWEErMVc3S3Z6bFlXNU00aVUxRytyclBZMWI3bFFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODM0Nzg1CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNzJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNzIKL0REanF2WFRDWTlyL0ptRlNNTG9jU0JPR2xPODRuZW1yZW9OSXljY0ZNUFlkRVFUZTBKcjRveW0xdVpYWnllbUdLZFZDL29mWmo2QU55Mm82anhEQWc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.372/vqa-workbench-0.2.372-setup.exe"
     }
   }
 }
