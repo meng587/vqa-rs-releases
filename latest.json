@@ -1,11 +1,11 @@
 {
-  "version": "0.2.366",
-  "notes": "0.2.366 拓展工具 · 带宽测试：链路打流支持多线程并发\n\n· 「链路打流」新增「并发线程」选项（1 / 2 / 4 / 8 / 16，默认 4）：发送方每个线程各自绑定一个独立 UDP 套接字（同网卡、系统分配临时端口）并发全速发包，绕开单线程每秒包数瓶颈；接收方多线程共享同一个监听套接字并发接收。两端各自设置线程数即可。\n\n· 实测（本机回环、1472 字节载荷）：1 线程 2.65 Gbps → 2 线程 4.01 Gbps → 4 线程 6.39 Gbps → 8 线程 9.32 Gbps → 16 线程 9.55 Gbps，千兆 / 2.5G 链路用默认 4 线程即可跑满，万兆建议 8–16 线程。\n\n· 状态栏进度提示与完成摘要会显示本次使用的线程数；打流状态快照新增 threads 字段，旧参数缺省按 1 线程处理，保持兼容。",
-  "pub_date": "2026-12-21T00:47:58Z",
+  "version": "0.2.367",
+  "notes": "0.2.367 拓展工具 · 带宽测试：修复链路打流发送方与接收方结果对不上\n\n· 接收方计时口径修正：以前接收方从自己点「开始监听」起按固定秒数截断，等发送方开工的空闲时间也被算进平均速率，还可能先于发送方结束而丢掉尾部流量；现在从收到第一个包开始计时、到最后一个包为止，流量停止约 1 秒后自动结束并出结果（中途仍可手动停止），接收方界面不再显示无意义的「时长」。\n\n· 带宽使用率统一口径：两端都按「载荷 + 以太网 14 + IPv4 20 + UDP 8 字节封装」折算线速，不再读取网卡硬件计数器（它包含该网卡上的其他流量且有采样滞后，是两端使用率对不上的原因之一）。\n\n· 新增接收方「丢包估算」：发送方在每包前 4 字节写入「线程号 + 序号」，接收方据此推算对端共发了多少包、自己漏收多少包，界面直接显示「丢包数（丢包率）」并在完成摘要里说明；两端速率之差就是这部分 UDP 丢包（UDP 不重传，发送方统计的是已交给网卡的流量）。\n\n· 回环实测：发送 3008.0 Mbps / 接收 3009.0 Mbps、丢包 0（接收方提前 3 秒开始监听），两端一致。",
+  "pub_date": "2026-12-21T01:21:42Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWxyNFh1YUJjYThxV1ZNUC9yNWJxY3FkbHAzYVlJb1lMR2lZbVZyQTloNjVSZnhWRFJBUDNlcFNqSGhObC9zQ2dCRDJORzdkYTlaWGF3YXdaSGdmSGdnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODE0MDY0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNjZfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNjYKOXNSYzYzbzFLaUhyTytxSDlVNmtJYlRUYW5xUjl1MXU5ZFdKN1VNbk1LdHJnOHlIYVBhaDNVbFNuMlFmdVY2anpiMzJpbEh0WjRHdFNTRFc2YVpwREE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.366/vqa-workbench-0.2.366-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW9LWGpQWVF4RStIVlBWS0oyRTh3S3FDMkQ0bEtIQ0k3b3M1TmM2VnUzR2RhVWVyZEZHZkNNRHEvZzh4bk12RTFzWloreDJScjRTdHdxZElrNmlzWlFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODE2MTAwCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNjdfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNjcKcFNjMWkrVytXREFCL0drT2NFQ1o3Tit6YjNsUzQxUEN2NUhBMlowcXlNWi84SkVPZE9WM1RHN0hEWHdJVVNId0xoMXFwenV1UGZwODRYVkpjU25SQUE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.367/vqa-workbench-0.2.367-setup.exe"
     }
   }
 }
