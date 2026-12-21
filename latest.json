@@ -1,11 +1,11 @@
 {
-  "version": "0.2.368",
-  "notes": "0.2.368 拓展工具 · 带宽测试：测速时长上限放宽\n\n· 「链路打流」发送方时长选项从 5/10/15/30 秒扩展为 5/10/15/30/60/120/300/600 秒（最长 10 分钟），后端上限由 120 秒放宽到 3600 秒；接收方不再按发送方的时长截断，流量停止约 1 秒后照常自动收尾，发送方跑几分钟也能完整收完。\n\n· 「下载测速」时长选项从 5/10/15/30 秒扩展为 5/10/15/30/60/120/300 秒（最长 5 分钟），后端上限由 60 秒放宽到 3600 秒。",
-  "pub_date": "2026-12-21T01:38:34Z",
+  "version": "0.2.369",
+  "notes": "0.2.369 拓展工具 · 带宽测试：去掉「下载测速」\n\n· 按需求移除带宽测试页的「下载测速」卡片（测速地址 / 时长 / 平均速率等），以及对应的后端命令 net_speed_test、net_speed_cancel；拓展工具入口卡片文案同步改为「链路打流 · 丢包估算 · 码率换算」。\n\n· 带宽测试页保留「链路打流」（多线程 UDP 收发、带宽使用率、丢包估算）与「码率 → 带宽 / 存储换算」两部分。",
+  "pub_date": "2026-12-21T02:08:57Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWlHOFVuaUxMZjdWL0Q0U1JaZFFUcEVVSmduRDFVNlBoZklSYkovNk1oQko0NXBSVWg3QnhiV2NHWG9GY3ZPdmRkL2x5TmhzSnhrclVkWDM3YUdIYVFvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODE3MTAwCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNjhfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNjgKTXJidGFza3VZZmpzcDYzOHY0WGFXWDRGYURxK2NQOXJqcmdGTmN4RXhBa2RwQnFlQVd3UUYxQmxqRnpkRDdKY0l5SWdPOHM5RElvdUZRVmw4b2lSREE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.368/vqa-workbench-0.2.368-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXZ5NGhsZTJUYTV1V3dFOTNrbk5kZysrRWMyU1JDK25PK3V3MnkvTGlwRG1YY0hOWFZJaXJmU1RlRldBblE5dmFuczZlTzVSZ0cxQVNscXpPWnBZa3drPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODE4OTI0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNjlfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNjkKUXowUEhPeVduQUUrK3p5WXlCMzYzdCtnSjYxS3dUa3pPL3dqMTIzQlVxY25hTFc2NUdZSjZqcjRKUUFHbWo1Z3dUbGxpVnBCMGtycmMydWtlbjVFQWc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.369/vqa-workbench-0.2.369-setup.exe"
     }
   }
 }
