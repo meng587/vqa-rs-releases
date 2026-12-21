@@ -1,11 +1,11 @@
 {
-  "version": "0.2.370",
-  "notes": "0.2.370 拓展工具 · 带宽测试：链路打流三项优化（实时速率曲线 / 限速打流 / 抖动与乱序统计）\n\n· 实时速率曲线：打流过程中每秒采样一次，状态区实时绘制速率折线（带量程网格与峰值显示），发送方与接收方均可查看，结束后保留完整曲线，便于观察速率波动、丢包与拥塞。\n\n· 限速打流：发送方新增「限速（Mbps，载荷口径）」输入，填目标速率后各发送线程按固定间隔匀速发包（所有线程合计、不累积突发）；填 0 或不填为不限速全速发送。回环实测目标 100 Mbps 时实际 99.98 Mbps。\n\n· 接收方新增「时延抖动」与「乱序 / 重复」统计：发送方在每个包内写入发送时间戳，接收方按 RFC 3550 平滑算法计算时延抖动（毫秒），并统计序号落后于已见最大序号或重复到达的包数及占比；完成摘要同步显示限速目标、抖动与乱序。\n\n· 沿用两端统一口径：接收方从首包到末包计时、流量停止约 1.2 秒自动收尾，丢包估算按包序号推算，发送 / 接收平均速率保持一致。",
-  "pub_date": "2026-12-21T02:29:38Z",
+  "version": "0.2.371",
+  "notes": "0.2.371 拓展工具 · 链路打流：新增「清空」按钮，方便重新测试\n\n· 链路打流表单「开始打流」旁新增「清空」按钮：一键清空上一轮的平均速率、带宽使用率、已发送 / 已接收字节、包数、用时、丢包估算、时延抖动、乱序 / 重复与实时速率曲线，恢复初始提示，便于重新测试。\n\n· 打流进行中「清空」按钮置灰禁用（需先停止打流）；点「开始打流 / 开始监听」时仍会自动清零上一轮结果。",
+  "pub_date": "2026-12-21T03:20:29Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXRZdlc5Ym5hVDY3dW5oV01RRFhiM2ZyNEZEMElXWnFLQUtNdXIxS3ZoKzd4Z3UyQmd5cHpLN283aDhhU041YVFvSXNScUNBZ1owbWZTTjAxVks4cXdVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODIwMTY0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNzBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNzAKd05wVVBZV3FvbEhzcHowcDhlUFhFakhxM0ZVbFk2elZsMHRFc3BHcTR1WE1tRlJpdExiY3c0M1g4ZllIekhrVzk3WU5mRWZQcWp3VnpaYWhqT0VQQlE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.370/vqa-workbench-0.2.370-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXZ4Z2hLRC9hRkxQT2lxczR6d2REZ05uWGYrWTRrSlA1TVJWdXRnb1dSS0RpVk5sMnBPeEhocGt3M1grMHJDa2l6Z2V6S1pkUXBsYzVhNXZmaXFoZVFJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODIzMjE1CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNzFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNzEKYVpoOUpRdVZkNXczZ0RaL0lxQjAzcitieGdrOFQxVTUwREtyNld2dUo0U0c5U0huTlBPVGN4Y2g1VHcxc0NzWWhxYXFITy9uV2xqKzlpWU5VaVh0REE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.371/vqa-workbench-0.2.371-setup.exe"
     }
   }
 }
