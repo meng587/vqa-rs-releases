@@ -1,11 +1,11 @@
 {
-  "version": "0.2.373",
-  "notes": "0.2.373 视频分析 · 声道页签：修复网络源（UDP / RTP 单播流）测不到响度的问题\n\n· 问题：声道分析对网络直播源同时起两路 ffmpeg——一路解 PCM 测电平/声道相关，一路跑 ebur128 测响度——两路都要连同一个组播/单播地址。单播流上下两路会抢同一个本地端口，其中一路收不到数据，导致「响度（EBU R128）」三项（综合响度 / 真峰值 / 响度范围）在网络源上显示「未测到响度」。本地文件不受影响。\n· 修复：网络源只建立一次连接，解码 PCM 时顺手落一份临时 f32le 文件，解码结束后对临时文件跑 ebur128（用完即删），响度结果与本地文件一致；本地文件仍保持两路并行，速度不变。\n· 顺手把读取音轨探测的超时从 8 秒放宽到 12 秒（实测活跃流的 ffprobe 默认探测约 5 秒，留出组播加入余量）；「分析中」提示补充耗时说明：本地约 时长 + 2 秒，网络源约 时长 + 6 秒。\n· 新增单测「raw f32le 临时文件测响度」，与原有 9 项声道单测共 10 项全部通过。",
-  "pub_date": "2026-12-21T07:07:03Z",
+  "version": "0.2.374",
+  "notes": "0.2.374 视频分析 · 声道页签：分析中可取消 + 判定门限透明化\n\n· 取消：分析进行中（探测音轨 / 解码 / 测响度）可点「取消」立即中止——后台结束 ffprobe / ffmpeg 子进程、删除网络源临时 PCM 文件，界面马上恢复并可重新分析；取消后不会自动重跑，需要时点「重新分析」或改音轨 / 时长。新扫描、切音轨 / 时长或开始新一次分析时，上一次未完成的任务也会被自动取消，不会和新的抢同一个流。\n· 门限透明化：判定门限随报告一并返回并在「结论与发现」下方原样列出（静音窗 100ms 窗 RMS < -60 dBFS；无信号 峰值 ≤ -60 dBFS 或 RMS ≤ -70 dBFS；削波 |采样| ≥ 0.999；反相 相关系数 ≤ -0.50；几乎完全相同 ≥ 0.995；左右电平差 ≥ 6.0 dB；综合响度 < -30 或 > -12 LUFS 提醒，常见播出目标 -24～-16 LUFS；真峰值 > -0.1 dBTP 提醒），逐条结论里也标出对应门限数值，方便按台内标准核对。\n· 临时文件改用 RAII 守卫清理，任何返回路径（含取消 / 提前返回）都不残留。\n· 单测增至 13 项全部通过（新增：门限默认值与结论文案一致、取消即返回、UDP 活跃流分析中途取消 3 秒内结束且无临时文件残留）；无头界面校验通过（取消按钮、取消后轮询/切页签不自动重跑、重新分析正常出结果并显示门限）。",
+  "pub_date": "2026-12-21T11:13:00Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW9UREl2eFVlQkcxWHF4ZkU5TFJBMlRjTTNNZ0N4Y2pYbFRhRkppQVR4Z2NwRjdWNEtDQ0FoUmRhUzRNbGJSMTNaU2l2cm9uQUpQckQyck54NUoreUE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODM2ODA5CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNzNfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNzMKUWozWXdXNTBsUmpSUElodTEwVk4vQ3h2eXBJZUg3UFNKaEhxd2xiZFcvRG8xOTFnRm0wOGRndVpRSmVCTU5MUGVNQkdQTVFUU0NkeW9KWllBTS9GQ2c9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.373/vqa-workbench-0.2.373-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXRmYzVEdGZ2YzB4THFRdkoxQk1jTXIvVU9lT0FCRG9yTjRXZ0IxMTRZUmdaQWdwbE5ZRkpNaTdaRE9jdURGVzRRK3VOWXpEajZRNHdGQmFBS2pqT0FBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODUxNTY2CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNzRfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNzQKYk5LcGNJeDRxZytCSXU3UHJRTStxbTh2dVBqY2FXRzYyNzBlWmFLVmlxMDh2YVNYQlVBUkFnblpKWGJZSGxFbVFqeUFwdjF1Q0VqV1hLbXlOQTkwQUE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.374/vqa-workbench-0.2.374-setup.exe"
     }
   }
 }
