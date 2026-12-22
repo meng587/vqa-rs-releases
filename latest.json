@@ -1,11 +1,11 @@
 {
-    "version":  "0.2.386",
-    "notes":  "0.2.386 音画同步：低相关/无有效峰结果态修正 + 结论卡不再滚动\n\n· 相关峰图：低相关或无有效峰时不再显示空图占位，仍绘制后端返回的真实相关曲线；图区顶部给出「未检出有效相关峰（相关度 x.xx 低于门槛 0.25）· 以下为原始相关曲线，仅参考」的结果态说明，图例主峰显示「未检出」。\n· 候选峰卡片：检测完成后无峰时改为结果态提示（相关度低于门槛 / 片段缺少可对齐的同步事件），不再停留在「检测后列出候选峰…」。\n· 结论卡：紧凑显示「首测 / 复测」对照；出现对照行时顶卡自动略增高，判定、依据、对照与操作按钮（换片段复测 / 仍要复测 60 s / 保存截图）一屏展示，不再出现滚动条和按钮被挤出可视区。\n· 修复后 0.2.385 的版式与浅色图表风格保持不变，正常同步/不同步结果回归一致。",
-    "pub_date":  "2026-12-22T06:20:42Z",
+    "version":  "0.2.387",
+    "notes":  "0.2.387 音画同步复查修补：面板头对齐设计稿、截图命名口径、矮屏不滚动与模式切换清理\n\n· 快速模式面板头去掉多余的「单次 · 12 fps」，只保留「结论 / 以内容口径为准 …… 相关度 · 门槛」，「相关度」meta 靠右对齐，与设计稿一致；实时模式仍显示「实时 · 1 s / 实时 · 已停止」。\n· 保存截图文件名改用真实判定：低相关结果命名为「音画同步-相关峰图-置信不足-0ms-…」，不再误写「同步」。\n· 矮屏紧凑档（max-height ≤880，如 1200×820、1366×768）：隐藏依据行、压缩建议与首测/复测对照行，结论卡在首测+自动复测双结果下仍一屏展示，不再溢出或挤掉操作按钮。\n· 切实时时移除快速模式的 has-cmp 类，避免顶卡增高残留到实时页；切回快速后自动恢复对照与增高。",
+    "pub_date":  "2026-12-22T06:44:47Z",
     "platforms":  {
                       "windows-x86_64":  {
-                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXJic2VORk9FNVJ6eERuTThiU3dkVGVKaU1SSFhBS3JRaDZvM1hpSzIrY1RWSjc0RjkzSVBJVVFWbnlJdWlndk14aEVsN3NCbWFab3RPU0Q2aE9wTndBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTIwNDI4CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zODZfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zODYKdWYyTG9pNENwTnVFQVRRam5kSVBmZGNPSEFMWlFHOTJVaTIxQlJtdWVoRzhTMUlad096cU5sYWR3RFZBS1BPcVRycVRjeklsT0pTYUcrN0JVZWxUQ1E9PQo=",
-                                             "url":  "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.386/vqa-workbench-0.2.386-setup.exe"
+                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWppUTRkV0FBMWpYSmtkMHpZUWZ5a0wrS3ppaWxtb25LS3ZmTGRSZDU4WUpraVZialVBMWlnQk5aNmNxNHQ4aDAxcHhjMjk4WEhDZkFBUnFyTTlhTmdvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTIxODczCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zODdfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zODcKOXFVSUgwMVc4YjZ1MWpmTWpyYWhPY1Jqa3FkdnZuZitVY016K0c0TG9Rd1BLQk5BWFRoWXhFaFdZb2xlV01CT1djSFpzdVFPVnpIVEhKOW1lbWpoQXc9PQo=",
+                                             "url":  "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.387/vqa-workbench-0.2.387-setup.exe"
                                          }
                   }
 }
