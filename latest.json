@@ -1,11 +1,11 @@
 {
-  "version": "0.2.382",
-  "notes": "0.2.382 声道分析复查修复：进度状态隔离 + 持续分析异常退出收尾\n\n· 后端进度按运行代号（generation）隔离：新旧两次分析短暂重叠时，旧任务的收尾与解码进度不再把新任务的 running / 已解码帧数覆盖掉。\n· 持续分析循环异常退出（来源被清空 / 结果被外部替换等）时自动复位持续状态与 1 秒计时器，按钮不再卡在「停止持续分析」。\n· 每次开始分析前先清空上一轮进度再渲染「分析中」面板，避免闪现旧进度。\n· 全片模式单测补充校验：除整段时长外，EBU R128 响度也能正常测出。\n· 验证：cargo test -p vqa-core audiochan::tests 16 项全部通过；tsc / 构建 / 无头 Chrome 模拟校验通过。",
-  "pub_date": "2026-12-22T02:18:17Z",
+  "version": "0.2.383",
+  "notes": "0.2.383 声道持续分析增强：记录导出 CSV + 失败退避 + 状态文案修正\n\n· 持续分析记录支持导出 CSV（「导出记录 CSV」按钮）：列含轮次、时间、结果、判定、各声道 RMS、响度 LUFS、异常提示，带 UTF-8 BOM，Excel 可直接打开；停止后仍可导出已记录的轮次。\n· 实时流连续失败时自动退避重试：第 1 次失败后等 5 秒，继续失败等 15 秒，成功一轮即恢复 1.5 秒；状态栏显示「连续 N 轮失败，约 X 秒后重试」。\n· 修复开始持续分析瞬间状态栏短暂显示「第 0 轮完成」的文案问题，改为「准备开始」。\n· 验证：tsc / vite build / 命令契约检查通过；无头 Chrome 模拟校验通过（失败退避 5 秒生效、成功后恢复、CSV 内容与 BOM 正确、停止后导出仍可用）。",
+  "pub_date": "2026-12-22T02:54:52Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXRGKzA3cnY2dzVXTXRONS9FOElRVTdKY2NrcXpGb1l3MFpjcEU0MEdSWGFiQU1KVENNa2RHMkkxTEVEUWpCdS9WZjJzUGxjcGZ3RStqd3Z3ckZiWkF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTA1ODgzCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zODJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zODIKWVB4VlpKL3JtOFNHRldLbi9Dd2F4blVteGVSdzY4OCt2Nk1YcTFBVlEzSWc5TEtIQkEwR1FjcFV0Y2JROG56U1E5elZRNStNMmdSNkhBN0xLUS8vQ0E9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.382/vqa-workbench-0.2.382-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWxYcXdwNmk4eVZwNVBmU09YV3pxWTZlSnVyeDBLTmFXandGd2JzTFZZdmdaN0M2Y1dTcWZZRHhCY1F6QWtkbHhFMWFLYWhLYjB0czd6dlZ1aHBraFFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTA4MDc4CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zODNfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zODMKb2dEWVM4SHZvNWl0c09EYWE4bmFocTc0cXRGblZkbUhReWt5NkpPNnhJSzFjcVRHVDMrR2cvbnBxY3NtaFZTZ0lNaWlMYlV3Y0Rydy96VXpNcHBTQ3c9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.383/vqa-workbench-0.2.383-setup.exe"
     }
   }
 }
