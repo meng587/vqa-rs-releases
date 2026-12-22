@@ -1,11 +1,11 @@
 {
-  "version": "0.2.385",
-  "notes": "0.2.385 音画同步页对齐设计稿：相关峰图改用真实相关曲线、浅色图表与图例、结论卡 + 底部三卡布局\n\n· 相关峰图改为后端真实互相关曲线：vqa-core 新增 series_corr / corr_span_ms 字段（下采样 400 点，保留峰值并裁掉负值），前端优先画真实曲线，缺失时回落高斯包络，不再出现「-800..+400 平线、只在候选峰处起包」的失真。\n· 修复画布拉伸与字体发虚：canvas 按容器真实 clientWidth/Height × DPR 重设像素；新增 ResizeObserver + window.resize 重绘，窗口缩放、侧栏收起、模式切换后曲线不再被 CSS 拉伸；容器隐藏时不绘制。\n· 峰标签防重叠：按相关度降序放置，主峰优先画胶囊标签（红点 + 「主峰 +N ms · x.xx」），次峰纯文字；候选位置依次尝试上方 / 再上方 / 下方并裁剪到绘图区，重叠则跳过。\n· 图表区改为浅色纸面风格（#fdfaf2 底、墨绿相关曲线与渐变面积、浅红容差带、浅金搜索边界），图例移到标题右侧带色条：相关度 / 主峰偏移 / 搜索边界；活动度曲线与实时时间线同步浅色化，实时图例补「内容偏移点 / 时戳差 / 容差带 / 不可判」。\n· 页面结构重排对齐设计稿：状态行置顶 → 预览 + 结论卡并排 → 通栏图表 → 底部卡片；删除旧「检测数值」五行（与结论卡重复）。\n· 结论卡重写：大字判定（18px 粗体）+ 26px 偏移 + 方向白话（音频滞后/超前 · 放晚了/放早了）+ 右侧「同帧误差 ±40 ms · 容差 ±120 ms」；建议放提示盒，按钮行展开排列（保存截图移到卡片底部右侧）；实时结论卡加建议盒、四格改为左竖线分栏样式。\n· 底部卡片（快速模式三卡）：候选峰表（主峰徽章 / 次峰比值 / 歧义脚注）、诊断信息（帧数窗口、PTS 差、分段独立偏移自洽性、搜索范围/帧率、主峰显著性 z、采集参数、判定依据）、下一步（四档按当前结论高亮）。\n· 底部卡片（实时模式两卡）：最近内容校正点（时刻 / 内容偏移 / 相关度 / 判定标签 / 说明，不可判与多峰歧义标注不计入连续超阈）、本轮监测（来源、运行时长、切片缓存、内容点数与跳过、时戳差中位、漂移趋势、切片目录）。\n· 面板头补「结论」「以内容口径为准」芯片与右上相关度/门槛 meta；实时模式自动增高结论区并隐藏重复的提示条；矮屏（≤880 / ≤760）分级压缩布局。\n· 验证：cargo check -p vqa-tauri、cargo test -p vqa-core avsync（含新增 corr_downsample 单测 23 passed）、tsc --noEmit、vite build 通过；无头 Chrome 校验通过（结论卡与三卡内容、canvas 像素=显示尺寸、1200×820 缩放后仍一致、实时两卡与图例、切页后台运行、停止保留快照与导出）。",
-  "pub_date": "2026-12-22T04:30:59Z",
-  "platforms": {
-    "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXM1bDh2ckQ3YmpVL2RvNkRoU2RBb3poSEQ1S0dkY1FEVVBCWXJLN1pxUFVqbE9zUkJmbFNjbTU5Z1RrWExycGQ2VTNSMnlJZVp6UUszU3RNUXNNVndVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTEzODQ1CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zODVfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zODUKVzdoTS9kd2FwUTF4U041YjVjMUpoOU1aNngwRGR0U3BLY2FKUXJ2aVp3dngwdDNjcjZBdGFVM3gwQnI4ZGZQUDJ6S0E3LzJ4WEpIbERHWGhBcW8vQWc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.385/vqa-workbench-0.2.385-setup.exe"
-    }
-  }
+    "version":  "0.2.386",
+    "notes":  "0.2.386 音画同步：低相关/无有效峰结果态修正 + 结论卡不再滚动\n\n· 相关峰图：低相关或无有效峰时不再显示空图占位，仍绘制后端返回的真实相关曲线；图区顶部给出「未检出有效相关峰（相关度 x.xx 低于门槛 0.25）· 以下为原始相关曲线，仅参考」的结果态说明，图例主峰显示「未检出」。\n· 候选峰卡片：检测完成后无峰时改为结果态提示（相关度低于门槛 / 片段缺少可对齐的同步事件），不再停留在「检测后列出候选峰…」。\n· 结论卡：紧凑显示「首测 / 复测」对照；出现对照行时顶卡自动略增高，判定、依据、对照与操作按钮（换片段复测 / 仍要复测 60 s / 保存截图）一屏展示，不再出现滚动条和按钮被挤出可视区。\n· 修复后 0.2.385 的版式与浅色图表风格保持不变，正常同步/不同步结果回归一致。",
+    "pub_date":  "2026-12-22T06:20:42Z",
+    "platforms":  {
+                      "windows-x86_64":  {
+                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXJic2VORk9FNVJ6eERuTThiU3dkVGVKaU1SSFhBS3JRaDZvM1hpSzIrY1RWSjc0RjkzSVBJVVFWbnlJdWlndk14aEVsN3NCbWFab3RPU0Q2aE9wTndBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTIwNDI4CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zODZfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zODYKdWYyTG9pNENwTnVFQVRRam5kSVBmZGNPSEFMWlFHOTJVaTIxQlJtdWVoRzhTMUlad096cU5sYWR3RFZBS1BPcVRycVRjeklsT0pTYUcrN0JVZWxUQ1E9PQo=",
+                                             "url":  "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.386/vqa-workbench-0.2.386-setup.exe"
+                                         }
+                  }
 }
