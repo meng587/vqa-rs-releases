@@ -1,11 +1,11 @@
 {
-  "version": "0.2.379",
-  "notes": "0.2.379 拓展工具增强：HTTP 测试自定义请求头与重定向链、端口扫描实时进度/取消/IPv6、FTPS 显式加密与批量传输、首页最近使用与一键复制结果\n\n· HTTP 测试：支持 PUT / DELETE / PATCH / OPTIONS 方法与自定义请求头（每行 Name: Value，最多 50 条）；新增「自动跟随重定向」开关与最大重定向次数（3 / 5 / 10），逐跳展示重定向链（请求地址 / 状态码 / Location / 本跳耗时）并收集各跳 Set-Cookie；303 及 301/302 非 GET/HEAD 自动转 GET 并清空正文，307/308 保留方法与正文，跨主机自动移除 Authorization / Cookie；超出最大次数时保留已有结果并给出提示。\n· 端口扫描：支持 IPv6 与多地址域名（同一域名解析到 IPv4 / IPv6 多个地址时逐个探测，结果表格标注目标地址）；区分开放 / 关闭（连接被拒绝）/ 过滤（超时）并给出计数；新增并发数选择（64 / 128 / 256 / 512）、实时进度条与「取消」按钮，扫描过程可随时中止并保留已发现结果。\n· FTP / FTPS / SFTP：FTP 协议新增 FTPS（显式 TLS：AUTH TLS → PBSZ 0 → PROT P，控制通道与数据通道均加密，校验系统根证书）；文件列表支持多选与全选，支持批量上传、批量下载到所选目录，并显示已传 / 总大小与百分比进度条；删除操作增加确认提示。\n· 拓展工具首页：按「最近使用」自动把用过的工具排到所在分组最前并显示「最近使用」徽章；各工具子页右上角新增「复制结果」按钮，一键复制当前页结果文本。\n· 验证：cargo check 与新增/更新单测通过（HTTP 本地服务回显请求头、自定义头解析校验、重定向链与 Cookie、端口扫描本地监听、FTPS 6 项单测）；前端 tsc、npm run build 与命令契约校验通过；无头 Chrome 模拟验证端口扫描进度与多地址结果、HTTP 重定向链与 Cookie 表、FTPS 协议切换与批量勾选、最近使用排序与徽章、复制按钮。",
-  "pub_date": "2026-12-22T00:24:43Z",
+  "version": "0.2.380",
+  "notes": "0.2.380 修复视频分析时偶发弹出 cmd 黑窗后消失\n\n· 原因：部分运行时子进程（声道分析探测音轨的 ffprobe、音画同步预列音轨、取帧/编码器检测的 ffmpeg、网卡枚举兜底的 ipconfig、打开链接的 cmd start、写入环境变量的 setx）创建时未带 CREATE_NO_WINDOW，在 GUI 进程里启动控制台程序会闪一下黑窗。\n· 修复：上述子进程统一加上 CREATE_NO_WINDOW，与既有隐藏窗口逻辑保持一致，视频分析、打开链接等操作不再弹窗。\n· 验证：cargo check -p vqa-tauri 通过（无新增警告）。",
+  "pub_date": "2026-12-22T00:43:06Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWpZaGhpRkhxMG9DMVdQeUZXUFI1b1ppTlcyRUpJTzRQa0g1K0lBZVNidWpoQzRHZk44OTI4QXBSMldxb0YzUkMwWHZpaG91UlVHZHROa0xCWmR3cEE0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODk5MDgwCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNzlfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNzkKelNmcDUwak1EVVVnMVVBeWxPU2Z4WlUvR0c0T1lkUEppeU13emxXbnE0ek1nUy84SGFleHJ1T295S2pmb0o0bElCSW9IV2ZBQjFDbC9JRmljcWJnRHc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.379/vqa-workbench-0.2.379-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXA0eTFtckVqVkRZV2hYUDFoYXl5R1ZNaWJaQU10bXFxd3ZSZktXR1B0Sm9pQ3pEaTluU1VTUDhrRzMzZEJMZ2xVd3hmb3gzQk5aaGtJOHdSZjc3Y1FVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTAwMTgzCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zODBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zODAKTzBiZWZmMXpEcFNJMFppYmZ3d1N4WkhVbVk3d05qbWRTckhpc3VPdGcxN0JydGdDdlRUdFd1VnFFMGNQUjdoSjk0anRYaU5jcThUd051Z3pLQldORHc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.380/vqa-workbench-0.2.380-setup.exe"
     }
   }
 }
