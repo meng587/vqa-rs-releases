@@ -1,11 +1,11 @@
 {
-  "version": "0.2.378",
-  "notes": "0.2.378 异地组网：Tailscale 改为按需联网下载安装，安装包体积从 292.7 MB 降回约 130 MB\n\n· 体积缩减：Tailscale 官方 amd64 安装包约 164 MB（且几乎不可再压缩），是 0.2.377 安装包变大的唯一原因；改为不随包内置，首次安装时联网下载。\n· 保留内置：WireGuard 1.1.1、OpenVPN 2.7.10、ZeroTier One 三个官方安装包继续随包内置，未安装时仍可一键离线静默安装，完全离线可用。\n· Tailscale 安装流程：未检测到客户端时，面板提供「下载并安装（164 MB）」按钮，并将提示改为联网获取；点击后显示已等待秒数，下载完成后校验 SHA-256（与官方包一致才继续），再调用 msiexec 静默安装，装完自动重新检测版本。安装包缓存在 %TEMP%，校验通过后再次安装可直接复用。\n· 启动即装同样适用：Tailscale 未安装时直接点「启动组网」，会先自动下载并安装，再继续按配置启动；已安装官方客户端的直接复用。\n· 安全性：下载地址固定为 Tailscale 官方源（pkgs.tailscale.com），不接收前端传入的任何 URL；下载文件校验值固化在程序内；非管理员在下载前即被拦截，避免白等 164 MB。\n· 验证：wan_cmds 10 项单测通过（更新内置包识别与提示文案测试，锁定 Tailscale 下载地址/SHA-256 元数据）；前端 tsc 与命令契约检查通过；无头 Chrome 模拟验证 Tailscale「未安装 → 点击下载并安装（显示等待秒数）→ 校验安装完成 → 启动运行」全流程，以及 WireGuard / OpenVPN 内置安装回归。",
-  "pub_date": "2026-12-21T23:49:14Z",
+  "version": "0.2.379",
+  "notes": "0.2.379 拓展工具增强：HTTP 测试自定义请求头与重定向链、端口扫描实时进度/取消/IPv6、FTPS 显式加密与批量传输、首页最近使用与一键复制结果\n\n· HTTP 测试：支持 PUT / DELETE / PATCH / OPTIONS 方法与自定义请求头（每行 Name: Value，最多 50 条）；新增「自动跟随重定向」开关与最大重定向次数（3 / 5 / 10），逐跳展示重定向链（请求地址 / 状态码 / Location / 本跳耗时）并收集各跳 Set-Cookie；303 及 301/302 非 GET/HEAD 自动转 GET 并清空正文，307/308 保留方法与正文，跨主机自动移除 Authorization / Cookie；超出最大次数时保留已有结果并给出提示。\n· 端口扫描：支持 IPv6 与多地址域名（同一域名解析到 IPv4 / IPv6 多个地址时逐个探测，结果表格标注目标地址）；区分开放 / 关闭（连接被拒绝）/ 过滤（超时）并给出计数；新增并发数选择（64 / 128 / 256 / 512）、实时进度条与「取消」按钮，扫描过程可随时中止并保留已发现结果。\n· FTP / FTPS / SFTP：FTP 协议新增 FTPS（显式 TLS：AUTH TLS → PBSZ 0 → PROT P，控制通道与数据通道均加密，校验系统根证书）；文件列表支持多选与全选，支持批量上传、批量下载到所选目录，并显示已传 / 总大小与百分比进度条；删除操作增加确认提示。\n· 拓展工具首页：按「最近使用」自动把用过的工具排到所在分组最前并显示「最近使用」徽章；各工具子页右上角新增「复制结果」按钮，一键复制当前页结果文本。\n· 验证：cargo check 与新增/更新单测通过（HTTP 本地服务回显请求头、自定义头解析校验、重定向链与 Cookie、端口扫描本地监听、FTPS 6 项单测）；前端 tsc、npm run build 与命令契约校验通过；无头 Chrome 模拟验证端口扫描进度与多地址结果、HTTP 重定向链与 Cookie 表、FTPS 协议切换与批量勾选、最近使用排序与徽章、复制按钮。",
+  "pub_date": "2026-12-22T00:24:43Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW92OUpHMzJNU2FCV2tQU0t2QkQwNUxlbzkvak1iZlZjL2hXenJpbllKMCsxSVlKeUE5ZFpCQWdlUTdDaG9DWFM4cWl6aENrazB2c0Z4eGxldUtqK0FnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODk2OTUxCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNzhfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNzgKZUZzUCtlRjNJOFFCdDM2Q21Pd0tsOGw2T3pvMHJMeXZkaGRTdWNBQ1ZIbnZZWnpQTmp1WW9ZV1pzNE1sMUQxa2N1QzVEczMxUHorcE5uSktXcUtyQWc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.378/vqa-workbench-0.2.378-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWpZaGhpRkhxMG9DMVdQeUZXUFI1b1ppTlcyRUpJTzRQa0g1K0lBZVNidWpoQzRHZk44OTI4QXBSMldxb0YzUkMwWHZpaG91UlVHZHROa0xCWmR3cEE0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODk5MDgwCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zNzlfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zNzkKelNmcDUwak1EVVVnMVVBeWxPU2Z4WlUvR0c0T1lkUEppeU13emxXbnE0ek1nUy84SGFleHJ1T295S2pmb0o0bElCSW9IV2ZBQjFDbC9JRmljcWJnRHc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.379/vqa-workbench-0.2.379-setup.exe"
     }
   }
 }
