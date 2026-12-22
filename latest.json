@@ -1,11 +1,11 @@
 {
-  "version": "0.2.380",
-  "notes": "0.2.380 修复视频分析时偶发弹出 cmd 黑窗后消失\n\n· 原因：部分运行时子进程（声道分析探测音轨的 ffprobe、音画同步预列音轨、取帧/编码器检测的 ffmpeg、网卡枚举兜底的 ipconfig、打开链接的 cmd start、写入环境变量的 setx）创建时未带 CREATE_NO_WINDOW，在 GUI 进程里启动控制台程序会闪一下黑窗。\n· 修复：上述子进程统一加上 CREATE_NO_WINDOW，与既有隐藏窗口逻辑保持一致，视频分析、打开链接等操作不再弹窗。\n· 验证：cargo check -p vqa-tauri 通过（无新增警告）。",
-  "pub_date": "2026-12-22T00:43:06Z",
+  "version": "0.2.381",
+  "notes": "0.2.381 声道分析支持本地文件全片分析与实时流持续分析\n\n· 本地文件全片分析：声道页「分析时长」新增「全片（整段本地文件）」选项，不再受 5～60 秒上限限制，整段解码并按全程统计电平 / 静音 / 削波 / 反相与响度，结论中标注文件时长与分析范围（网络流无结束点，不提供该选项）。\n· 实时流持续分析：组播 / 网络流新增「开始持续分析 / 停止持续分析」，按轮自动重新探测并采样（每轮约等于探测 5 秒 + 所选秒数，轮间约 1.5 秒），持续记录每轮时间线（轮次、时间、判定、各声道 RMS、响度与异常提示），最多保留最近 60 轮，异常/需关注轮次计数汇总；可切走其它页签继续运行，停止或重新扫描即结束并清空。\n· 实时进度：分析中显示已解码时长 / 目标时长 / 百分比进度条（全片分析可看整段分析进度），支持随时取消。\n· 后端新增 audio_channel_progress 进度查询命令；audio_channel_analyze 增加 full_file 参数并返回 full_file / duration_s 字段。\n· 验证：cargo test -p vqa-core audiochan::tests 16 项全部通过（含全片 2.5 秒文件实测、网络源拒绝全片）；tsc / 命令契约校验通过；无头 Chrome 模拟验证本地全片与实时流持续分析（时间线、进度、停止保留记录）。",
+  "pub_date": "2026-12-22T01:20:19Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXA0eTFtckVqVkRZV2hYUDFoYXl5R1ZNaWJaQU10bXFxd3ZSZktXR1B0Sm9pQ3pEaTluU1VTUDhrRzMzZEJMZ2xVd3hmb3gzQk5aaGtJOHdSZjc3Y1FVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTAwMTgzCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zODBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zODAKTzBiZWZmMXpEcFNJMFppYmZ3d1N4WkhVbVk3d05qbWRTckhpc3VPdGcxN0JydGdDdlRUdFd1VnFFMGNQUjdoSjk0anRYaU5jcThUd051Z3pLQldORHc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.380/vqa-workbench-0.2.380-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWhxTnFLZFV6d0RoSndlWitBVWE2cG94YVViSjFiNE1wdDZTRy85V3RWSTl4bUFoMUZkc0orOVVBaFk3TFBRVmczbE1yY0w4UWcrbzJBMkxudityWkFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTAyNDE3CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zODFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zODEKTDlPaXRXVnBvNVV2NzhlQmVHa2NwU3BTNUFKOTJwRUFrUFp4STUrYU1qYTZxZDVoUjJ1dXJPTmQrUENNUVMvclo4N2dId21qRDFSRzlDTExBcnJOREE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.381/vqa-workbench-0.2.381-setup.exe"
     }
   }
 }
