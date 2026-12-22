@@ -1,11 +1,11 @@
 {
-  "version": "0.2.391",
-  "notes": "0.2.391 修复合规检测报告文件名含冒号导致 Windows 无法保存\n\n· 问题原因：合规检测报告默认文件名里带时间戳冒号（如 合规检测_2026-12-22_17:50.md），Windows 文件名不允许 `:`，保存时直接失败。\n· 前端修复：合规报告（单次 / 轮询，Markdown / Word / HTML）时间戳统一改为 `2026-12-22_17-50` 格式，与 TS 流质量检测报告保持一致。\n· 后端兜底：报告导出统一清洗文件名，将 Windows 非法字符（`< > : \" / \\ | ? *` 及控制字符）替换为 `-`，去除末尾点/空格并禁止路径跳转；清洗后为空时回退到默认报告名。合规导出、通用报告（md/html/csv）、Word 报告均生效。\n· 验证：新增 Rust 单测覆盖冒号、非法字符、路径跳转与空名兜底，`cargo test` 通过；`tsc --noEmit`、UI 构建与命令契约检查通过；Node 实测新时间戳文件名为 `合规检测_2026-12-22_17-50.md`。",
-  "pub_date": "2026-12-22T10:01:43Z",
+  "version": "0.2.392",
+  "notes": "0.2.392 播放器 P3 审片工具包：安全框叠加 / 字幕检查增强 / 片段送检\n\n· 安全框叠加：播放器底栏新增「安全框」按钮，快捷键 F 切换；画面叠加 90% 动作安全框、80% 字幕安全框与中心十字，开关状态本地记忆，多路同看时自动隐藏。\n· 字幕检查增强：设置抽屉新增「字幕与审片」区块，可调字幕字号倍率（0.6–2.2）、描边（0–8 px）、垂直位置（0–150%）、字幕延迟（-10000–10000 毫秒），并可选忽略 ASS 自带样式统一按以上参数显示；保存后立刻作用于当前 mpv 播放，非法值严格校验。\n· 片段送检：来源栏新增「片段送检」按钮；已标 A-B 时截取 A-B 区间，未标时从当前位置起截 10 秒（直播流实时录制接下来 10 秒），生成 TS 片段后直接打开来源流转弹窗，可一键送往视频分析、合规检测、音画同步等目标。\n· 片段裁剪采用输出侧精确定位，避免输入侧关键帧对齐导致多截几秒；本地文件 copy 失败时自动回退 libopenh264 + AAC 重编码，源与 TS 不兼容也能送检；片段落到输出根目录的 clips 子目录。\n· 验证：Rust 单测覆盖字幕参数边界与本地片段裁剪（含 TS 同步字节）；真实 mpv 0.42 验证字幕属性读写与恢复；ffmpeg/ffprobe 验证裁剪片段含音视频流、时长接近目标且可完整解码；无头 Chrome 验证安全框几何、设置保存、A-B/默认片段送检流转与 1500/1200 布局无溢出。",
+  "pub_date": "2026-12-22T11:04:13Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWlhamFRRmVmM0lmMG9FNE5VdDNjb0M0MDVhVFRtck5SU2luSVhTb1BNMUxSTnZDVDh1WVZadUJmTit1dkxSQ1FoSkZOUU9icWF1WDFrUDFlaThoUEFzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTMzNjkwCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zOTFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zOTEKS0lhWDFoRWZtdEo4TkpUUk5XYWlFNXgyTjYrY09IcU1zaU9wc1VIVGZZcFdnRnUrMFZRM0svQkxseDEvZFcwalg0VlhmRHlEY1BhKzZQRHJwZG1DQWc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.391/vqa-workbench-0.2.391-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWs2d3FlVGdtMXo4cEpTdVJpM1lCSEtJbjFwVnhiajVMaHhPMFdxUncrdS9vdGdSTTJtOUprcEtOSGE1bFQ5b1UvQzdnZ3ZKK2R1d2cyL0lDUGx6YkEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTM3NDM5CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zOTJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zOTIKbk05NHlzandUTnpIemh1QnFTUXBYeVhuK2hwdHk4RVBRWXdvRjFVY0xtQ1Y1VHN4bTIrQlV2c213ODRrcThvbkhMclJhNWxRQ0lxYmZFNVAreGUvQnc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.392/vqa-workbench-0.2.392-setup.exe"
     }
   }
 }
