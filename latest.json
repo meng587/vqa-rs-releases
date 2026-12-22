@@ -1,11 +1,11 @@
 {
-  "version": "0.2.392",
-  "notes": "0.2.392 播放器 P3 审片工具包：安全框叠加 / 字幕检查增强 / 片段送检\n\n· 安全框叠加：播放器底栏新增「安全框」按钮，快捷键 F 切换；画面叠加 90% 动作安全框、80% 字幕安全框与中心十字，开关状态本地记忆，多路同看时自动隐藏。\n· 字幕检查增强：设置抽屉新增「字幕与审片」区块，可调字幕字号倍率（0.6–2.2）、描边（0–8 px）、垂直位置（0–150%）、字幕延迟（-10000–10000 毫秒），并可选忽略 ASS 自带样式统一按以上参数显示；保存后立刻作用于当前 mpv 播放，非法值严格校验。\n· 片段送检：来源栏新增「片段送检」按钮；已标 A-B 时截取 A-B 区间，未标时从当前位置起截 10 秒（直播流实时录制接下来 10 秒），生成 TS 片段后直接打开来源流转弹窗，可一键送往视频分析、合规检测、音画同步等目标。\n· 片段裁剪采用输出侧精确定位，避免输入侧关键帧对齐导致多截几秒；本地文件 copy 失败时自动回退 libopenh264 + AAC 重编码，源与 TS 不兼容也能送检；片段落到输出根目录的 clips 子目录。\n· 验证：Rust 单测覆盖字幕参数边界与本地片段裁剪（含 TS 同步字节）；真实 mpv 0.42 验证字幕属性读写与恢复；ffmpeg/ffprobe 验证裁剪片段含音视频流、时长接近目标且可完整解码；无头 Chrome 验证安全框几何、设置保存、A-B/默认片段送检流转与 1500/1200 布局无溢出。",
-  "pub_date": "2026-12-22T11:04:13Z",
+  "version": "0.2.393",
+  "notes": "0.2.393 播放器 P4+P5：当前帧送检 / 检测结果回跳定位 / 逐异常审片\n\n· 当前帧送检：播放器来源栏新增「帧送检」按钮，一键把当前画面导出为单帧 PNG（留存）与单帧 TS；随后自动弹出流转窗，可直接送往视频分析、合规检测、抓包分析、源码录制、微突发检测等目标；音画同步因单帧无音频自动禁用并给出原因。\n· 检测结果回跳播放器：视频分析、合规检测、音画同步结论页结果区提供「在播放器定位」入口，直接打开对应文件并跳到异常时间点；回跳使用标准化时间码（如 00:00:02.5），同源路径大小写或斜杠不同时不再重复起播。\n· 逐个异常审片：合规检测新增「超时静帧 / 黑场事件」列表，逐段列出异常类型、时长、起止时间码，每段单独「定位」；视频分析 TR290 页签提供显式「播放」按钮（行级与事件时间点级），并保留「包」按钮查看对应 TS 包；PCR 抖动曲线、时间戳曲线、码率曲线支持单击定位到播放器，横向拖拽缩放、双击复位。\n· 流转弹窗整理：可选目标排前、因条件不足禁用的目标排在中间、当前页置后，弹窗内全部目标可见且不可选原因不被滚动遮挡。\n· 验证：前端型别/命令契约检查与构建通过；Rust 单测覆盖单帧 PNG 转 TS 时间戳；真实 mpv 0.42 截帧验证通过；无头 Chrome 交互验证 P4/P5 全项通过（帧送检流转排序与无滚动、时间码文案、同源路径归一、合规逐段定位、TR290 播放按钮、PCR/码率图表点击定位与播放器去向、1500/1200 布局）。",
+  "pub_date": "2026-12-22T12:19:22Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWs2d3FlVGdtMXo4cEpTdVJpM1lCSEtJbjFwVnhiajVMaHhPMFdxUncrdS9vdGdSTTJtOUprcEtOSGE1bFQ5b1UvQzdnZ3ZKK2R1d2cyL0lDUGx6YkEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTM3NDM5CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zOTJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zOTIKbk05NHlzandUTnpIemh1QnFTUXBYeVhuK2hwdHk4RVBRWXdvRjFVY0xtQ1Y1VHN4bTIrQlV2c213ODRrcThvbkhMclJhNWxRQ0lxYmZFNVAreGUvQnc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.392/vqa-workbench-0.2.392-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXRpMDh0S1NnME9hOU93REVybHM3SUEza041OHlUb3lDT2pBMG5uNXFoMVdwdndOVFo1ZVdjR002RCtSejV6dCtzODFPczZWdFhzWDdCc2ZiZ24waUFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTQxOTYwCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zOTNfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zOTMKTGt2cnJ4U253ay9rNGFhdlh1a3hNdUdERjczT1gzbCtBYWQrM0FyV1RwRTdFamYxN3Z2N1ZGUGVuVjJNMnNiMktYV1FkWTY1S2FYaUJRYmVTVDFUQWc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.393/vqa-workbench-0.2.393-setup.exe"
     }
   }
 }
