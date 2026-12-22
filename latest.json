@@ -1,11 +1,11 @@
 {
-  "version": "0.2.381",
-  "notes": "0.2.381 声道分析支持本地文件全片分析与实时流持续分析\n\n· 本地文件全片分析：声道页「分析时长」新增「全片（整段本地文件）」选项，不再受 5～60 秒上限限制，整段解码并按全程统计电平 / 静音 / 削波 / 反相与响度，结论中标注文件时长与分析范围（网络流无结束点，不提供该选项）。\n· 实时流持续分析：组播 / 网络流新增「开始持续分析 / 停止持续分析」，按轮自动重新探测并采样（每轮约等于探测 5 秒 + 所选秒数，轮间约 1.5 秒），持续记录每轮时间线（轮次、时间、判定、各声道 RMS、响度与异常提示），最多保留最近 60 轮，异常/需关注轮次计数汇总；可切走其它页签继续运行，停止或重新扫描即结束并清空。\n· 实时进度：分析中显示已解码时长 / 目标时长 / 百分比进度条（全片分析可看整段分析进度），支持随时取消。\n· 后端新增 audio_channel_progress 进度查询命令；audio_channel_analyze 增加 full_file 参数并返回 full_file / duration_s 字段。\n· 验证：cargo test -p vqa-core audiochan::tests 16 项全部通过（含全片 2.5 秒文件实测、网络源拒绝全片）；tsc / 命令契约校验通过；无头 Chrome 模拟验证本地全片与实时流持续分析（时间线、进度、停止保留记录）。",
-  "pub_date": "2026-12-22T01:20:19Z",
+  "version": "0.2.382",
+  "notes": "0.2.382 声道分析复查修复：进度状态隔离 + 持续分析异常退出收尾\n\n· 后端进度按运行代号（generation）隔离：新旧两次分析短暂重叠时，旧任务的收尾与解码进度不再把新任务的 running / 已解码帧数覆盖掉。\n· 持续分析循环异常退出（来源被清空 / 结果被外部替换等）时自动复位持续状态与 1 秒计时器，按钮不再卡在「停止持续分析」。\n· 每次开始分析前先清空上一轮进度再渲染「分析中」面板，避免闪现旧进度。\n· 全片模式单测补充校验：除整段时长外，EBU R128 响度也能正常测出。\n· 验证：cargo test -p vqa-core audiochan::tests 16 项全部通过；tsc / 构建 / 无头 Chrome 模拟校验通过。",
+  "pub_date": "2026-12-22T02:18:17Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWhxTnFLZFV6d0RoSndlWitBVWE2cG94YVViSjFiNE1wdDZTRy85V3RWSTl4bUFoMUZkc0orOVVBaFk3TFBRVmczbE1yY0w4UWcrbzJBMkxudityWkFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTAyNDE3CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zODFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zODEKTDlPaXRXVnBvNVV2NzhlQmVHa2NwU3BTNUFKOTJwRUFrUFp4STUrYU1qYTZxZDVoUjJ1dXJPTmQrUENNUVMvclo4N2dId21qRDFSRzlDTExBcnJOREE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.381/vqa-workbench-0.2.381-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXRGKzA3cnY2dzVXTXRONS9FOElRVTdKY2NrcXpGb1l3MFpjcEU0MEdSWGFiQU1KVENNa2RHMkkxTEVEUWpCdS9WZjJzUGxjcGZ3RStqd3Z3ckZiWkF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTA1ODgzCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zODJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zODIKWVB4VlpKL3JtOFNHRldLbi9Dd2F4blVteGVSdzY4OCt2Nk1YcTFBVlEzSWc5TEtIQkEwR1FjcFV0Y2JROG56U1E5elZRNStNMmdSNkhBN0xLUS8vQ0E9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.382/vqa-workbench-0.2.382-setup.exe"
     }
   }
 }
