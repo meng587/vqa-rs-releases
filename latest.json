@@ -1,11 +1,11 @@
 {
-  "version": "0.2.394",
-  "notes": "0.2.394 播放器 P6：全结果页回跳 / 返回检测结果 / 异常点与曲线联动\n\n· 其余结果页接入回跳播放器：一致性比对顶栏可定位首个差异、差异段逐行「定位」，打开基准源并跳到对应时刻（直播源仅打开不按时间码定位）；声道分析新增「在播放器播放」，便于听诊反相/静音/削波；离线转码已完成作业新增「播放」，直接打开转码成品；微突发检测对可播放的流/TS 来源提供「播放器」入口（pcap 自动隐藏）；合规检测超时静帧/黑场事件支持整行点击定位。\n· 播放器新增「返回刚才的检测结果」：从视频分析、合规检测、音画同步、一致性比对、微突发检测、离线转码、抓包分析跳到播放器后，来源栏显示对应返回按钮；返回只切页不刷新，保留原页签、滚动位置与检测结果；手动起播或流转打开新来源时自动清除旧返回来源。\n· 异常点与曲线/列表联动：PCR、时间戳、码率曲线悬停读数改为时:分:秒时间码；PCR 曲线按 40ms 间隔 / 1ms |OJ| 阈值标超限红点，码率曲线标突增红点；TR290 事件行支持点击选中/取消，新增「曲线」按钮切到错误与抖动页并用竖线高亮对应时间，联动 PCR、时间戳、码率曲线。\n· 修复：时间戳曲线因变量作用域导致不渲染的问题一并修复。\n· 验证：前端命令契约检查与构建通过；无头 Chrome 交互验证 P6 全项通过（各页回跳来源与定位、返回保留页签与结果、TR290 选中与曲线竖线联动、PCR 超限红点与时间码读数、合规整行定位、既有 P5 回归项），并目视检查验证截图。",
-  "pub_date": "2026-12-22T13:17:03Z",
+  "version": "0.2.395",
+  "notes": "0.2.395 播放器 P7+P8：审片打点 / 审片意见导出 / 进度条标记\n\n· 审片打点：顶栏「打点」或按快捷键 N 给当前帧打点，记录时间码与帧号（按实际输出帧率），并自动保存当前帧 PNG 截图；底部提示并更新审片徽标计数，打点不打断当前播放画面。\n· 审片抽屉：顶栏「审片」打开，标记按来源分别保存（切换来源或重启后仍保留），支持点击时间码回跳、选择问题类型（画面 / 字幕 / 声音 / 台标·包装 / 其他）、填写问题说明、查看截图、删除单条与两步确认清空当前来源；修改类型和说明自动保存。\n· 审片意见导出：一键导出 Markdown（审片意见_来源_时间戳.md），包含来源、生成时间、标记数量，以及每条的时间码、帧号、问题类型、问题描述与截图路径，导出前自动等待截图保存完成。\n· 进度条审片标记：在播放进度条上按总时长比例显示当前来源的审片标记，按问题类型着色；悬停显示时间码、类型与说明摘要，点击直接跳转对应时间；增删改、清空、切换来源自动同步，直播或未起播时自动隐藏。\n· 播放器窄屏适配：1499px 及以下来源栏按钮收为图标、控制条隐藏文字，修复 1366×768 等常见笔记本分辨率下来源栏与控制条被裁切的问题；审片空态引导同步指向顶部「打点」。\n· 验证：前端命令契约检查与构建通过；无头 Chrome 交互验证 88 项全部通过（审片打点与截图、抽屉编辑/回跳/导出/清空、进度条标记位置/着色/点击跳转、1366/1500/1200 宽度无溢出及既有 P5/P6 回归），并目视检查验证截图。",
+  "pub_date": "2026-12-22T23:06:45Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW92eW8reHhySVFuRHpFL0x4dmJIVlpSc25JN2JzeGN3RFliMkkyRk9GVzB2STNnSkNQNGtxeWc3RTJZTDhueGFLeXNTYXF1MWNIMU5Hb1I1TUNraFFZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTQ1NDA5CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zOTRfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zOTQKM2VETDMwSzg5MHlPZ0NHbUlOQ1gzd2l0bm9UMGRUbjY1ZjJDa2E1NUxhS2Q3SE9vUVQ2UUJpUVhlQTZldmdHQWZ0SVRTTW9wTWZUQ09IenhhVlhhQ2c9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.394/vqa-workbench-0.2.394-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWpXMy9qcGhMYVl1VEM4YzJsbHhJNkpUd1BRTHZySlpnc3oxY1Z6emlGODZLakVmOWhVbXY4dU1tL0lhVm8zc2JGdVlMMjN2VUhCajN1SU5HZms5bXdFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTgwNzkxCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zOTVfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zOTUKRGlBUGY2YUlVL3RrOXVQamNVNXRDbkNYL3FqYmNZSXdORHNFZWk0eFU5cFliQ25ESHl2THBJelp6MFhIRlN2R3RSc2V0bm9rM1hGZC9XcHQxMUNPQUE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.395/vqa-workbench-0.2.395-setup.exe"
     }
   }
 }
