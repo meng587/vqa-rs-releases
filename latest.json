@@ -1,11 +1,11 @@
 {
-  "version": "0.2.388",
-  "notes": "0.2.388 播放器画质增强：自动去隔行、多音轨/字幕切换、HDR 色彩映射可调\n\n· 自动去隔行：标记为隔行的源（MPEG-2 等）自动启用 mpv 去隔行，逐行源保持原样、不额外加滤镜；播放器信息浮层（Tab）在生效时显示「去隔行 生效」，可在「播放器设置 → 画质与去隔行」中关闭。\n· 多音轨 / 字幕切换：播放器底栏新增「轨道」按钮，列出全部音轨（语言、标题、编码、声道数、默认标记）与字幕轨；点击即可实时切换音轨、切换字幕或关闭字幕，无需重载播放器。\n· 色彩与 HDR 映射：播放器设置新增「色调映射」（自动 / BT.2390 / Hable / Mobius / Reinhard / 裁剪 / Spline）、「目标峰值」（自动 / 100–1000 nits）、「HDR 峰值」（自动 / 计算 / 不计算）三项；仅作用于 HDR 与广色域画面，SDR 源不受影响，保存后立刻应用到当前播放并沿用下次启动。\n· 窄屏适配：宽 ≤1340 时控制条的倍速图标收起，新增「轨道」按钮不挤占时间、音量等既有控件。",
-  "pub_date": "2026-12-22T08:39:55Z",
+  "version": "0.2.389",
+  "notes": "0.2.389 播放器画质与延迟增强：高画质渲染档、低延迟直播档、音频延时与立体声下混、独立配置隔离\n\n· 高画质渲染档：播放器设置新增「画质档」（标准 / 高画质）；高画质启用 EWA Lanczos 锐利缩放、色度 EWA Lanczos 软缩放、Mitchell 下采样、误差扩散抖动与去色带，适合审片或大屏看细节；切回标准立即恢复 mpv 默认缩放与着色。\n· 低延迟直播档：一键关闭缓存，预读降到 0.5 秒、demux 缓冲压到 32 MiB（回退缓冲 8 MiB），UDP / RTSP 直播监看更跟手；关闭后恢复 384 MiB / 30 秒缓冲。\n· 音频延时与立体声下混：新增「音频延时」（-2000 ~ 2000 毫秒，正数让声音延后、负数提前，用于补偿音响/蓝牙耳机延迟）与「立体声下混」（5.1 等多声道转双声道，同步做响度归一防削波）；播放中保存立即生效并沿用下次启动。\n· 独立配置隔离：播放器启动参数增加 --no-config，不再读取本机其他 mpv 配置和脚本，避免不同机器上硬件解码、输出、缓存等行为被外部配置悄悄改掉。\n· 设置抽屉新增「渲染与延迟」「音频」区块，保存前校验范围、恢复默认一键复位，窄屏不横向溢出。",
+  "pub_date": "2026-12-22T09:00:38Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXVCRkVTWGZjSUhQRFVEYUwxZFVuOHJyMGVNbHp0SlBXV1BmcENEaTV6ZzJKUjlMM0dBdGs2VGM0LzlGRnlKODNKSUE2UEtEL3ZxMTJPU3Jra20rTkFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTI4NzgxCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zODhfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zODgKY3hGVjV4TndnVXhMUXF0VDVrYUJIYVEwSFhPc3ltTmpJa3pWN2lwR1hSK3VBSmY4OGNGWjhBQjJWUTkvUTVzTFcwakVTUVVwdzdtYnBXcnQvNnVoQlE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.388/vqa-workbench-0.2.388-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXVFWTg2Sjg1WDZTT2V5Y2xUY3paYVEwTC9mbW5uRERLWW5PQi8yRkc2MVZpZUNia052VWlibnJ3dERGR3k5SWw4dFdianVCMFdQVXVXa1ZtWjhjMGdrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTMwMDI0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zODlfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zODkKUmFlUDNRM2t4cnBMYUR1Yy90MGp5MUNCeFVDTnMwZDUyeGlYSGJGb2ZZaEpTMTVQd0ZNVmRNOW9xRWhETmV5NHFRZzdyN1pCTlNIS2c4aXFka3RCQ1E9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.389/vqa-workbench-0.2.389-setup.exe"
     }
   }
 }
