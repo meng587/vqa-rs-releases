@@ -1,11 +1,11 @@
 {
-  "version": "0.2.396",
-  "notes": "0.2.396 vqa-cli 命令行 / AI Skill / 审片共享存储 / 播放器安全控制\n\n· vqa-cli 命令行：新增独立命令行程序，不依赖桌面界面即可执行媒体探测、TS 流扫描、静帧/黑场、音画同步、声道分析与审片打点，支持 JSON 输出与落盘。\n· AI Skill：新增 vqa-workstation 技能，覆盖核心检测、审片意见导出、桌面端本地接口（合规检测、视频分析、一致性比对、微突发、抓包预览、告警、Web 播放、知识库与 AI 对话等）。\n· 共享审片存储：桌面播放器审片抽屉与 vqa-cli 共用数据目录 shared/review_marks.json，旧版浏览器本地标记首次启动自动迁入；打开审片抽屉自动同步。\n· 独立工具命令：vqa-cli 新增 http、portscan、ping、ftps、transcode、record，脱离桌面端完成请求测试、端口扫描、连通性测试、FTPS 传输、离线转码与源录制。\n· 桌面端白名单：放行播放器安全控制（状态、暂停/继续、跳转、逐帧、倍速、音量/静音、停止）与审片标记只读查询，继续拒绝本机配置写入、报告导出、诊断收集与机器人配置。\n· 打包与发版：vqa-cli 随安装包进入 bin 目录，并纳入发版脚本自动构建；安装后 CLI 自动定位安装根目录的数据目录指针。",
-  "pub_date": "2026-12-23T00:07:07Z",
+  "version": "0.2.397",
+  "notes": "0.2.397 MCP 服务 / 设置页 MCP 说明 / 播放器自适应与帧留证\n\n· MCP 服务：新增 vqa-mcp（stdio），把 vqa-cli 的媒体探测、TS 扫描、静帧/黑场、音画同步、声道分析、审片、录制、转码、HTTP/端口/ping/FTPS 与桌面端本地接口封装为 14 个标准 MCP 工具，可直接接入豆包、WorkBuddy 等支持自定义 MCP 的 AI 工具。\n· 设置页 MCP 子页：新增 MCP 使用说明，展示程序路径、豆包与 WorkBuddy 接入步骤、14 个工具简表，支持一键复制程序路径与 WorkBuddy 配置。\n· 打包：vqa-mcp.exe 随安装包进入 bin 目录，发版脚本自动构建。\n· 帧留证：播放器单帧操作改为「帧留证」，PNG 作留证、单帧 TS 仅作存根，不再把单帧样本送入码流分析等模块，改为提示片段送检。\n· 播放器窄宽度适配：底部控制条与顶栏工具条按实际宽度逐级收紧，窄窗口下不再裁掉设置按钮或出现空白轨道图标。\n· Skill 说明：补充单帧样本不要送分析的边界、直播/本地采样命令及播放器接口白名单边界。",
+  "pub_date": "2026-12-23T03:07:44Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXBjL3RmS1Fpc3pJOVFYb0NYazlaMHdUNHdzcXR5bitQNVNSNzBjUUszMFlVUFNyTjlzVzBDOEZ3UUJGOExHMzFKdUlDUlpENWY3QUVmbHlIWitpMVFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTg0NDEzCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zOTZfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zOTYKYTVSRHVOUDVFbFBQeWRTUWVCcFRGaUJYdUVlT3J6UnhHc3JVUk9KaEZuYmdyZ2xoNm95K3prVEJOQTU4d1JWK2x3RndoUWx2cDNzSTdPM2V4d0loQVE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.396/vqa-workbench-0.2.396-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXBpOEpVMmxuekdadmlFYVo2Qy9lMFg3ZGhOWDR0dVl5WC8zMmhwTUEvNFR1UklmaUdIYW9lRERKelJFczJTekl4SE5RN25HK2NEb3RCMWdkYnQ4SkFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTk1MjUwCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zOTdfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zOTcKbjh5TU5VN0pRVmR2dGdFaUlONGhMS3hzT2FRN3ZBZnV6M1JLYVdtaUFWdUMzR3FaUUhrMHh3RzgrY0tTL0JUZHlyWUszRVFwMzJuZzBJTFFMeGQ5RFE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.397/vqa-workbench-0.2.397-setup.exe"
     }
   }
 }
