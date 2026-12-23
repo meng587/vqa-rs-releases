@@ -1,11 +1,11 @@
 {
-  "version": "0.2.399",
-  "notes": "0.2.399 智能体计划可编辑、失败建议与任务自愈\n\n· 计划编辑：生成计划后可直接修改步骤参数与标题、上下调整顺序、停用/启用或删除步骤；自动校验依赖顺序和 $步骤 引用，停用步骤不会提交执行。\n· 任务自愈：检测类工具遇到临时错误自动重试一次；失败或取消任务可从后台任务「继续执行」断点续跑；实时流命中异常条件自动复测留证并写入报告。\n· 失败建议：常见错误（连接被拒绝、超时、无数据、路径不存在、参数缺失等）附带处置建议，显示在计划区与后台任务面板。",
-  "pub_date": "2026-12-23T07:34:50Z",
+  "version": "0.2.400",
+  "notes": "0.2.400 Skill 随安装包附带并支持一键导出\n\n· Skill 随包：设置 → Skill 页显示的 vqa-workstation 目录已集成进安装包，安装目录下的 skills\\vqa-workstation 可直接导入使用，不再需要单独找源码仓库。\n· 导出 Skill：设置 → Skill 页新增「导出 Skill（zip）」按钮，选择保存位置即可生成 vqa-workstation-skill.zip（含 SKILL.md 与 references），解压后直接导入支持 Skill 的 AI 助手。\n· 路径动态展示：Skill 页按当前安装目录显示随包 Skill 路径，MCP 与 CLI 路径展示保持同步。",
+  "pub_date": "2026-12-23T08:00:53Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWtyNlNjTTRZZlE2L1M4K1pPYXRKMFZzMit1RWpueHppeldtSzZBYnl4eThQQWFONTZqYUh3aVd1Rk95TDc2cjF2SmhLQ2xIby9XVzFFSkY1TzlTbmcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDExMjc2CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zOTlfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zOTkKT1J2YXVSUkwvaDEvOUdkenFTT0xNbWhVY09lLzNrNlhSTzVCSlNvTUI4dnpWNDJpWGU2SFMyUzR3ZFZOYy8xa2ltODFaNFY3Zk1GNmFVM3VDV01PQ1E9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.399/vqa-workbench-0.2.399-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXVtMVo4bHVDYzQ5YWRaT2FNU1V1aUQ1bWNkbXRoU01XZ2k1TGJReTRuWU9BZ3dzRm90WFluUkxmTjkxQUxzSXZqNHhpMlZQMWNCZzk2T2wwK2JvUGdJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDEyODUxCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi40MDBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi40MDAKUkw2RG13TlR3U3hxNGRIQzJZektDVkJsU2tCS2V3ZStVa05NUXRjTGloWnRFSnVWdzFsVVplbkp1S3NQcDB3Uk93WENvNnVManpUNWVwdUdnckNCQkE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.400/vqa-workbench-0.2.400-setup.exe"
     }
   }
 }
