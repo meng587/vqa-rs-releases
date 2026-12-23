@@ -1,11 +1,11 @@
 {
-  "version": "0.2.395",
-  "notes": "0.2.395 播放器 P7+P8：审片打点 / 审片意见导出 / 进度条标记\n\n· 审片打点：顶栏「打点」或按快捷键 N 给当前帧打点，记录时间码与帧号（按实际输出帧率），并自动保存当前帧 PNG 截图；底部提示并更新审片徽标计数，打点不打断当前播放画面。\n· 审片抽屉：顶栏「审片」打开，标记按来源分别保存（切换来源或重启后仍保留），支持点击时间码回跳、选择问题类型（画面 / 字幕 / 声音 / 台标·包装 / 其他）、填写问题说明、查看截图、删除单条与两步确认清空当前来源；修改类型和说明自动保存。\n· 审片意见导出：一键导出 Markdown（审片意见_来源_时间戳.md），包含来源、生成时间、标记数量，以及每条的时间码、帧号、问题类型、问题描述与截图路径，导出前自动等待截图保存完成。\n· 进度条审片标记：在播放进度条上按总时长比例显示当前来源的审片标记，按问题类型着色；悬停显示时间码、类型与说明摘要，点击直接跳转对应时间；增删改、清空、切换来源自动同步，直播或未起播时自动隐藏。\n· 播放器窄屏适配：1499px 及以下来源栏按钮收为图标、控制条隐藏文字，修复 1366×768 等常见笔记本分辨率下来源栏与控制条被裁切的问题；审片空态引导同步指向顶部「打点」。\n· 验证：前端命令契约检查与构建通过；无头 Chrome 交互验证 88 项全部通过（审片打点与截图、抽屉编辑/回跳/导出/清空、进度条标记位置/着色/点击跳转、1366/1500/1200 宽度无溢出及既有 P5/P6 回归），并目视检查验证截图。",
-  "pub_date": "2026-12-22T23:06:45Z",
+  "version": "0.2.396",
+  "notes": "0.2.396 vqa-cli 命令行 / AI Skill / 审片共享存储 / 播放器安全控制\n\n· vqa-cli 命令行：新增独立命令行程序，不依赖桌面界面即可执行媒体探测、TS 流扫描、静帧/黑场、音画同步、声道分析与审片打点，支持 JSON 输出与落盘。\n· AI Skill：新增 vqa-workstation 技能，覆盖核心检测、审片意见导出、桌面端本地接口（合规检测、视频分析、一致性比对、微突发、抓包预览、告警、Web 播放、知识库与 AI 对话等）。\n· 共享审片存储：桌面播放器审片抽屉与 vqa-cli 共用数据目录 shared/review_marks.json，旧版浏览器本地标记首次启动自动迁入；打开审片抽屉自动同步。\n· 独立工具命令：vqa-cli 新增 http、portscan、ping、ftps、transcode、record，脱离桌面端完成请求测试、端口扫描、连通性测试、FTPS 传输、离线转码与源录制。\n· 桌面端白名单：放行播放器安全控制（状态、暂停/继续、跳转、逐帧、倍速、音量/静音、停止）与审片标记只读查询，继续拒绝本机配置写入、报告导出、诊断收集与机器人配置。\n· 打包与发版：vqa-cli 随安装包进入 bin 目录，并纳入发版脚本自动构建；安装后 CLI 自动定位安装根目录的数据目录指针。",
+  "pub_date": "2026-12-23T00:07:07Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWpXMy9qcGhMYVl1VEM4YzJsbHhJNkpUd1BRTHZySlpnc3oxY1Z6emlGODZLakVmOWhVbXY4dU1tL0lhVm8zc2JGdVlMMjN2VUhCajN1SU5HZms5bXdFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTgwNzkxCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zOTVfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zOTUKRGlBUGY2YUlVL3RrOXVQamNVNXRDbkNYL3FqYmNZSXdORHNFZWk0eFU5cFliQ25ESHl2THBJelp6MFhIRlN2R3RSc2V0bm9rM1hGZC9XcHQxMUNPQUE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.395/vqa-workbench-0.2.395-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXBjL3RmS1Fpc3pJOVFYb0NYazlaMHdUNHdzcXR5bitQNVNSNzBjUUszMFlVUFNyTjlzVzBDOEZ3UUJGOExHMzFKdUlDUlpENWY3QUVmbHlIWitpMVFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTg0NDEzCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zOTZfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zOTYKYTVSRHVOUDVFbFBQeWRTUWVCcFRGaUJYdUVlT3J6UnhHc3JVUk9KaEZuYmdyZ2xoNm95K3prVEJOQTU4d1JWK2x3RndoUWx2cDNzSTdPM2V4d0loQVE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.396/vqa-workbench-0.2.396-setup.exe"
     }
   }
 }
