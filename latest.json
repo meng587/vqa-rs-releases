@@ -1,11 +1,11 @@
 {
-  "version": "0.2.397",
-  "notes": "0.2.397 MCP 服务 / 设置页 MCP 说明 / 播放器自适应与帧留证\n\n· MCP 服务：新增 vqa-mcp（stdio），把 vqa-cli 的媒体探测、TS 扫描、静帧/黑场、音画同步、声道分析、审片、录制、转码、HTTP/端口/ping/FTPS 与桌面端本地接口封装为 14 个标准 MCP 工具，可直接接入豆包、WorkBuddy 等支持自定义 MCP 的 AI 工具。\n· 设置页 MCP 子页：新增 MCP 使用说明，展示程序路径、豆包与 WorkBuddy 接入步骤、14 个工具简表，支持一键复制程序路径与 WorkBuddy 配置。\n· 打包：vqa-mcp.exe 随安装包进入 bin 目录，发版脚本自动构建。\n· 帧留证：播放器单帧操作改为「帧留证」，PNG 作留证、单帧 TS 仅作存根，不再把单帧样本送入码流分析等模块，改为提示片段送检。\n· 播放器窄宽度适配：底部控制条与顶栏工具条按实际宽度逐级收紧，窄窗口下不再裁掉设置按钮或出现空白轨道图标。\n· Skill 说明：补充单帧样本不要送分析的边界、直播/本地采样命令及播放器接口白名单边界。",
-  "pub_date": "2026-12-23T03:07:44Z",
+  "version": "0.2.398",
+  "notes": "0.2.398 设置页路径动态读取\n\n· MCP 页：程序位置、WorkBuddy 配置与「复制程序路径」按当前程序安装目录动态生成，不再写死 D 盘路径。\n· Skill 页：CLI 路径按实际安装目录动态显示；源码仓库位置改为相对路径，并注明安装包未附带 Skill 文件。\n· 文档：MCP 说明同步更新，默认安装目录仅作示例，实际以设置页显示为准。",
+  "pub_date": "2026-12-23T03:52:28Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXBpOEpVMmxuekdadmlFYVo2Qy9lMFg3ZGhOWDR0dVl5WC8zMmhwTUEvNFR1UklmaUdIYW9lRERKelJFczJTekl4SE5RN25HK2NEb3RCMWdkYnQ4SkFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTk1MjUwCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zOTdfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zOTcKbjh5TU5VN0pRVmR2dGdFaUlONGhMS3hzT2FRN3ZBZnV6M1JLYVdtaUFWdUMzR3FaUUhrMHh3RzgrY0tTL0JUZHlyWUszRVFwMzJuZzBJTFFMeGQ5RFE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.397/vqa-workbench-0.2.397-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWlGMGZTOVJZV3J6eTMrVzZTa05rT2haWkVjU1Y3ck5jQUpVdktMb0FPYW0zbE8zQW5HcW82ZHRGVk95QXFOcWIycFdoTTR4ZEd0SmF2M08rZkdkMHdJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTk3OTM0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zOThfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zOTgKUDFHZGJodUx4ZVhDelNrUlNTMEUxYnJCT083UkxidDZyRk5CVDV4L09sa3Fzcml2aENUUjROTWxCQXN2RFF2cUYyR1lHRWZQZWNtYmRFOWZGZ3d1Qmc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.398/vqa-workbench-0.2.398-setup.exe"
     }
   }
 }
