@@ -1,11 +1,11 @@
 {
-  "version": "0.2.398",
-  "notes": "0.2.398 设置页路径动态读取\n\n· MCP 页：程序位置、WorkBuddy 配置与「复制程序路径」按当前程序安装目录动态生成，不再写死 D 盘路径。\n· Skill 页：CLI 路径按实际安装目录动态显示；源码仓库位置改为相对路径，并注明安装包未附带 Skill 文件。\n· 文档：MCP 说明同步更新，默认安装目录仅作示例，实际以设置页显示为准。",
-  "pub_date": "2026-12-23T03:52:28Z",
+  "version": "0.2.399",
+  "notes": "0.2.399 智能体计划可编辑、失败建议与任务自愈\n\n· 计划编辑：生成计划后可直接修改步骤参数与标题、上下调整顺序、停用/启用或删除步骤；自动校验依赖顺序和 $步骤 引用，停用步骤不会提交执行。\n· 任务自愈：检测类工具遇到临时错误自动重试一次；失败或取消任务可从后台任务「继续执行」断点续跑；实时流命中异常条件自动复测留证并写入报告。\n· 失败建议：常见错误（连接被拒绝、超时、无数据、路径不存在、参数缺失等）附带处置建议，显示在计划区与后台任务面板。",
+  "pub_date": "2026-12-23T07:34:50Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWlGMGZTOVJZV3J6eTMrVzZTa05rT2haWkVjU1Y3ck5jQUpVdktMb0FPYW0zbE8zQW5HcW82ZHRGVk95QXFOcWIycFdoTTR4ZEd0SmF2M08rZkdkMHdJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTk3OTM0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zOThfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zOTgKUDFHZGJodUx4ZVhDelNrUlNTMEUxYnJCT083UkxidDZyRk5CVDV4L09sa3Fzcml2aENUUjROTWxCQXN2RFF2cUYyR1lHRWZQZWNtYmRFOWZGZ3d1Qmc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.398/vqa-workbench-0.2.398-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWtyNlNjTTRZZlE2L1M4K1pPYXRKMFZzMit1RWpueHppeldtSzZBYnl4eThQQWFONTZqYUh3aVd1Rk95TDc2cjF2SmhLQ2xIby9XVzFFSkY1TzlTbmcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDExMjc2CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi4zOTlfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi4zOTkKT1J2YXVSUkwvaDEvOUdkenFTT0xNbWhVY09lLzNrNlhSTzVCSlNvTUI4dnpWNDJpWGU2SFMyUzR3ZFZOYy8xa2ltODFaNFY3Zk1GNmFVM3VDV01PQ1E9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.399/vqa-workbench-0.2.399-setup.exe"
     }
   }
 }
