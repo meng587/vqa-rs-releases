@@ -1,11 +1,11 @@
 {
-  "version": "0.2.401",
-  "notes": "0.2.401 Skill 导出增强与打包校验\n\n· 导出说明：导出的 zip 里附带 README.txt，写明解压后放哪、目标技能目录、CLI 位置与版本要求；默认文件名带版本号（vqa-workstation-skill-0.2.401.zip），多版本不会混。\n· Web 端提示：本地 Web 服务下「导出 Skill」按钮置灰并提示回桌面端操作，点击不再落到白名单拒绝文案。\n· 版本徽标：设置 → Skill / MCP 页的版本角标改为按当前程序版本显示，不再固定写 v0.2.396+。\n· 打包校验：打包前核对 skills\\vqa-workstation 的每个文件都已在 tauri.conf.json 中声明，漏声明直接失败，避免 Skill 文件悄悄不随包。\n· Skill 文档：SKILL.md 补充随包位置与换盘安装时的 CLI 查找顺序。",
-  "pub_date": "2026-12-23T23:45:02Z",
+  "version": "0.2.402",
+  "notes": "0.2.402 Skill 一键导入本机豆包与副本状态检查\n\n· 一键导入：设置 → Skill 新增「导入到本机豆包技能」，把随包 Skill 同步到豆包用户技能目录（自动定位 .doubao\\agent_mode\\workspace\\.user_skills\\vqa-workstation），覆盖旧版本并清理多余文件，重启豆包即生效。\n· 副本状态：页面直接显示「未安装 / 已是最新 / 副本落后（缺 N 个文件、N 个有更新）」，不用再手工比对哈希。\n· 便捷按钮：新增「复制路径」「打开文件夹」，排查和分发时不用自己翻安装目录。\n· Skill 版本号：SKILL.md 增加 version 字段并随程序版本自动写入，方便判断手上副本是否最新。\n· Web 端：导入/导出按钮在网页端置灰并提示回桌面端操作。",
+  "pub_date": "2026-12-24T00:13:24Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW1vRHJ6MTgrNVBmd0pjMkhUNzdNVEV5YTR2S01Mc1FMQjNVSjdVNlVsN1N6RUlaV0RuQVcvMVFVcnM3SmdoTlBFVm9hbFQ0SXZsalFMZmVCa1VzcFF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDY5NDk5CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi40MDFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi40MDEKNFYybWFBNlFkWnpmNEhYeEt4Uk9UZithb3IxV09vT1VrRGxHZGlpVTZ0UlpOYlIzOG1wcE1jQkFBcXR0UHpydTQ0QjZWNzhuZ25OZnVhL1JPNkJIQ0E9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.401/vqa-workbench-0.2.401-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXFoZDZNSGhJODk3YlM4QWlvVmNNdS9ZcnpGS0UrM1BnYk5nU2NOSGZyT1VnNjZPbHNiT3BmdFBXZFlZcFh1VlRKQzllMVJRdCtDRC8wVHMyb3pMQndZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDcxMjAyCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi40MDJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi40MDIKdVlMTHFyT1k3ZURDeXRKODFWTnhWenNpWlZ5M1A3L2tjaXFMMmk1a0liOFY1QzlwOFZxQ2tQNElQckZ2akduQTVzUVIyMVUxZG9qLy9QTmY1TUNLQWc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.402/vqa-workbench-0.2.402-setup.exe"
     }
   }
 }
