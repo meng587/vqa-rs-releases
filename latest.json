@@ -1,11 +1,11 @@
 {
-  "version": "0.2.404",
-  "notes": "0.2.404 播放器设置恢复默认补齐输出根目录\n\n· 「恢复默认」现在会一并清空输出根目录：此前根目录若设过，点恢复默认再保存，根目录仍生效、截图/录像/片段三个子目录继续被忽略，容易误以为没生效。\n· 清空后三项单项目录立即回到可编辑状态，保存时 outputRoot 为空，回到各自默认目录。",
-  "pub_date": "2026-12-24T02:01:46Z",
+  "version": "0.2.405",
+  "notes": "0.2.405 智能体会查日志与上次结果，Skill 补故障速查\n\n· 智能体新增两个只读工具：logs.tail（运行日志尾部，可按关键字过滤，只读最后 256 KB）、results.last（最近任务的分步结果、错误原文与处置建议）。问“片段送检为什么失败”“上次那路卡在哪一步”，不再靠猜。\n· 智能体只读工具清单与系统提示同步扩充，本机/云端两种模式都生效；知识库关闭时仍不提供 kb.search。\n· 随包 Skill 补齐 0.2.402～0.2.404 的能力说明：--skill-check 自检、Skill 导出/导入与豆包副本 synced/stale 状态、片段与帧留证目录（默认 Videos\\vqa_clips，可改）。\n· Skill 新增「故障速查」表（本地接口连不上、本机模型未运行、AVS2 取不到画面、单帧样本指标为 0、组播绑定失败等）与命令全集入口（vqa-cli --help），减少按旧文档硬套。\n· 修正智能体工具层文件头的过期注释（曾写着 3 个工具未实现，实际 38 个全部已实现）。",
+  "pub_date": "2026-12-24T07:29:32Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWdnNWc3eFUrVkpwYVN2dUZ1a0lJZ29DcUNlOUJEOW8vYVZiK1RuUmxqTVJGYVl5azgyb05tVk5JTk4wcEd3TGdYVmhxTVh0TWlaR0ZpL0tPU0ZDZHdRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDc3NzAzCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi40MDRfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi40MDQKMWU1dDhUYzNuSEFxTFRaU2UyQVdhd2RKNzZJN0Fndm1Sc2xmSUVIWlBGSHZlYlQrb1dXMk1Ca04wL1NIdHVhUHJkb3NnNWtpeDBrODJ3dEt0QlJGQ3c9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.404/vqa-workbench-0.2.404-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXQvN3VZS2RPYWlmZGF5K0tadlZMdURpbWlMaU5Ia3RZdUZrYzNFQUNQcjJ3RGhVUmpWc1dFaG1qQ1B6R3Z2U0tLL0hFQU9Sc2hTenAySEppS1RHWUFZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDk3MzY5CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi40MDVfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi40MDUKekUxVWRCS1h6czJkcGRkOHU2OGpXaHpQcnAwVG1peE9sdEo4U2ZBUW02K2NrQ3BUK0kxM2lYQlU3bmh4aCs5Z3d2SE5vZi9USVpuWGdyQ3VmZUFJQXc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.405/vqa-workbench-0.2.405-setup.exe"
     }
   }
 }
