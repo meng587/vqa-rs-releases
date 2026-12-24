@@ -1,11 +1,11 @@
 {
-  "version": "0.2.403",
-  "notes": "0.2.403 片段送检兜底与留证目录自定义\n\n· 片段与帧留证目录：设置 → 播放器 → 输出目录新增独立项，可自选存放位置；留空仍为「视频\\vqa_clips」，设了输出根目录时随根目录走 clips 子目录。\n· 片段送检更抗源：直播/组播源封装 TS 失败时同样回退重编码（libopenh264 + AAC），不再只对本地文件兜底；AVS2 等私有流也能截出可送检片段。\n· 报错能定位：截取失败的提示带上来源地址与落地目录，并同时写入事件流与 vqa.log。\n· 当前帧留证提示补充存放位置入口说明。\n· 新增无窗口自检入口 vqa-tauri.exe --skill-check [--apply]：直接对本机豆包技能目录跑状态检查/导入，装包后可不开界面验证 Skill 落盘链路。",
-  "pub_date": "2026-12-24T01:32:54Z",
+  "version": "0.2.404",
+  "notes": "0.2.404 播放器设置恢复默认补齐输出根目录\n\n· 「恢复默认」现在会一并清空输出根目录：此前根目录若设过，点恢复默认再保存，根目录仍生效、截图/录像/片段三个子目录继续被忽略，容易误以为没生效。\n· 清空后三项单项目录立即回到可编辑状态，保存时 outputRoot 为空，回到各自默认目录。",
+  "pub_date": "2026-12-24T02:01:46Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWpBSm16Tm9MKzBoTllmdWxhQlQrTkdDc1JhNnJKMTVhcThQY1NxL2RsNnJ2bzd3cVZ4TE9BOG12ZHQ3Ny9JNHo3UWVTd3Erb2lZRzlwR09ycklyS3d3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDc1OTcxCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi40MDNfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi40MDMKWWZGWVQ1NDlmdFlCeHlpcVRraWNyRy9jMlFrc1MvUi9ucFVIN1IwaGxuUkZ2ZlVMaTBsby8xd3RHVjVBZkwvYlFvRWZvZ3l3VUJablBrSHpFL2JmQ3c9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.403/vqa-workbench-0.2.403-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWdnNWc3eFUrVkpwYVN2dUZ1a0lJZ29DcUNlOUJEOW8vYVZiK1RuUmxqTVJGYVl5azgyb05tVk5JTk4wcEd3TGdYVmhxTVh0TWlaR0ZpL0tPU0ZDZHdRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDc3NzAzCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi40MDRfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi40MDQKMWU1dDhUYzNuSEFxTFRaU2UyQVdhd2RKNzZJN0Fndm1Sc2xmSUVIWlBGSHZlYlQrb1dXMk1Ca04wL1NIdHVhUHJkb3NnNWtpeDBrODJ3dEt0QlJGQ3c9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.404/vqa-workbench-0.2.404-setup.exe"
     }
   }
 }
