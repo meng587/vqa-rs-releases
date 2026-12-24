@@ -1,11 +1,11 @@
 {
-  "version": "0.2.405",
-  "notes": "0.2.405 智能体会查日志与上次结果，Skill 补故障速查\n\n· 智能体新增两个只读工具：logs.tail（运行日志尾部，可按关键字过滤，只读最后 256 KB）、results.last（最近任务的分步结果、错误原文与处置建议）。问“片段送检为什么失败”“上次那路卡在哪一步”，不再靠猜。\n· 智能体只读工具清单与系统提示同步扩充，本机/云端两种模式都生效；知识库关闭时仍不提供 kb.search。\n· 随包 Skill 补齐 0.2.402～0.2.404 的能力说明：--skill-check 自检、Skill 导出/导入与豆包副本 synced/stale 状态、片段与帧留证目录（默认 Videos\\vqa_clips，可改）。\n· Skill 新增「故障速查」表（本地接口连不上、本机模型未运行、AVS2 取不到画面、单帧样本指标为 0、组播绑定失败等）与命令全集入口（vqa-cli --help），减少按旧文档硬套。\n· 修正智能体工具层文件头的过期注释（曾写着 3 个工具未实现，实际 38 个全部已实现）。",
-  "pub_date": "2026-12-24T07:29:32Z",
+  "version": "0.2.406",
+  "notes": "0.2.406 任务总时长按计划估算，新增智能体工具一致性校验\n\n· 智能体任务的总时长上限不再固定 1800 秒：按计划里每一步的预计耗时求和（分析/合规 180 秒、一致性比对 240 秒、转码 300 秒、模型下载 1800 秒等），加 25% 与 120 秒收尾，下限 10 分钟、上限 2 小时。多路巡检不会被墙钟半路掐断，单步起播失败也不必等半小时才判死。\n· 新增 tools\\check-agent-tools.mjs：校验「模型能排的工具清单 / 执行分支 / 设备类工具」三者一致，并已接入发版流程。此前 datadir.migrate 有实现但未登记清单，属于模型永远排不到、也无提示的静默缺口；现按「仅内部、不开放给模型」显式标注。\n· 修复打流相关单测在并行跑全量时随机失败：这些用例共用全局打流状态，并行时互相顶掉会话，表现为「限速值不达标」的假失败，现已串行化。\n· 全量单测 277 项通过；命令契约（305/252/105）、Agent 工具一致性、Skill 示例（34 命令 58 参数）全部通过。",
+  "pub_date": "2026-12-24T07:50:27Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXQvN3VZS2RPYWlmZGF5K0tadlZMdURpbWlMaU5Ia3RZdUZrYzNFQUNQcjJ3RGhVUmpWc1dFaG1qQ1B6R3Z2U0tLL0hFQU9Sc2hTenAySEppS1RHWUFZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDk3MzY5CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi40MDVfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi40MDUKekUxVWRCS1h6czJkcGRkOHU2OGpXaHpQcnAwVG1peE9sdEo4U2ZBUW02K2NrQ3BUK0kxM2lYQlU3bmh4aCs5Z3d2SE5vZi9USVpuWGdyQ3VmZUFJQXc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.405/vqa-workbench-0.2.405-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW9kYXcwTElUZHVKYTVUekhiSGtUUmZNRGtGZDNwUWF4YTNERGZRa3gzdXRRT00rcy8rTThvU0FRNE9jZXp5elNya3dRNUNCd1JoZVhGcDVrNVJKbHdvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDk4NjEzCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi40MDZfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi40MDYKZXZQb0s0eHdzSXFIMWJrREVodWR2R2YyV3Y4Nkd0MmZXaURLR3lKZGRxaFJybjRXekllNUNMdENhRVdNekZacWxQMHQ2QUo5N0FlaDBIN1lhSjFaQnc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.406/vqa-workbench-0.2.406-setup.exe"
     }
   }
 }
