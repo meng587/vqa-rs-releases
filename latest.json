@@ -1,11 +1,11 @@
 {
-  "version": "0.2.406",
-  "notes": "0.2.406 任务总时长按计划估算，新增智能体工具一致性校验\n\n· 智能体任务的总时长上限不再固定 1800 秒：按计划里每一步的预计耗时求和（分析/合规 180 秒、一致性比对 240 秒、转码 300 秒、模型下载 1800 秒等），加 25% 与 120 秒收尾，下限 10 分钟、上限 2 小时。多路巡检不会被墙钟半路掐断，单步起播失败也不必等半小时才判死。\n· 新增 tools\\check-agent-tools.mjs：校验「模型能排的工具清单 / 执行分支 / 设备类工具」三者一致，并已接入发版流程。此前 datadir.migrate 有实现但未登记清单，属于模型永远排不到、也无提示的静默缺口；现按「仅内部、不开放给模型」显式标注。\n· 修复打流相关单测在并行跑全量时随机失败：这些用例共用全局打流状态，并行时互相顶掉会话，表现为「限速值不达标」的假失败，现已串行化。\n· 全量单测 277 项通过；命令契约（305/252/105）、Agent 工具一致性、Skill 示例（34 命令 58 参数）全部通过。",
-  "pub_date": "2026-12-24T07:50:27Z",
+  "version": "0.2.407",
+  "notes": "本版把「转码与解码」这一条链从头到尾补齐：解码更快、缩放不回读、并发有护栏、编码更省码率，另外新增加密/DRM 识别与播放器解码可调。\n\n一、加密 / DRM 识别\n- 新增 drm 检测：TS 里读 CAS 参数（CAT/CA_descriptor、加扰包），MP4 里读 CENC（pssh、encv/enca、KID）；CLI 与报告都能出结论，密钥通道活动可看流里在请求什么。\n\n二、播放器解码可调\n- 设置新增「解码方式（自动/硬解/软解）」「10bit 输出」「严格不丢帧」；起播与运行时都生效，AVS2 分析链默认按 10bit 解，需要时可用环境变量压回 8bit。\n- 设置可导出/导入（换机器直接搬），AI 报告的「播放器抽检」段会写本机解码路径。\n\n三、转码硬解与能力探测\n- 直播/离线转码都能选解码加速：auto 按编码器自动挑 cuda（配 NVENC）或 d3d11va，起流 25 秒零帧会自动退回软解重试一次。\n- doctor 新增 hwdec 段（文本 + --json），换机器先看这一段就知道能不能硬解、能不能 GPU 内缩放。\n\n四、GPU 内缩放\n- NVENC + 降分辨率时自动走 -hwaccel_output_format cuda + scale_cuda，4K 帧不回读内存。实测 4K50 HEVC→1080p：软解 CPU 34.16s / 硬解回读 17.42s（更慢）/ GPU 内缩放 1.33s。\n\n五、并发护栏（本版重点）\n- 按本机能力给「建议 N 路 / 上限 M 路」：有 NVENC 按 8 路会话算（建议 6），没有按核数估；doctor 直接打出这一行，界面并发选项跟着上限走。\n- 帧数连续 20 秒不涨标「转码停滞」并提示降路数，帧数恢复自动撤掉。超过 NVENC 会话上限时 ffmpeg 不报错也不出帧，这一条就是给这种「静默挂死」兜底的。\n\n六、NVENC 空间 AQ\n- NVENC 固定带 -spatial-aq 1 -aq-strength 8：实测同码率 SSIM 0.99749→0.99763、耗时不变；低档还会把冲过码率的体积压回目标值（22.1MB→19.7MB）。\n- 实测结论也写进文档：预设往上升不等于画质更好，所以三档仍是 p1/p4/p7，只统一加 AQ。",
+  "pub_date": "2026-12-27T01:12:15Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZW9kYXcwTElUZHVKYTVUekhiSGtUUmZNRGtGZDNwUWF4YTNERGZRa3gzdXRRT00rcy8rTThvU0FRNE9jZXp5elNya3dRNUNCd1JoZVhGcDVrNVJKbHdvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDk4NjEzCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi40MDZfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi40MDYKZXZQb0s0eHdzSXFIMWJrREVodWR2R2YyV3Y4Nkd0MmZXaURLR3lKZGRxaFJybjRXekllNUNMdENhRVdNekZacWxQMHQ2QUo5N0FlaDBIN1lhSjFaQnc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.406/vqa-workbench-0.2.406-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWpib0RVM29JbFhCT1RVTC90VnA4bUY0SEhhVUJLd1NCNDEyeExkS1Jtdi9Yc3VKbFdaS0xkMU1VRi91blphMFZ6RXdvRUFQU3kveU5FV2ZjZlp2T0FBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MzMzOTMwCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi40MDdfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi40MDcKL1JCTDhQdUltaGljanpyazE0N0daMkIrUGd3Vy9BTjlRZFVMNjlRVWx1TTBaLzVLMDVGNDhaN3AxUFlRZ09OVkRTS2gwa0FzM1Vzd0NzMVVMWDZaRHc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.407/vqa-workbench-0.2.407-setup.exe"
     }
   }
 }
