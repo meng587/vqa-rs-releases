@@ -1,11 +1,11 @@
 {
-  "version": "0.2.409",
-  "notes": "本版只做一件事：播放器（mpv 子进程）崩了能自己站起来，不用再手动点一次播放。\n\n一、崩了自动重启，接着原来的位置播\n- 以前 mpv 被 GPU 驱动重置、或自己异常退出，界面只留一句「mpv 已退出（崩溃或被关闭）」，得手动重新点播放、重新找位置。\n- 现在自动拉起：新起一个 mpv、接回原来的视频窗口，**直放本地文件/点播时回到崩溃前的位置续播**（小于 5 秒不值得续，直接从头）。\n- 走转码桥的（直播 8K 降级、AVS/AVS2 桥）不重开源，继续读还在跑的那条桥地址——崩溃只是换了播放器，转码进程不受影响。\n- 原来暂停着的，重连后仍是暂停态，不会自己动起来。\n\n二、什么时候不重启（这三条是刻意设的）\n- 用户已经停止/切源/播完（播放地址已清空）：不重启，免得\"明明停了又自己亮起来\"。\n- 同一场播放最多 3 次：防止「起→崩→起」无限循环把界面卡在提示条上。\n- 拉起后 15 秒内又崩：不再试第二次。这类基本是 mpv 本身解不了的源（如 8K 10-bit AVS2 直放），再拉也是反复闪黑，不如老实停在报错上让用户换源。\n\n三、界面上怎么看\n- 崩溃当次：提示条写「播放器意外退出，已自动重连（第 N 次），从 mm:ss 续播」，事件流里同时留一条带「原进程已退出」的记录。\n- 之后常驻：状态条出现红色「重连 ×N」小标（鼠标停上去写明本次播放崩过几次、该看哪个日志），N 不会自己清零，换源/重新起播才归零——留着才知道这场播放到底稳不稳。\n\n四、验证\n- 新增两条单测覆盖决策：还在播才重启、配额 3 次、播完/停止不重启；以及「秒崩两次不再试、稳定 15 秒后再崩继续拉」。\n- 编译 0 告警；vqa-tauri 280 用例通过（原 278 + 新增 2）。\n- 重启走的还是「懒启动 + loadfile 续播」这条既有路径（用户手动再点播放就是同一条），不是新写的旁路，视频窗口句柄沿用原槽位。",
-  "pub_date": "2026-12-27T02:48:17Z",
+  "version": "0.2.410",
+  "notes": "· AVS2 4K 本地文件起播再提速：首开约 10s → 6s（首片加\"第二刀\"，桥可播 4.7s → 3.3s）\n· 修硬解表面池抽干：4K50 起播曾报 643 次 get_buffer 失败、画面卡在 1 秒，现在 0 次\n· 默认解码 auto 改为 d3d11va-copy（帧在内存、无池上限），硬解不再囤 vd 队列\n· 修分片接缝 PTS 重叠：AAC 编码延迟让首片整体后移 21ms，末帧压在下一片起点上，mpv 报 Invalid video timestamp 并丢帧；现每片统一 50ms 前置，PTS 全程单调\n· 修每 2s 一次的 Packet corrupt：分片按字节拼 TS 时 PES 在接缝被截断，每个接缝丢 1 帧；加 discontinuity 标记后归零\n· 转码关 B 帧，每片帧数与 PTS 网格严格对齐\n· 4K50 实测：出画 6.0~6.2s，播到片尾 42.8s，丢帧 0 / 停滞 0",
+  "pub_date": "2026-12-27T10:18:18Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWsvSExHWXdYT003TVFUQWN2cEZvMGRjUUxNeGl6WEVxSEo1YTEreDFGWERKQ2p4MFJIeTg4emhUdHB5SFA5Z3M5TTFyV0RUNVJWZTUzaGsvdzRmNHdZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MzM5NjgyCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi40MDlfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi40MDkKa1Rkb05CU1I0aExLNlo3aEtXMEJXM3Y5YjdSTzJQeWRrNG9GRWZBbU55T3pCTjE2ZzQ0b3dsS1lCTmJWYndZa1lCcnYvVnJQaTNGTHFKa2ZwdG1NQ1E9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.409/vqa-workbench-0.2.409-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWtlOWxtY0YzWE5EVVpsOXI5VWZHK09hOTJGOVk3SlMxNDZ5UEJhTCtiWi9XNGgxNXI1RVB2a0tkTjNXdmdtT0ZBQUNSNUxueW5GVW1xVGp5ZnpwSncwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MzY2Njk0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi40MTBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi40MTAKdWFhOW90c0tsR2xSNXNEWWIxcEpVZGNYV3F3R0NtTjhqSlhTbWc5d1lBU3FLVFpaSlJDTXk2SGc3NlIrSVlTN1hPU3pFQ3NnNkw3amVmcUxqOVNtQmc9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.410/vqa-workbench-0.2.410-setup.exe"
     }
   }
 }
