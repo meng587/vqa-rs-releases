@@ -1,11 +1,11 @@
 {
-  "version": "0.2.410",
-  "notes": "· AVS2 4K 本地文件起播再提速：首开约 10s → 6s（首片加\"第二刀\"，桥可播 4.7s → 3.3s）\n· 修硬解表面池抽干：4K50 起播曾报 643 次 get_buffer 失败、画面卡在 1 秒，现在 0 次\n· 默认解码 auto 改为 d3d11va-copy（帧在内存、无池上限），硬解不再囤 vd 队列\n· 修分片接缝 PTS 重叠：AAC 编码延迟让首片整体后移 21ms，末帧压在下一片起点上，mpv 报 Invalid video timestamp 并丢帧；现每片统一 50ms 前置，PTS 全程单调\n· 修每 2s 一次的 Packet corrupt：分片按字节拼 TS 时 PES 在接缝被截断，每个接缝丢 1 帧；加 discontinuity 标记后归零\n· 转码关 B 帧，每片帧数与 PTS 网格严格对齐\n· 4K50 实测：出画 6.0~6.2s，播到片尾 42.8s，丢帧 0 / 停滞 0",
-  "pub_date": "2026-12-27T10:18:18Z",
+  "version": "0.2.411",
+  "notes": "0.2.411\n- 修 4K 播放时「画面缩一下又恢复」：播放提示条改为悬浮在画面上（vcard 内绝对定位），不再占用文档流挤压视频框；起播时提示进出场会让视频区高度在 657/632px 间反复跳 25px，mpv 子窗跟着 resize，4K 下每次都要重建 D3D11 交换链，肉眼看就是缩一下。\n- 提示条改深色药丸底 + 毛玻璃，位于控制条上方居中，不遮挡顶部 tags 与安全框；hint/err 两种配色针对深底重挑，两种主题都读得清。\n- 收益覆盖全场景：播放中任何提示（错误、桥降级、录制提醒）都不再改变画面尺寸。\n- 真机复测：起播 0→3s 视频框高度恒定 657px，mpv 侧 Window size 只有 1052x603，抖动 6 次 → 0 次。",
+  "pub_date": "2026-12-28T01:00:01Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWtlOWxtY0YzWE5EVVpsOXI5VWZHK09hOTJGOVk3SlMxNDZ5UEJhTCtiWi9XNGgxNXI1RVB2a0tkTjNXdmdtT0ZBQUNSNUxueW5GVW1xVGp5ZnpwSncwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MzY2Njk0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi40MTBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi40MTAKdWFhOW90c0tsR2xSNXNEWWIxcEpVZGNYV3F3R0NtTjhqSlhTbWc5d1lBU3FLVFpaSlJDTXk2SGc3NlIrSVlTN1hPU3pFQ3NnNkw3amVmcUxqOVNtQmc9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.410/vqa-workbench-0.2.410-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWlONnYzenJSa2dBZWltZXN3Q1l1cEpEaEFhTkFyYlZXZ254Sjg1UVowdENERmJ6Ukk1K2Rkb1lNL1A0Y1JVcEJGVndLNUlvZjBqdDhLOFlKUlFTeEFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NDE5NTk3CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi40MTFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi40MTEKdVlxcjlWNkFuTFFoeU9zSVQzbGUzYm9zcVlrdVJnT2hqSUNOZUlOREI5OGZXWjNKRUdTRDJRTGZiYThjTzRVbldNd3Zrd0JGWXcvejI0L09jTXJoQ3c9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.411/vqa-workbench-0.2.411-setup.exe"
     }
   }
 }
