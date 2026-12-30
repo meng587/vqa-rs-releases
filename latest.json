@@ -1,11 +1,11 @@
 {
-  "version": "0.2.411",
-  "notes": "0.2.411\n- 修 4K 播放时「画面缩一下又恢复」：播放提示条改为悬浮在画面上（vcard 内绝对定位），不再占用文档流挤压视频框；起播时提示进出场会让视频区高度在 657/632px 间反复跳 25px，mpv 子窗跟着 resize，4K 下每次都要重建 D3D11 交换链，肉眼看就是缩一下。\n- 提示条改深色药丸底 + 毛玻璃，位于控制条上方居中，不遮挡顶部 tags 与安全框；hint/err 两种配色针对深底重挑，两种主题都读得清。\n- 收益覆盖全场景：播放中任何提示（错误、桥降级、录制提醒）都不再改变画面尺寸。\n- 真机复测：起播 0→3s 视频框高度恒定 657px，mpv 侧 Window size 只有 1052x603，抖动 6 次 → 0 次。",
-  "pub_date": "2026-12-28T01:00:01Z",
+  "version": "0.2.412",
+  "notes": "0.2.412\n- 合规检测新增「内容检测」页签：复用画面/音频异常筛查，覆盖黑场、静帧、纯色屏（绿屏/蓝屏/白屏）、雪花、彩条、疑似花屏/马赛克、静音段与综合响度异常；支持标准/严格/宽松/自定义规则预设与阈值配置，事件按「待复核/已确认异常/已排除」逐条人工复核并记录备注，复核结论在报告中分栏呈现，不替代参数合规判定。\n- 报告导出能力补齐：视频分析、合规检测（含批量）、一致性等模块统一导出菜单，支持 Markdown、Word（.docx）、HTML 网页报告与 CSV 明细；合规内容检测与参数合规分栏输出，批量任务可一次导出 Word 报告。\n- 算法与判定增强：一致性比对新增亮度/色度分块最差相似度与频谱/包络对齐的音频匹配，提升画面错位、局部劣化与音频失配识别；冻结检测新增纯色、彩条、雪花、绿屏与马赛克疑似筛查并补充单测；音频通道分析新增静音/削波/电平跳变时间线、声道两两相关性与可配置阈值；TS 流新增按 PID 码率统计。\n- 播放器与采集：支持选择音频输出设备；完善 1:1/200%/400% 像素视图、审片打点与导出、来源切换、播放稳定性与 HDR 相关修正；改进硬件解码并发与 1080p 输出降级判定。\n- 界面统一为「清稿工作台 V3」：采用松墨/铜/朱印纸墨色板与 204px 侧栏 + 64px 页头 + 25px 状态栏框架，播放器深色一体化、微突发改左图右事件双栏，统一来源栏、页签、卡片、弹层与按钮样式；12 个功能页面全部收口，并适配 1000×640 最小窗口（窄屏隐藏低优先级列、按钮不越界、长内容可滚动）。\n- 其他：设置页与关于页层次整理，工具与批量入口归类，修复多处窄窗溢出与对比度问题。",
+  "pub_date": "2026-12-30T07:33:48Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWlONnYzenJSa2dBZWltZXN3Q1l1cEpEaEFhTkFyYlZXZ254Sjg1UVowdENERmJ6Ukk1K2Rkb1lNL1A0Y1JVcEJGVndLNUlvZjBqdDhLOFlKUlFTeEFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NDE5NTk3CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi40MTFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi40MTEKdVlxcjlWNkFuTFFoeU9zSVQzbGUzYm9zcVlrdVJnT2hqSUNOZUlOREI5OGZXWjNKRUdTRDJRTGZiYThjTzRVbldNd3Zrd0JGWXcvejI0L09jTXJoQ3c9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.411/vqa-workbench-0.2.411-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWhCM1lqVmpkd08xVFlsZElBaXFpVGQ4STVrN0ptNy9neXplR04yS2xVeFhPU0wwR2lidHdpNk1tVnVhY1YyMitjMjJYKzd2WVhVVFRYRXhXd3czeEFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NjE2MDE4CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi40MTJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi40MTIKUHRpUGx1R1M0Zm1acXFSYXBKUnp0N3QyZGNIbVBKNkVGOFpTZ25lRGtYS29nVUVLOC9sQTE5dUxSOWo2QTllVm5aeGg5blNQVXRtSGpWaVBscWpnQ1E9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.412/vqa-workbench-0.2.412-setup.exe"
     }
   }
 }
