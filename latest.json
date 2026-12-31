@@ -1,11 +1,11 @@
 {
-  "version": "0.2.415",
-  "notes": "0.2.415\n- 合规检测「参数合规」结果页按设计稿重做为结果看板：顶部 5 张结论汇总卡（合规结论 / 检测项 / 通过 / 不合格 / 需复核）；下方左右分栏，左侧为带筛选（全部 / 不合格 / 未标注 / 通过 / 需复核）与搜索框的检测项列表，右侧为检测详情与异常汇总整改建议；检测详情展示条款依据、限值 / 要求、实测值与判定说明，选中画面类异常项时直接列出黑场、静帧、马赛克等异常时间点，底部固定「在播放器定位」按钮；异常汇总逐条列出不合格项与整改建议，点击可回选对应检测项；1000 宽窄窗自动改为上下堆叠。\n- 播放器：修复起播前短暂透出桌面的问题——确认首帧渲染后再打开视频透明洞，并丢弃在途旧快照，纯音频或无画面尺寸文件不再开洞；返回播放器页时重新盖上遮罩。",
-  "pub_date": "2026-12-31T07:27:59Z",
+  "version": "0.2.416",
+  "notes": "0.2.416\n- 统一频道列表收起后的窄轨样式：播放器、视频分析、合规检测、微突发、音画同步五个页面统一为顶部对齐的 32px 短胶囊（圆角 12px、半透明底、12px 箭头、10.5px 竖排文字），收起态列宽统一 32px、间距 8px。",
+  "pub_date": "2026-12-31T08:02:18Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWorNXIwRDRsZDFVWGZoM2s1UFNHamRXS0c0TENSTFNmRWhrZy9VZ2tibGtqK1NhbnVKZTNlUzZuY3FZelBSOHVMN2pzWDZqSW9VL3cybm5SaEZBSkFZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NzAyMDc0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi40MTVfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi40MTUKVzJ1TWtGQXhqbGgrSFhWU1JqdlRRSVRWODBlZFlxVGhuUHlReFRqbVVLMnlrd2FxRVFoYnY0Vk1PRzhuZ0pvVm9BZHNTeEliRmpWWVRLZzAvTTNzQUE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.415/vqa-workbench-0.2.415-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWtoOU8rUUV5NFM2Z0tXQ1VBK0YvNzhyYi95KzROTE5BN1ZUZnNaK0kyY3dEMTRDQjhVdjhJNlZHNU8xVEVpZ2JZbk5UWFEwWFNUbUg4Nmk5aVhVR3dZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NzA0MTIzCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi40MTZfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi40MTYKRGR3UnhMa2tUaDVGOEM1MnAzWGIrUGhJcmtIaWllZWgrVjNlWWFFWXk2aHJ2Z1RBTXBKMDMydjhCK3NIdFoxZ1V2cGNVMHREVGh4Z0R0TDFUZ3JrQVE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.416/vqa-workbench-0.2.416-setup.exe"
     }
   }
 }
