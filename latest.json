@@ -1,11 +1,11 @@
 {
-  "version": "0.2.414",
-  "notes": "0.2.414\n- 一致性比对算法增强：局部异常 verdict 合并文案，局部坏块增加持续时长/1 秒滑动窗判据；音频频谱相似度改为对数谱形 + 线性归一化能量 + 主频带辅助，包络对齐加入动态窗门控；画面/音轨偏移不可辨时输出具体原因代码，不再把不可辨读数当判据；前后端音轨包络异常阈值统一为 0.90；新增 vqa-cli consist 命令行比对。\n- 一致性比对空态改版为「待比对工作台」：未建组/未选对时展示分组与源对信息、判定口径和预览卡，随频道选择实时联动；结果态继续保留双画面预览、曲线与差异段明细。\n- 音画同步空态改版为「待检测工作台」：展示检测来源、查询参数、判定档位、相关峰预览与输出占位，随来源、参数预置与实时监测模式切换实时更新。\n- 合规检测参数合规空态改版为「待检测工作台」：展示检查项清单、检测依据与判定口径、输出预览；IPTV（表 2）15 项与有线电视（表 1）16 项随依据切换联动，来源输入/历史/浏览实时回填；开始检测、出错、出结果、切到内容检测或说明时自动恢复原界面。\n- 播放器：本地 TS 首次跳转时无损转封装带完整索引的 MKV 缓存，解决长 GOP/稀疏关键帧文件按时间码跳转漂移；修复起播空隙被误判播完导致的遮罩闪回与桌面露出；修正倍速同步回写与错误提示停留时间，起播失败不再写入最近来源。\n- 字体与界面细节：页头大标题、侧栏品牌「视听质量检测」、顶栏「来源」标签恢复内置 VQA Seal 小篆（三极小篆简）并适配 1000 窄窗；微突发、抓包、音画同步等页面空态与细节统一。",
-  "pub_date": "2026-12-31T06:25:01Z",
+  "version": "0.2.415",
+  "notes": "0.2.415\n- 合规检测「参数合规」结果页按设计稿重做为结果看板：顶部 5 张结论汇总卡（合规结论 / 检测项 / 通过 / 不合格 / 需复核）；下方左右分栏，左侧为带筛选（全部 / 不合格 / 未标注 / 通过 / 需复核）与搜索框的检测项列表，右侧为检测详情与异常汇总整改建议；检测详情展示条款依据、限值 / 要求、实测值与判定说明，选中画面类异常项时直接列出黑场、静帧、马赛克等异常时间点，底部固定「在播放器定位」按钮；异常汇总逐条列出不合格项与整改建议，点击可回选对应检测项；1000 宽窄窗自动改为上下堆叠。\n- 播放器：修复起播前短暂透出桌面的问题——确认首帧渲染后再打开视频透明洞，并丢弃在途旧快照，纯音频或无画面尺寸文件不再开洞；返回播放器页时重新盖上遮罩。",
+  "pub_date": "2026-12-31T07:27:59Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWtVTkVVSkFRN3lGWi9iVk1DS2ZYWEhxdEtKNXFtdlRVN0RGZXQ0ZGJ2dWNpdTVGS3pjU0xadit3c2gwTFQ2VFBqaVBJRCtFLzg0cThHVXBVQXhVdlFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4Njk4Mjg2CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi40MTRfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi40MTQKRTVEaGRQRGdrUnNKSWRsUEVobUFFdWJpV0JNMk5scGNiVm9zbHc3K0RXelpUOHBQYStJOENHdTVHNlArYWRnUjF5OGNHdUtDRjJ6bnNFOVBVYnQ5Q3c9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.414/vqa-workbench-0.2.414-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWorNXIwRDRsZDFVWGZoM2s1UFNHamRXS0c0TENSTFNmRWhrZy9VZ2tibGtqK1NhbnVKZTNlUzZuY3FZelBSOHVMN2pzWDZqSW9VL3cybm5SaEZBSkFZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NzAyMDc0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi40MTVfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi40MTUKVzJ1TWtGQXhqbGgrSFhWU1JqdlRRSVRWODBlZFlxVGhuUHlReFRqbVVLMnlrd2FxRVFoYnY0Vk1PRzhuZ0pvVm9BZHNTeEliRmpWWVRLZzAvTTNzQUE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.415/vqa-workbench-0.2.415-setup.exe"
     }
   }
 }
