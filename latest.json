@@ -1,11 +1,11 @@
 {
-  "version": "0.2.417",
-  "notes": "0.2.417\n- 解码器链路升级：本地 VVC 文件全面接入外挂 vvdec（播放转码桥、离线转码、一致性比对、音画同步、静帧分析），VVC 裸流后台预热缓存、起播直接复用；移除不再随包且无法接入流式链路的 uavs3dec，AVS3 继续由 ffmpeg 内置 libuavs3d 解码；解码器导入自动携带同目录 DLL，修正来源识别与「移除」按钮显示。\n- 实时转码桥增强：单段桥、本地三段链、直播三段链统一接入编码器候选回退、运行期监督和码率档位自适应；直播 AVS2 10-bit 链路修复 davs2 不支持管道输入的问题并支持自动重启/换编码器；直播抽流快速探测缩短起桥等待；播放器在桥热重启后自动重连；硬解探测改为逐 codec 实际试解一帧，并发档位覆盖 NVENC/QSV/AMF/MF。\n- 播放器与文件地址：修复 file:// 本地路径被清理破坏、硬解切换时解码队列残留导致起播变慢的问题；VVC 桥失败时回退内置解码直放。",
-  "pub_date": "2027-01-01T00:30:48Z",
+  "version": "0.2.418",
+  "notes": "0.2.418\n- 合规检测页全面优化：修复内容事件复核、收流轮询、说明页加载、异常汇总筛选、批量轮询复位与报告导出等问题；规则设置改为左栏原位展开并固定底栏；参数结果右侧改为「检测详情 / 异常汇总」双页签，详情与定位按钮不再被截断。\n- 直播转码音频增强：直播三段链新增音频中继（AAC/ADTS 本地 UDP），转码流保留音频；无音轨源自动回退纯视频链并记忆结论，避免重复启动失败。",
+  "pub_date": "2027-01-01T03:27:25Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXBoYks2VkZUQ1UyKzA1QmdBWVdZaGNVcHJYczJhS201NSt4b1Q0VVg5MWx6YUJRamR0YXFhVEk2QzZCdWZ1NlFOZDFGam5HRUFNZ3JNY3VZUlBPM0FBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NzYzNDQzCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi40MTdfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi40MTcKU3RZdHhnL2tHbTB0QlFpellWZUpwUDVlNDY3T013WUJDWkdNL1FTSkJaT1QxeHFjZzZOLysvRXUvbzdNQ0tnQytNSWY3SEMydXI4YkdtR1ZRdTNkRFE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.417/vqa-workbench-0.2.417-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWhOOThrbVBUQWhYZnlZVDkrZGFTWEtQcUhCYkVrNmNwREV2aFdCbW9EZUFIcUtVQ0NMZlJZa2V1TjZSSjdtd3F6cXVyVlhEQ29wV0tYeHRGMTk2RHdBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4Nzc0MDMwCWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi40MThfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi40MTgKQ0pORytXZTE2ek83d2twWjN6OEI4YVpxOVBINEJxQ3o1ajdDM09TM2NOOVkzQXVtdllTNUZtT0hEL2VHaWhkbS8zSzFIVHpNelM5bnFFejFTRGIwQUE9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.418/vqa-workbench-0.2.418-setup.exe"
     }
   }
 }
