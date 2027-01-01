@@ -1,11 +1,11 @@
 {
-  "version": "0.2.419",
-  "notes": "0.2.419\n- 8K AVS3 直播转码播放：修复实时解码跟不上（libuavs3d 软解约 46fps < 50fps 源）导致的持续花屏/马赛克。解码前新增「整 GOP 丢弃」节流中继与连续性计数重排：积压时整组丢帧，每丢一组画面定格约 0.5 秒但画面完整不花屏。\n- 是否接受跳帧由操作员现场决定：探测到 8K AVS3 直播源（UDP/RTP）后先弹窗选择「继续转码（跳帧监看）」或「停止播放（换机）」，不再自动起桥；播放状态栏常驻「跳帧监看 · 丢 N 组」提示，明确仅适合实时监看，不适合逐帧质检、截图取证或自动检测。\n- 合规检测事件判定优化：连续性计数（CC）单次错误不再直接判不合格，改为按指定 PID 最长无包间隔与最长无有效净荷段（>2s）判定，CC 错误仅作丢包提示；合规检测报告说明文字同步更新。",
-  "pub_date": "2027-01-01T07:51:24Z",
+  "version": "0.2.420",
+  "notes": "0.2.420\n- 修复 8K AVS3 直播播放异常闪烁并透出桌面的问题：ffprobe 探测 AVS3 时内置 libuavs3d 会向标准输出打印版本横幅、破坏 JSON 解析，导致探测失败并绕过 8K 跳帧监看确认，播放器反复重载、透明画面层未及时收起而露出桌面。现已统一剔除该横幅并修复快速探测、节目列表、媒体信息、GOP 列表、音画同步、声道分析等解析点。\n- 修复直播重连界面与画面守卫：为透明画面层增加画面有效性检查，转码桥重启或直播重连时立即收回到遮挡层并保持，重新获得稳定画面后再恢复；直播源回 idle 给出重连宽限期，界面显示「直播重连中…」，不再闪回「已播完」或误写播放成绩单。",
+  "pub_date": "2027-01-01T09:39:08Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZXRub3V6MHJRZzNPRFVTZHJ6cW9XN0hhMFNydUpsdDhqLzI0Z01oS2N3N2NnZWlwS0gya3k3UEk0QTE0RDBZR3gvWFlpK1lNYkhmS2p4bEhBeWJUNFFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4Nzg5ODY5CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi40MTlfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi40MTkKNlA0cWRpbmJJOXJyUzBxM0Q4YjA1b2FPQWpqem5xVUVQeUoweCt3TjRYcWJrTFducklrUTFYWXVpSWNwWjZBdHIvSHlqaGM0dCs4RDVNbkc4cXBHQlE9PQo=",
-      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.419/vqa-workbench-0.2.419-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRVVFHSmtoRi9LZWtDbnV5UnhBb2VNUGxJMER4cDk5ajZjaG5NL2JLRlRndmozZG5VeFQvMXZ5QklNbzRaS3dVd2dNa3E2SEgxWXd2N0k5c1dlRUROT0lxTDZ3VkV6L3dnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4Nzk2MzQ0CWZpbGU66KeG5ZCs6LSo6YeP5qOA5rWL5bel5L2c56uZXzAuMi40MjBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMi40MjAKT1FyZ2VRUjIva3NVb0dycm9CNVlmODNtbFQxRmFweXg5YjJhQnMzalM2SWd5d0pFZGZkSFduL3ZYOWQwNS94eW5qOW1oTTZDVS9nQjk5WlZ5R3pLQ0E9PQo=",
+      "url": "https://github.com/meng587/vqa-rs-releases/releases/download/v0.2.420/vqa-workbench-0.2.420-setup.exe"
     }
   }
 }
